@@ -13,6 +13,15 @@ Afterglow est le modèle à suivre. Undersong est antérieur à `engine/game.js`
 
 `engine/game.js` relie les règles à la salle. `rules.js` fournit `LAST`, `fresh()`, `valid(état)` et `move(état, geste, valeur, rôle)`, qui modifie l'état et rend le nom de ce qui vient de se passer. La salle appelle `act('geste', valeur)`, puis réagit dans `change(état, avant, événement)`. Le moteur s'occupe du reste : reprise après un rechargement, indices, temps, écran de fin, et partage de l'état à deux.
 
+## Un jeu à fouiller
+
+Vacancy est le modèle : pas d'étapes, pas d'objectif, plusieurs pistes ouvertes à la fois.
+
+- `rules.js` garde une seule étape (`LAST = 1`, la sortie) et retient ce qui a été trouvé. `lead(état)` rend la clé des indices à donner. Un test joue des gestes au hasard et vérifie qu'on peut toujours finir.
+- `setupHud({ quest: { hint, docs } })` retire l'objectif et les repères, et limite les documents à ceux qui ont été lus.
+- `engine/search.js` fournit le sac (`state.bag`), l'examen d'un objet et son usage. `setupSearch({ items })` reçoit de quoi construire chaque objet, et `thing(objet, poste, nom, fonction)` rend une chose touchable, qui envoie `act('use', [objet, nom])` si le joueur tient quelque chose.
+- Tout ce qui a l'air utilisable répond, et chaque poste se trouve en touchant la pièce : `tests/vacancy-play.js` le vérifie.
+
 ## Les matières et les objets
 
 - Les textures sont dans `engine/tex/`, faites par `tools/textures.py`. Seules celles qu'un épisode demande avec `pbr('nom')` sont chargées.

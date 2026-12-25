@@ -44,7 +44,7 @@ function apply(next, ev, who) {
 function start(d) {
   S.on = true; S.moved = false; S.hintAt = 0; S.t = -99; S.t0 = Date.now() - (d?.spent || 0); game.state = copy(d?.s || R.fresh()); mirror();
   $('end').hidden = $('title').hidden = true; $('hud').hidden = $('spots').hidden = false; $('fade').style.opacity = 0;
-  clearTimers(); hush(); leave(); C.ty = C.y = C.tx = C.x = 0; sound.start(); on.begin(game.state); goal(); if (!S.stage) say('start');
+  clearTimers(); hush(); leave(); C.ty = C.y = C.tx = C.x = 0; sound.start(); on.begin(game.state); goal(); if (!S.stage && !d) say('start');
 }
 // L'écran de fin arrive après la scène finale, qui dure on.ending secondes.
 function finish() {

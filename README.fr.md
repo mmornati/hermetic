@@ -46,6 +46,14 @@ En solo. Tu pousses le temps dans les deux sens, et toute la tour suit : les rou
 
 [En solo](https://hermetic.mornati.net/episodes/05-sleeper/) dans la voiture-lits, ou [à deux](https://hermetic.mornati.net/episodes/05-sleeper/duo.html) : l'un dans la voiture, l'autre dans la locomotive, avec d'autres solutions. Le paysage est une vraie boucle de voie, et les énigmes s'y lisent.
 
+## Épisode 6 : Vacancy
+
+<a href="https://hermetic.mornati.net/episodes/06-vacancy/"><img src="episodes/06-vacancy/card.jpg" alt="Une chambre de motel la nuit, éclairée par l'enseigne au néon, avec la pluie sur la vitre" width="100%"></a>
+
+> Une chambre de motel, une nuit de pluie, une porte sans poignée. Personne ne te dit par où commencer.
+
+En solo, et plus proche d'un vrai escape game : ni objectif ni repère, plusieurs pistes à la fois, et un sac d'objets à retourner et à essayer. L'enseigne éclaire vraiment la chambre, et ses deux couleurs ne montrent pas les mêmes choses.
+
 ## Lancer en local
 
 ```bash

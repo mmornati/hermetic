@@ -1,0 +1,305 @@
+{
+  "page": {
+    "title": "Vacancy · Hermetic",
+    "description": "A 3D escape room in your browser. A motel room, a rainy night, and a door with no handle. No goals, no markers: you search.",
+    "canvas": "3D view of the motel room at night"
+  },
+  "title": {
+    "episode": "Hermetic, episode 6",
+    "intro": "You wake up in a motel room. The rain is falling, the neon sign is flickering, and the door has no handle on this side. Nobody is going to tell you where to start.",
+    "play": "Open your eyes",
+    "loading": "Loading the room…"
+  },
+  "end": {
+    "title": "You have checked out.",
+    "text": "The rain stops at the edge of the car park. Behind you, the sign goes back to its two colours. In the coat, there is a photograph you do not remember packing.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "ai": "RECEPTION",
+  "items": {
+    "coin": {
+      "name": "Quarter",
+      "text": "A coin, still warm. It has been used a great deal."
+    },
+    "photo": {
+      "name": "Photograph",
+      "text": "Three children on a beach. The paper is thick, and someone has written on it."
+    },
+    "handle": {
+      "name": "Chrome tap handle",
+      "text": "A tap handle with a red dot. Someone unscrewed it on purpose."
+    },
+    "fob": {
+      "name": "Room key",
+      "text": "A round tag, with no top or bottom. The keyhole is on the other side of the door."
+    },
+    "key": {
+      "name": "Small key",
+      "text": "A furniture key, still sticky. Far too small for a door."
+    },
+    "cord": {
+      "name": "Coiled cord",
+      "text": "A corkscrew cord with a plug at each end. Someone locked it away with care."
+    }
+  },
+  "room": {
+    "massage": "Massage",
+    "folder": [
+      "Welcome",
+      "Guest guide"
+    ],
+    "notebook": "Nights",
+    "channels": "Channels",
+    "paper": "The Coast",
+    "plan": "Evacuation",
+    "slot": "Check-out",
+    "fan": "Fan",
+    "mirror": [
+      "Lights out.",
+      "Let the neon in.",
+      "Wait for blue."
+    ],
+    "photo": {
+      "date": "August {year}, the lighthouse",
+      "age": {
+        "one": "age {n}",
+        "other": "age {n}"
+      }
+    }
+  },
+  "docs": {
+    "tag": "<h3>Luggage tag</h3><p><b>I. Vale</b></p><p>In case I lose the combination again: June, then Walt, then Milo.</p><p class=\"gap\">Their ages, this year.</p>",
+    "paper": "<h3>The Coast, August 1988</h3><p><b>Still no trace of the missing traveller.</b> Her car is parked outside the motel, the engine cold. Reception insists that the room is taken, and that the guest is satisfied.</p><p class=\"gap\">Weather: rain. Tomorrow: rain.</p>",
+    "notebook": "<h3>Notebook, no name</h3><p>In the morning I forget. So I write.</p><p>Every morning, when I wake up, I draw <b>one line</b> behind the lighthouse, in red ink. Reception cannot see red.</p><p>The phone kept ringing. I locked its voice in the safe, and changed the number. I wrote it where only reception could read it: she always watches from above. <b>Red first, then the way it turns.</b></p><p>She has a channel of her own. It is not on the card.</p><p class=\"gap\">The door does not open for people who leave. It opens when the room is vacant.</p>",
+    "channels": "<h3>Your channels</h3><table><tr><td>2</td><td>Weather</td></tr><tr><td>3, 4</td><td>Snow</td></tr><tr><td>5</td><td>Test card</td></tr><tr><td>6, 7</td><td>Snow</td></tr><tr><td>8</td><td>Tonight's film</td></tr><tr><td>9, 10</td><td>Snow</td></tr><tr><td>12</td><td>Snow</td></tr><tr><td>13</td><td>End of broadcast</td></tr></table>",
+    "plan": "<h3>Evacuation plan</h3><p>The corridor, seen from above:</p><table><tr><td>1 · 2 · 3 · 4 · 5 · <b>●</b></td></tr><tr><td>7 · 8 · 9 · 10 · 11 · 12</td></tr></table><p class=\"gap\"><b>●</b> You are here. In case of fire, stay calm and tell reception.</p>",
+    "folder": "<h3>Welcome</h3><p>Reception is listening, day and night. Dial <b>0</b>.</p><p><b>To vacate your room</b>, dial in one go, without hanging up:</p><p><b>7</b>, the room number, then the number of nights you have stayed with us, <b>including tonight</b>.</p><p>Then leave your key in the check-out box.</p><p class=\"gap\">No guest has ever left us yet. Thank you for your loyalty.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Rain. The fan. A sign that cannot choose between two colours.",
+      "Good evening. You were sleeping so well. There is nothing to do here, you know. Do rest."
+    ],
+    "look": {
+      "bed": [
+        "*The bed is neatly made. And yet you have just got out of it."
+      ],
+      "box": [
+        "*A coin box, wired to the bed. \"Massage, 25 cents.\""
+      ],
+      "frame": [
+        "*A lighthouse. The frame is wedged against the wall by its four corners, but it trembles whenever you touch the bed."
+      ],
+      "marks": [
+        "*Lines on the wallpaper, drawn by hand, neatly grouped. In this light they are almost black."
+      ],
+      "redonred": [
+        "*Where the picture hung, the paper is plain pink. It feels as if someone had pressed on it, over and over."
+      ],
+      "phone": [
+        "*The handset is not connected to anything. The cord is missing."
+      ],
+      "radio": [
+        "*3:07. The digits blink, the time does not change."
+      ],
+      "drawer": [
+        "*Locked. The keyhole is tiny."
+      ],
+      "safe": [
+        "*A safe with a four-digit code. Heavy, and bolted to the wall."
+      ],
+      "dresser": [
+        "*Empty drawers, lined with newspaper."
+      ],
+      "tv": [
+        "*The picture jumps, then settles."
+      ],
+      "eye": [
+        "*A room, seen from the ceiling. Someone is standing in the middle. They only move when you move."
+      ],
+      "case": [
+        "*A leather suitcase with three dials. The tag hangs from the handle."
+      ],
+      "cabinet": [
+        "*Folded towels and a new bar of soap. Nothing else."
+      ],
+      "cold": [
+        "*Cold water runs, clear, then stops."
+      ],
+      "mirror": [
+        "*The mirror is clean. Too clean, except for a few finger marks."
+      ],
+      "steam": [
+        "*Someone wrote with a fingertip. The steam shows it very well."
+      ],
+      "door": [
+        "*No handle. Only a hole, filled in and polished."
+      ],
+      "slot": [
+        "*\"Check-out\". The flap is shut, the light is red."
+      ],
+      "heater": [
+        "*The radiator is lukewarm. It does what it can."
+      ],
+      "fan": [
+        "*It stirs the air. From here, you only see the underside of the blades."
+      ],
+      "empty": [
+        "*Nothing but dust in the drawer."
+      ],
+      "bible": [
+        "*A prayer book, never opened."
+      ]
+    },
+    "take": {
+      "coat": [
+        "*In the pocket of the coat: a coin, and a photograph.",
+        "That is not your coat. At least, I do not think so."
+      ],
+      "bin": [
+        "*Under the newspaper, a tap handle, quite clean."
+      ],
+      "hook": [
+        "*You take the room key off its hook."
+      ],
+      "frame": [
+        "*A small key was taped to the back of the picture."
+      ],
+      "vault": [
+        "*At the back of the safe, a telephone cord, carefully coiled."
+      ]
+    },
+    "empty": {
+      "coat": [
+        "*The pockets are empty now."
+      ],
+      "bin": [
+        "*Only the newspaper is left."
+      ],
+      "hook": [
+        "*The hook is empty."
+      ],
+      "frame": [
+        "*Nothing left on the back, except a scrap of tape."
+      ],
+      "vault": [
+        "*The safe is empty."
+      ]
+    },
+    "caseOpen": [
+      "*The three locks spring open together. On a folded cardigan, a notebook."
+    ],
+    "safeNo": [
+      "*One long beep. The digits vanish."
+    ],
+    "safeOpen": [
+      "*One short beep, a click. The door of the safe comes ajar.",
+      "What you are looking for in there makes a great deal of noise, you know."
+    ],
+    "noHandle": [
+      "*The hot tap has lost its handle."
+    ],
+    "water": {
+      "0": [
+        "*You turn off the hot water."
+      ],
+      "1": [
+        "*The water steams. The mirror clouds over."
+      ]
+    },
+    "shake": [
+      "*The bed starts to vibrate, harder and harder. Above it, something comes loose.",
+      "*The coin drops back into your hand."
+    ],
+    "shakeAgain": [
+      "*The bed vibrates for a while, then calms down. The coin drops back."
+    ],
+    "drawer": [
+      "*The small key turns. The drawer opens."
+    ],
+    "cord": [
+      "*The cord clicks in at both ends. A dial tone, at last.",
+      "Ah. There you are again."
+    ],
+    "dead": [
+      "*No dial tone. The handset is not connected to anything."
+    ],
+    "reception": [
+      "Reception, good evening. A pillow, perhaps? Another night?"
+    ],
+    "dialNo": [
+      "I am so sorry. That check-out matches no room, or no stay."
+    ],
+    "hang": [
+      "*You hang up. The dial tone comes back."
+    ],
+    "out": [
+      "One moment. Yes. That is your room, and that is your count.",
+      "Then I have to let you go. Leave the key, please.",
+      "*Next to the door, a light turns green."
+    ],
+    "goodbye": [
+      "Your check-out is on record. I have nothing more to say to you."
+    ],
+    "slotShut": [
+      "*The flap of the box is stuck. The light is red."
+    ],
+    "nope": [
+      "*No, that does nothing here."
+    ],
+    "leave": [
+      "*The key drops into the box, onto a great many other keys.",
+      "Thank you for staying. We have a vacancy.",
+      "*The door opens by itself. Outside, the air smells of rain and of the sea."
+    ]
+  },
+  "hints": {
+    "search": [
+      "Nothing is hidden in a tiny detail. Open what opens, and turn over what you pick up.",
+      "There is a wardrobe to the right of the bed, a bin near the washbasin, a suitcase next to the television.",
+      "Open the wardrobe and search the pockets of the coat."
+    ],
+    "case": [
+      "Read the tag on the suitcase. You need the ages of three children, this year.",
+      "The photograph from the coat has a back. The newspaper, in the bin, has a date.",
+      "Four years separate the photograph from the newspaper. Add them to each age, and keep the order on the tag.",
+      "June is 6, Walt is 5 and Milo is 9: the combination is 6 5 9."
+    ],
+    "safe": [
+      "The notebook says who can read the number of the safe, and from where. Look for what you cannot see from the floor.",
+      "Reception has its own channel. Compare the channel card with the television.",
+      "Channel 11 shows the room from the ceiling. The blades have to stop: the switch is next to the door, on the window side.",
+      "Start from the blade with the red tip, the way the fan was turning: 4 1 7 3. The safe is at the bottom of the wardrobe."
+    ],
+    "phone": [
+      "You found a voice that was locked away. What could you give it back to?",
+      "The cord from the safe goes on the telephone, to the right of the bed."
+    ],
+    "bed": [
+      "The picture above the bed trembles. What could shake it harder?",
+      "The bed has a coin box, on the left-hand nightstand.",
+      "Put the quarter in the coin box."
+    ],
+    "drawer": [
+      "The picture has fallen. A picture also has a back.",
+      "Take the small key taped behind the picture.",
+      "It opens the drawer of the right-hand nightstand, under the telephone."
+    ],
+    "wall": [
+      "The notebook mentions lines in red ink, behind the lighthouse. Red on red: it is a matter of light.",
+      "The mirror over the washbasin says so too, once it steams up. The handle for the hot tap is in the bin.",
+      "Turn off the lamp, open the curtains, and look at the wall behind the picture when the sign turns blue."
+    ],
+    "dial": [
+      "The guide in the drawer explains how to vacate the room. It takes three things, and two of them need checking.",
+      "The digit on the tag reads both ways. The plan on the door says where you are.",
+      "One line per morning: count them, then add tonight, which has no line yet.",
+      "Room 6, 13 lines, so 14 nights. Dial 7 6 1 4."
+    ],
+    "door": [
+      "Reception told you what to do with the key.",
+      "The room key hangs next to the door, on the washbasin side. The check-out box is just below it.",
+      "Take the room key in your bag, touch \"Use\", then the check-out box."
+    ]
+  }
+}

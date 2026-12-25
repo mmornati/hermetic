@@ -1,0 +1,305 @@
+{
+  "page": {
+    "title": "Vacancy · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Une chambre de motel, une nuit de pluie, une porte sans poignée. Ni objectif, ni repère : tu fouilles.",
+    "canvas": "Vue 3D de la chambre de motel, la nuit"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 6",
+    "intro": "Tu te réveilles dans une chambre de motel. Il pleut, l'enseigne grésille, et la porte n'a pas de poignée de ce côté. Personne ne te dira par où commencer.",
+    "play": "Ouvrir les yeux",
+    "loading": "Chargement de la chambre…"
+  },
+  "end": {
+    "title": "Tu as libéré la chambre.",
+    "text": "La pluie s'arrête au bord du parking. Derrière toi, l'enseigne reprend ses deux couleurs. Dans le manteau, il y a une photo que tu ne te souviens pas d'avoir emportée.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "ai": "LA RÉCEPTION",
+  "items": {
+    "coin": {
+      "name": "Pièce de 25 cents",
+      "text": "Une pièce, tiède. Elle a beaucoup servi."
+    },
+    "photo": {
+      "name": "Photo",
+      "text": "Trois enfants sur une plage. Le papier est épais, on a écrit dessus."
+    },
+    "handle": {
+      "name": "Croisillon chromé",
+      "text": "Une poignée de robinet, avec une pastille rouge. On l'a dévissée exprès."
+    },
+    "fob": {
+      "name": "Clé de la chambre",
+      "text": "Un médaillon rond, sans haut ni bas. La serrure, elle, est de l'autre côté de la porte."
+    },
+    "key": {
+      "name": "Petite clé",
+      "text": "Une clé de meuble, encore collante. Elle est trop petite pour une porte."
+    },
+    "cord": {
+      "name": "Fil torsadé",
+      "text": "Un fil en tire-bouchon, avec une fiche à chaque bout. Quelqu'un l'a enfermé avec soin."
+    }
+  },
+  "room": {
+    "massage": "Massage",
+    "folder": [
+      "Bienvenue",
+      "Guide du client"
+    ],
+    "notebook": "Nuits",
+    "channels": "Chaînes",
+    "paper": "La Côte",
+    "plan": "Évacuation",
+    "slot": "Départs",
+    "fan": "Ventilateur",
+    "mirror": [
+      "Éteins tout.",
+      "Ouvre au néon.",
+      "Attends le bleu."
+    ],
+    "photo": {
+      "date": "Août {year}, au phare",
+      "age": {
+        "one": "{n} an",
+        "other": "{n} ans"
+      }
+    }
+  },
+  "docs": {
+    "tag": "<h3>Étiquette de la valise</h3><p><b>I. Vale</b></p><p>Si je perds encore la combinaison : June, puis Walt, puis Milo.</p><p class=\"gap\">Leur âge, cette année.</p>",
+    "paper": "<h3>La Côte, août 1988</h3><p><b>Toujours aucune trace de la voyageuse.</b> Son auto est garée devant le motel, moteur froid. La réception affirme que la chambre est occupée, et que la cliente est satisfaite.</p><p class=\"gap\">Météo : pluie. Demain : pluie.</p>",
+    "notebook": "<h3>Carnet, sans nom</h3><p>Le matin, j'oublie. Alors j'écris.</p><p>Chaque matin, au réveil, je fais <b>un trait</b> derrière le phare, à l'encre rouge. La réception ne voit pas le rouge.</p><p>Le téléphone sonnait trop. J'ai enfermé sa voix dans le coffre, et j'ai changé le numéro. Je l'ai écrit là où il n'y a que la réception pour le lire : elle regarde toujours d'en haut. <b>Le rouge d'abord, puis dans le sens où ça tourne.</b></p><p>Elle a son propre canal. Il n'est pas sur le carton.</p><p class=\"gap\">La porte ne s'ouvre pas pour ceux qui partent. Elle s'ouvre quand la chambre est libre.</p>",
+    "channels": "<h3>Vos chaînes</h3><table><tr><td>2</td><td>Météo</td></tr><tr><td>3, 4</td><td>Neige</td></tr><tr><td>5</td><td>Mire</td></tr><tr><td>6, 7</td><td>Neige</td></tr><tr><td>8</td><td>Le film du soir</td></tr><tr><td>9, 10</td><td>Neige</td></tr><tr><td>12</td><td>Neige</td></tr><tr><td>13</td><td>Fin des programmes</td></tr></table>",
+    "plan": "<h3>Plan d'évacuation</h3><p>Le couloir, vu d'en haut :</p><table><tr><td>1 · 2 · 3 · 4 · 5 · <b>●</b></td></tr><tr><td>7 · 8 · 9 · 10 · 11 · 12</td></tr></table><p class=\"gap\"><b>●</b> Vous êtes ici. En cas d'incendie, restez calme et prévenez la réception.</p>",
+    "folder": "<h3>Bienvenue chez nous</h3><p>La réception est à votre écoute, jour et nuit. Composez le <b>0</b>.</p><p><b>Pour libérer votre chambre</b>, composez à la suite, sans raccrocher :</p><p>le <b>7</b>, le numéro de la chambre, puis le nombre de nuits passées chez nous, <b>celle-ci comprise</b>.</p><p>Déposez ensuite votre clé dans la boîte des départs.</p><p class=\"gap\">Aucun client ne nous a encore quittés. Merci de votre fidélité.</p>"
+  },
+  "lines": {
+    "start": [
+      "*La pluie. Le ventilateur. Une enseigne qui hésite entre deux couleurs.",
+      "Bonsoir. Vous dormiez si bien. Il n'y a rien à faire ici, vous savez. Reposez-vous."
+    ],
+    "look": {
+      "bed": [
+        "*Le lit est fait au carré. Tu viens pourtant d'en sortir."
+      ],
+      "box": [
+        "*Un monnayeur, relié au sommier. « Massage, 25 cents. »"
+      ],
+      "frame": [
+        "*Un phare. Le cadre est bloqué contre le mur par ses quatre coins, mais il tremble dès qu'on touche au lit."
+      ],
+      "marks": [
+        "*Sur le papier, des traits à la main, bien rangés. Dans cette lumière, ils sont presque noirs."
+      ],
+      "redonred": [
+        "*Là où pendait le tableau, le papier est d'un rose uni. On dirait que quelqu'un a appuyé dessus, encore et encore."
+      ],
+      "phone": [
+        "*Le combiné n'est relié à rien. Il manque le fil."
+      ],
+      "radio": [
+        "*3 h 07. Les chiffres clignotent, l'heure ne change pas."
+      ],
+      "drawer": [
+        "*Fermé à clé. La serrure est toute petite."
+      ],
+      "safe": [
+        "*Un coffre à quatre chiffres. Il est lourd, et scellé au mur."
+      ],
+      "dresser": [
+        "*Des tiroirs vides, doublés de papier journal."
+      ],
+      "tv": [
+        "*L'image saute, puis se tient tranquille."
+      ],
+      "eye": [
+        "*Une chambre, vue du plafond. Quelqu'un est debout au milieu. Il ne bouge que quand tu bouges."
+      ],
+      "case": [
+        "*Une valise de cuir, trois molettes. L'étiquette pend à la poignée."
+      ],
+      "cabinet": [
+        "*Des serviettes pliées et un savon neuf. Rien d'autre."
+      ],
+      "cold": [
+        "*L'eau froide coule, claire, puis s'arrête."
+      ],
+      "mirror": [
+        "*Le miroir est propre. Trop propre, sauf quelques traces de doigt."
+      ],
+      "steam": [
+        "*Quelqu'un a écrit du bout du doigt. La buée le dit très bien."
+      ],
+      "door": [
+        "*Pas de poignée. Seulement un trou bouché, bien poli."
+      ],
+      "slot": [
+        "*« Départs ». Le volet est fermé, le voyant est rouge."
+      ],
+      "heater": [
+        "*Le radiateur est tiède. Il fait ce qu'il peut."
+      ],
+      "fan": [
+        "*Il brasse l'air. D'ici, on ne voit que le dessous des pales."
+      ],
+      "empty": [
+        "*Le tiroir ne contient que de la poussière."
+      ],
+      "bible": [
+        "*Un livre de prières, jamais ouvert."
+      ]
+    },
+    "take": {
+      "coat": [
+        "*Dans la poche du manteau : une pièce, et une photo.",
+        "Ce n'est pas votre manteau. Enfin, je crois."
+      ],
+      "bin": [
+        "*Sous le journal, un croisillon de robinet, tout propre."
+      ],
+      "hook": [
+        "*Tu décroches la clé de la chambre."
+      ],
+      "frame": [
+        "*Une petite clé était collée au dos du tableau."
+      ],
+      "vault": [
+        "*Au fond du coffre, un fil de téléphone, soigneusement enroulé."
+      ]
+    },
+    "empty": {
+      "coat": [
+        "*Les poches sont vides, maintenant."
+      ],
+      "bin": [
+        "*Il ne reste que le journal."
+      ],
+      "hook": [
+        "*Le crochet est vide."
+      ],
+      "frame": [
+        "*Plus rien au dos, sauf un reste de ruban adhésif."
+      ],
+      "vault": [
+        "*Le coffre est vide."
+      ]
+    },
+    "caseOpen": [
+      "*Les trois verrous sautent ensemble. Sur un gilet plié, un carnet."
+    ],
+    "safeNo": [
+      "*Un bip long. Les chiffres s'effacent."
+    ],
+    "safeOpen": [
+      "*Un bip court, un déclic. La porte du coffre s'entrouvre.",
+      "Ce que vous cherchez là fait beaucoup de bruit, vous savez."
+    ],
+    "noHandle": [
+      "*Il n'y a plus de croisillon sur l'eau chaude."
+    ],
+    "water": {
+      "0": [
+        "*Tu fermes l'eau chaude."
+      ],
+      "1": [
+        "*L'eau fume. Le miroir se couvre de buée."
+      ]
+    },
+    "shake": [
+      "*Le lit se met à vibrer, de plus en plus fort. Au-dessus, quelque chose se décroche.",
+      "*La pièce retombe dans ta main."
+    ],
+    "shakeAgain": [
+      "*Le lit vibre un moment, puis se calme. La pièce retombe."
+    ],
+    "drawer": [
+      "*La petite clé tourne. Le tiroir s'ouvre."
+    ],
+    "cord": [
+      "*Le fil s'enclenche des deux côtés. Une tonalité, enfin.",
+      "Ah. Vous revoilà."
+    ],
+    "dead": [
+      "*Aucune tonalité. Le combiné n'est relié à rien."
+    ],
+    "reception": [
+      "Réception, bonsoir. Un oreiller, peut-être ? Une nuit de plus ?"
+    ],
+    "dialNo": [
+      "Je suis navrée. Ce départ ne correspond à aucune chambre, ou à aucun séjour."
+    ],
+    "hang": [
+      "*Tu raccroches. La tonalité revient."
+    ],
+    "out": [
+      "Un instant. Oui. C'est bien votre chambre, et c'est bien votre compte.",
+      "Je dois donc vous laisser partir. Déposez la clé, s'il vous plaît.",
+      "*Près de la porte, un voyant passe au vert."
+    ],
+    "goodbye": [
+      "Votre départ est enregistré. Je n'ai plus rien à vous dire."
+    ],
+    "slotShut": [
+      "*Le volet de la boîte est bloqué. Le voyant est rouge."
+    ],
+    "nope": [
+      "*Non, cela ne sert à rien ici."
+    ],
+    "leave": [
+      "*La clé tombe dans la boîte, sur beaucoup d'autres clés.",
+      "Merci de votre visite. Nous avons une chambre de libre.",
+      "*La porte s'ouvre toute seule. Dehors, l'air sent la pluie et la mer."
+    ]
+  },
+  "hints": {
+    "search": [
+      "Rien n'est caché dans un détail minuscule. Ouvre ce qui s'ouvre, et retourne ce que tu prends.",
+      "Il y a une penderie à droite du lit, une corbeille près du lavabo, une valise à côté de la télévision.",
+      "Ouvre la penderie et fouille les poches du manteau."
+    ],
+    "case": [
+      "Lis l'étiquette de la valise. Il te manque l'âge de trois enfants, cette année.",
+      "La photo du manteau a un dos. Le journal, dans la corbeille, a une date.",
+      "Quatre ans séparent la photo du journal. Ajoute-les à chaque âge, et garde l'ordre de l'étiquette.",
+      "June a 6 ans, Walt 5 et Milo 9 : la combinaison est 6 5 9."
+    ],
+    "safe": [
+      "Le carnet dit qui peut lire le numéro du coffre, et d'où. Cherche ce que tu ne peux pas voir depuis le sol.",
+      "La réception a son canal. Compare le carton des chaînes avec celles de la télévision.",
+      "Le canal 11 montre la chambre vue du plafond. Il faut que les pales s'arrêtent : l'interrupteur est à côté de la porte, vers la fenêtre.",
+      "Pars de la pale au bout rouge, dans le sens où le ventilateur tournait : 4 1 7 3. Le coffre est en bas de la penderie."
+    ],
+    "phone": [
+      "Tu as trouvé une voix enfermée. À quoi la rendre ?",
+      "Le fil du coffre va sur le téléphone, à droite du lit."
+    ],
+    "bed": [
+      "Le tableau au-dessus du lit tremble. Qu'est-ce qui pourrait le secouer plus fort ?",
+      "Le lit a un monnayeur, sur la table de nuit de gauche.",
+      "Mets la pièce de 25 cents dans le monnayeur."
+    ],
+    "drawer": [
+      "Le tableau est tombé. Un tableau a aussi un dos.",
+      "Prends la petite clé collée derrière le tableau.",
+      "Elle ouvre le tiroir de la table de nuit de droite, sous le téléphone."
+    ],
+    "wall": [
+      "Le carnet parle de traits à l'encre rouge, derrière le phare. Rouge sur rouge : c'est une question de lumière.",
+      "Le miroir du lavabo le dit aussi, si on le couvre de buée. Le croisillon de l'eau chaude est dans la corbeille.",
+      "Éteins la lampe, ouvre les rideaux, et regarde le mur derrière le tableau quand l'enseigne passe au bleu."
+    ],
+    "dial": [
+      "Le guide du tiroir explique comment libérer la chambre. Il faut trois choses, dont deux sont à vérifier.",
+      "Le chiffre du médaillon se lit dans les deux sens. Le plan, sur la porte, dit où tu es.",
+      "Un trait par matin : compte-les, puis ajoute la nuit de ce soir, qui n'a pas encore son trait.",
+      "Chambre 6, 13 traits, donc 14 nuits. Compose 7 6 1 4."
+    ],
+    "door": [
+      "La réception t'a dit quoi faire de la clé.",
+      "La clé de la chambre est pendue à côté de la porte, vers le lavabo. La boîte des départs est juste dessous.",
+      "Prends la clé de la chambre dans ton sac, touche « Utiliser », puis la boîte des départs."
+    ]
+  }
+}

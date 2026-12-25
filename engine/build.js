@@ -35,7 +35,7 @@ export function decal(w, h, px, draw, wear = 260) {
 
 // Objets sur lesquels on peut agir : userData = {st: poste, f: action}.
 export const hits = [];
-export const act = (o, st, f) => { o.userData = { st, f }; hits.push(o); return o; };
+export const act = (o, st, f) => { o.userData = { st, f }; if (!hits.includes(o)) hits.push(o); return o; };
 
 // Fusionne le décor fixe par matière : beaucoup moins d'appels de rendu.
 export function mergeStatic(materials, moving) {

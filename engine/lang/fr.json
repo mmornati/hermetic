@@ -15,6 +15,10 @@
     "putDown": "Reposer",
     "documentsIntro": "Copie de tout ce qui est utile jusqu'ici. Les originaux sont dans la salle, à côté de chaque poste.",
     "backToRoom": "Retour à la salle",
+    "bag": "Sac",
+    "use": "Utiliser",
+    "stow": "Ranger",
+    "inHand": "{name} : touche ce sur quoi l'utiliser.",
     "hints": { "one": "{n} indice", "other": "{n} indices" }
   },
   "mind": {
@@ -120,6 +124,7 @@
     "description": "Une série d'escape games 3D qui se jouent dans le navigateur, sans rien installer.",
     "intro": "Une série d'escape games en 3D, à jouer dans le navigateur, seul ou à deux. Une salle fermée par épisode, et rien à installer.",
     "info": "Quatre énigmes, en français ou en anglais, à la souris, au doigt ou au clavier.",
+    "infoSearch": "À fouiller, sans objectif affiché. En français ou en anglais, à la souris ou au doigt.",
     "play": "Jouer",
     "playDuo": "Jouer à deux",
     "source": "Code source sur GitHub",
@@ -144,6 +149,10 @@
       "05-sleeper": {
         "number": "Épisode 5",
         "story": "Le train ne s'arrête plus aux gares. Dans la couchette 7, quelqu'un dort depuis le départ. Seul dans la voiture, ou à deux avec la locomotive."
+      },
+      "06-vacancy": {
+        "number": "Épisode 6",
+        "story": "Une chambre de motel, une nuit de pluie, une porte sans poignée. Personne ne te dit par où commencer : il faut fouiller."
       }
     }
   }
