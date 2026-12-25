@@ -32,7 +32,7 @@ Four puzzles, solo or [as a pair](https://hermetic.mornati.net/episodes/01-under
 
 > A greenhouse circles a giant planet. The crew is gone, the plants have taken over, and the artificial gardener thinks you would make a lovely cutting.
 
-Solo, in English and French. You steer the greenhouse to bring the sun, or the night: some clues only show by day, others only in the dark.
+Solo, in English and French, and to be searched like Vacancy. You steer the greenhouse to bring the sun, or the night: some clues only show by day, others only in the dark.
 
 ## Episode 3: Tain
 

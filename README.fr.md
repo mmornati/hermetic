@@ -20,7 +20,7 @@ Quatre énigmes, en solo ou [à deux](https://hermetic.mornati.net/episodes/01-u
 
 > Une serre tourne autour d'une planète géante. L'équipage est parti, les plantes ont tout envahi, et la jardinière artificielle trouve que tu ferais une très belle bouture.
 
-En solo. Tu orientes la serre pour amener le soleil, ou la nuit : certains indices ne se voient que le jour, d'autres que dans le noir.
+En solo, et à fouiller comme Vacancy. Tu orientes la serre pour amener le soleil, ou la nuit : certains indices ne se voient que le jour, d'autres que dans le noir.
 
 ## Épisode 3 : Tain
 

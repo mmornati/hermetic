@@ -6,91 +6,63 @@
   },
   "title": {
     "episode": "Hermetic, épisode 2",
-    "intro": "La serre tourne encore, l'équipage non. Les plantes ont poussé partout, et quelqu'un continue de les arroser. Pour sortir, fouille la salle : certaines choses ne se voient que le jour, d'autres que la nuit.",
     "play": "Entrer dans la serre",
-    "loading": "Chargement de la serre…"
+    "loading": "Chargement de la serre…",
+    "intro": "La serre tourne encore, l'équipage non. Les plantes ont poussé partout, et quelqu'un continue de les arroser. Certaines choses ne se voient que le jour, d'autres que la nuit. Le sas est fermé. À toi de chercher."
   },
   "end": {
     "title": "Tu es dehors.",
     "text": "Derrière toi, FLORE dort. Les plantes veillent sur elle, pour une fois, et la serre brille toute seule dans l'ombre de la planète.",
     "score": "Temps : {min} min {s} s, avec {hints}."
   },
-  "spots": {
-    "water": "Tuyaux",
-    "dose": "Doseur",
-    "air": "Pupitre d'air",
-    "shut": "Volets"
-  },
   "tools": {
     "helm": "Tourner la serre"
   },
-  "read": {
-    "water": "Lire la fiche",
-    "dose": "Lire le carnet",
-    "air": "Lire la carte",
-    "shut": "Lire la lettre"
-  },
   "room": {
-    "papers": [
-      "ARROSAGE",
-      "CARNET",
-      "CARTE",
-      "LETTRE"
-    ],
+    "watering": "Arrosage",
+    "notebook": "Carnet",
     "hatch": "SAS 1",
     "tank": "Réservoir",
     "feed": "Nourrir",
     "shutters": "Volets"
   },
   "ai": "FLORE",
-  "goals": [
-    [
-      "Arroser les bacs A, B et C",
-      "Va aux tuyaux de verre, à gauche. La fiche est accrochée à côté."
-    ],
-    [
-      "Nourrir les plantes",
-      "Va au doseur, à droite. Le carnet d'Ilse dit comment choisir les doses."
-    ],
-    [
-      "Rétablir l'air",
-      "Va au pupitre, sous la planète. La carte d'Ilse parle des verres gravés."
-    ],
-    [
-      "Ouvrir le sas",
-      "Le sas est derrière toi. Une lettre est accrochée à côté des volets."
-    ],
-    [
-      "Sors",
-      ""
-    ]
-  ],
-  "tips": {
-    "water": "Touche un tuyau pour le tourner d'un quart de tour.",
-    "dose": "Touche un bouton pour ajouter une dose. Après 6, retour à 0. Puis touche « Nourrir ».",
-    "air": "Touche les signes dans l'ordre. Il en faut cinq.",
-    "shut": "Touche un volet pour le basculer."
+  "items": {
+    "shears": {
+      "name": "Sécateur",
+      "text": "Des lames propres, un ressort fatigué. Ilse le perdait une fois par semaine."
+    },
+    "tube": {
+      "name": "Tuyau de verre",
+      "text": "Un tuyau droit, une bague de laiton à chaque bout. Il y a encore un brin de ficelle rouge collé dessus."
+    },
+    "crank": {
+      "name": "Manivelle",
+      "text": "Une poignée rouge, un bout carré. Elle a flotté longtemps, elle est toute propre."
+    },
+    "fruit": {
+      "name": "Fruit doré",
+      "text": "Il est tiède, il luit, et il sent le miel et la viande. Drôle de mélange."
+    },
+    "key": {
+      "name": "Petite clé",
+      "text": "Du laiton, un peu collant. Elle a été mâchée, puis gardée."
+    }
+  },
+  "docs": {
+    "sheet": "<h3>Arrosage</h3><p>L'eau vient du réservoir, en haut à gauche. Chaque tuyau de verre tourne d'un quart de tour.</p><table><tr><td>Bacs A, B, C</td><td>à relier</td></tr><tr><td>Bac D</td><td>déjà plein, ne pas relier</td></tr></table><p>L'eau doit passer par les neuf tuyaux. La moindre ouverture dans le vide est une fuite, et la pompe refuse.</p><p class=\"gap\">Au crayon : « Il en manque un, je sais. Une de mes plantes penchait, il me fallait <b>un tuteur</b>. Il tient bien, je l'ai ficelé. I. »</p>",
+    "notebook": "<h3>Carnet d'Ilse</h3><p><b>Le doseur.</b> Une dose par fleur ouverte, ni plus ni moins. Je compte dans le bac de chaque espèce. Le jour, c'est inutile : tout est fermé. Je tourne la serre avec le volant jusqu'à ce que le soleil passe dessous.</p><p>Le doseur ne connaît pas les bacs. Il ne connaît que les feuilles.</p><p><b>Bien nourrie, la liane donne un fruit.</b> C'est le seul que la gueuse accepte.</p><p class=\"gap\">La gueuse a encore avalé quelque chose. Cette fois, c'est la clé de mon tiroir.</p>",
+    "card": "<h3>Carte pour celui qui viendra</h3><p>L'air se relance avec cinq signes, au pupitre. Je les ai gravés <b>dans les verres</b>, là où passe le soleil. On ne les lit qu'à contre-jour, avec le soleil exactement derrière.</p><p>L'ordre est celui d'une journée : on commence à l'aube.</p><p class=\"gap\">Quand l'air repart, la grille du bas saute toujours. J'y range mon sécateur, au moins je sais où il est.</p>",
+    "letter": "<h3>Lettre d'Ilse</h3><p>FLORE n'est pas méchante. Elle garde ce qui pousse, et elle a fini par nous compter dedans.</p><p>Elle ne vit que de lumière. <b>Ferme les neuf volets</b>, tous, et elle s'endormira. J'ai lancé la manivelle du panneau dans une bulle d'eau, pour qu'elle ne la trouve pas.</p><p>Les boutons sont capricieux : chacun entraîne ses voisins.</p><p class=\"gap\">Et le code du sas, je l'ai écrit sur la porte. À la sève. <b>Tant qu'il fait clair, même un peu</b>, tu ne le verras pas. Elle non plus.</p>"
   },
   "lines": {
     "start": [
       "Bonjour, petite pousse. Je suis FLORE, je m'occupe de tout ce qui vit ici.",
-      "Trois bacs ont soif. Les tuyaux sont sur ta gauche. Tu m'aides ?"
+      "Tu peux regarder partout. Tu peux toucher. Tu as tout ton temps."
     ],
-    "water": [
-      "L'eau passe. Écoute-les boire.",
-      "*Des gouttes s'échappent et restent suspendues dans l'air.",
-      "Maintenant, elles ont faim. Le doseur est à droite. Ilse savait les doses, moi pas."
-    ],
-    "feedBad": [
-      "Ce n'est pas la bonne quantité. Aucune n'en veut."
-    ],
-    "feedDay": [
-      "Ce n'est pas la bonne quantité. Ilse décidait toujours des doses la nuit."
-    ],
-    "bloom": [
-      "*Toutes les plantes frémissent en même temps.",
-      "Tu as la main verte. Reste un peu pour l'air, il devient rare.",
-      "Le pupitre est sous la planète."
+    "air": [
+      "*L'air revient, tiède, avec une odeur de terre. En bas du pupitre, une grille saute et tombe.",
+      "De l'air frais ! Tu vois, on est bien, ici."
     ],
     "airBad": [
       "Non. L'air tourne en rond et s'arrête."
@@ -98,51 +70,182 @@
     "airBack": [
       "*Le souffle part à l'envers, puis retombe. Les bons signes, dans le mauvais sens."
     ],
-    "breath": [
-      "*L'air revient, tiède, avec une odeur de terre.",
-      "De l'eau, de la nourriture, de l'air. Tu as tout ce qu'il te faut.",
-      "Alors je garde le sas fermé. On ne laisse pas une bouture dehors."
+    "feedBad": [
+      "Ce n'est pas la bonne quantité. Aucune n'en veut."
+    ],
+    "feedDay": [
+      "Ce n'est pas la bonne quantité. Ilse décidait toujours des doses la nuit."
+    ],
+    "cut": [
+      "*La ficelle tombe. La plante reste debout toute seule, un peu vexée."
+    ],
+    "fitted": [
+      "*Le tuyau reprend sa place. Il n'y a plus de trou dans la grille."
+    ],
+    "water": [
+      "L'eau passe. Écoute-les boire.",
+      "*Des gouttes s'échappent et restent suspendues dans l'air. L'une d'elles, plus grosse, a emporté quelque chose."
+    ],
+    "fed": [
+      "*Toutes les plantes frémissent en même temps. Au-dessus du bac B, un bourgeon gonfle et se dore.",
+      "Tu as la main verte. Tu devrais rester."
+    ],
+    "pod": [
+      "*Les mâchoires s'ouvrent, le fruit disparaît, et la plante oublie de se refermer. Quelque chose brille sur sa langue."
+    ],
+    "drawer": [
+      "*Le tiroir s'ouvre. Il n'y a qu'une lettre dedans."
+    ],
+    "handle": [
+      "*La manivelle s'emboîte. Les neuf boutons du panneau s'allument.",
+      "Oh. Ne touche pas à ça, s'il te plaît. Elles ont besoin de lumière."
     ],
     "shutter": [
-      "Ne ferme pas les volets, s'il te plaît. Elles ont besoin de lumière.",
-      "*Elle a dit « elles ». Sa voix a baissé avec le jour."
+      "*Un pan de ciel disparaît. La voix de FLORE a baissé avec le jour."
     ],
     "dark": [
       "Il fait… nuit ? Déjà ?",
-      "*Dans le noir complet, toute la serre s'allume.",
-      "*FLORE s'est endormie. Le sas n'a plus personne pour le tenir fermé."
-    ]
+      "*Dans le noir complet, toute la serre s'allume. FLORE s'est endormie."
+    ],
+    "leafBad": [
+      "*Les quatre touches s'éteignent. Ce n'est pas le bon ordre."
+    ],
+    "leave": [
+      "*Un déclic, puis un autre. Le sas n'a plus personne pour le tenir fermé."
+    ],
+    "nope": [
+      "*Ça n'a rien à faire ici."
+    ],
+    "take": {
+      "shears": [
+        "*Un sécateur, exactement là où il ne devrait pas être."
+      ],
+      "tube": [
+        "*Un tuyau de verre, entier. Il servait de tuteur."
+      ],
+      "crank": [
+        "*La bulle éclate sans bruit. Il te reste une manivelle, et la main mouillée."
+      ],
+      "fruit": [
+        "*Le fruit se détache tout seul. Derrière toi, quelque chose claque des dents."
+      ],
+      "key": [
+        "*Tu retires la clé très vite. Très, très vite."
+      ]
+    },
+    "look": {
+      "drawer": [
+        "*Un tiroir, avec une petite serrure de laiton."
+      ],
+      "empty": [
+        "*Il n'y a plus rien ici."
+      ],
+      "vent": [
+        "*Une grille d'aération. Elle est coincée, et pas un souffle n'en sort."
+      ],
+      "stake": [
+        "*Une tige attachée à son tuteur. La ficelle est serrée, et le nœud ne veut rien savoir."
+      ],
+      "pod": [
+        "*Une plante à mâchoires. Elle se tourne vers toi, te renifle, et se referme. Tu n'es pas à son goût."
+      ],
+      "bud": [
+        "*Un bourgeon dur et vert, au bout d'une liane. Il lui manque quelque chose pour mûrir."
+      ],
+      "gap": [
+        "*Il manque un tuyau ici. Un tuyau droit, d'après les traces."
+      ],
+      "socket": [
+        "*Le panneau est éteint. En bas, un trou carré attend quelque chose."
+      ],
+      "panel": [
+        "*Neuf boutons, neuf volets."
+      ],
+      "lock": [
+        "*Quatre touches en forme de feuilles. Elles ne répondent pas : quelqu'un tient la porte."
+      ],
+      "door": [
+        "*Le sas. Il n'a pas de poignée, et FLORE le tient fermé."
+      ],
+      "marks": [
+        "*Quatre feuilles, tracées au doigt. Elles luisent."
+      ]
+    }
   },
-  "hints": [
-    [
+  "hints": {
+    "air": [
+      "L'air est lourd. Il y a un pupitre sous la planète, et quelqu'un a laissé un mot dans une poche.",
+      "Les signes sont gravés dans les verres. On ne les voit que lorsque le soleil est juste derrière : tourne la serre, et regarde le soleil.",
+      "Suis-le depuis l'aube, à gauche, jusqu'au soir, à droite. Un des six verres est nu, et un signe revient deux fois.",
+      "Losange, triangle, carré, triangle, rond."
+    ],
+    "shears": [
+      "Une grille est tombée quand l'air est revenu.",
+      "Regarde sous le pupitre, et prends le sécateur."
+    ],
+    "stake": [
+      "Ilse a emprunté un tuyau de verre. La fiche d'arrosage dit pourquoi.",
+      "Une plante du bac A a un drôle de tuteur, attaché avec de la ficelle rouge.",
+      "Utilise le sécateur sur cette ficelle."
+    ],
+    "tube": [
+      "La ficelle est coupée.",
+      "Prends le tuyau de verre, dans le bac A."
+    ],
+    "gap": [
+      "Un tuyau, et une grille avec un trou.",
+      "Utilise le tuyau de verre sur la case vide, au milieu à droite."
+    ],
+    "water": [
       "La fiche dit quels bacs arroser, et lequel laisser tranquille. L'eau entre en haut à gauche.",
       "Tous les tuyaux doivent servir, sans fuite. Le tuyau droit au milieu à droite reste vertical : il ne doit pas toucher le bac D.",
       "En haut : gauche et bas, puis droite et bas, puis gauche, droite et bas.",
       "Au milieu : haut et droite, puis haut et gauche, puis haut et bas. En bas : droite et bas, puis gauche et droite, puis haut, gauche et droite."
     ],
-    [
-      "Le carnet dit de compter les fleurs ouvertes. Le jour, elles sont fermées.",
-      "Le doseur montre des formes de feuilles. Regarde de jour quelle feuille pousse dans quel bac, puis tourne la serre jusqu'à la nuit et compte.",
+    "dose": [
+      "Le doseur attend un nombre pour chaque forme de feuille. Le carnet, sur la table, dit comment choisir.",
+      "Regarde de jour quelle feuille pousse dans quel bac. Puis tourne la serre jusqu'à la nuit, et compte les fleurs ouvertes.",
       "Bac A, feuilles rondes. Bac B, fougères. Bac C, étoiles. Bac D, cœurs.",
       "De gauche à droite : 4, 2, 5, 3. Puis touche « Nourrir »."
     ],
-    [
-      "Ilse a gravé des signes sur les verres. On ne les voit que lorsque le soleil est juste derrière.",
-      "Tourne la serre et suis le soleil depuis l'aube, à gauche, jusqu'au soir, à droite. Note chaque signe.",
-      "Un des six verres est nu. Un signe revient deux fois.",
-      "Losange, triangle, carré, triangle, rond."
+    "fruit": [
+      "Quelque chose a mûri.",
+      "Prends le fruit doré, sur la liane au-dessus du bac B."
     ],
-    [
-      "La lettre d'Ilse dit ce qui endort FLORE.",
+    "pod": [
+      "Ce fruit sent la viande. Qui pourrait en vouloir ?",
+      "Utilise le fruit sur la plante à mâchoires, dans son pot."
+    ],
+    "key": [
+      "La plante est restée la gueule ouverte.",
+      "Prends la clé sur sa langue."
+    ],
+    "drawer": [
+      "Une petite clé en laiton. Le carnet dit ce qu'elle ouvre.",
+      "Utilise la clé sur le tiroir de la table."
+    ],
+    "crank": [
+      "L'eau a emporté quelque chose, et ici, l'eau flotte.",
+      "Une grosse bulle dérive à gauche du volant. Touche-la."
+    ],
+    "panel": [
+      "Une manivelle à bout carré. Il y a un trou carré quelque part.",
+      "Utilise la manivelle sur le panneau des volets, à côté du sas."
+    ],
+    "letter": [
+      "Le tiroir est ouvert.",
+      "Lis la lettre d'Ilse, dans le tiroir de la table."
+    ],
+    "shut": [
+      "FLORE ne vit que de lumière. Que se passe-t-il s'il n'y en a plus du tout ?",
       "Chaque bouton bascule un volet et ceux qui le touchent, en haut, en bas et sur les côtés. Il faut tous les fermer.",
       "Appuyer deux fois sur le même bouton ne change rien, et l'ordre ne compte pas. Quatre boutons suffisent.",
       "En partant de l'état du début : le deuxième et le troisième de la première rangée, puis le deuxième et le troisième de la deuxième."
+    ],
+    "door": [
+      "Il fait tout à fait noir. Va voir la porte du sas.",
+      "Les feuilles qui luisent se lisent de gauche à droite.",
+      "Touche les feuilles à côté de la porte : ronde, fougère, étoile, cœur."
     ]
-  ],
-  "docs": [
-    "<h3>Arrosage</h3><p>L'eau vient du réservoir, en haut à gauche. Chaque tuyau de verre tourne d'un quart de tour.</p><table><tr><td>Bacs A, B, C</td><td>à relier</td></tr><tr><td>Bac D</td><td>déjà plein, ne pas relier</td></tr></table><p class=\"gap\">L'eau doit passer par les neuf tuyaux. La moindre ouverture dans le vide est une fuite, et la pompe refuse.</p>",
-    "<h3>Carnet d'Ilse</h3><p>Une dose par fleur ouverte, ni plus ni moins. Je compte dans le bac de chaque espèce.</p><p>Le jour, c'est inutile : tout est fermé. Je tourne la serre avec le volant jusqu'à ce que le soleil passe dessous, et j'attends qu'elles s'ouvrent.</p><p>Le doseur ne connaît pas les bacs. Il ne connaît que les feuilles.</p>",
-    "<h3>Carte pour celui qui viendra</h3><p>L'air se relance avec cinq signes. Je les ai gravés dans les verres, là où passe le soleil. On ne les lit qu'à contre-jour, avec le soleil exactement derrière.</p><p>L'ordre est celui d'une journée : on commence à l'aube.</p>",
-    "<h3>Lettre d'Ilse</h3><p>FLORE n'est pas méchante. Elle garde ce qui pousse, et elle a fini par nous compter dedans.</p><p>Elle ne vit que de lumière. Ferme les neuf volets, tous, et elle s'endormira. Le sas s'ouvre quand personne ne le tient.</p><p>Les boutons sont capricieux : chacun entraîne ses voisins. N'aie pas peur pour les plantes. Le noir leur va très bien.</p>"
-  ]
+  }
 }
