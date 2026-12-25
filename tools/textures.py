@@ -1,7 +1,9 @@
-"""Génère les textures de Hadal (couleur, normales, peinture/rugosité/métal). Toutes sont répétables."""
+"""Génère les textures du moteur (couleur, normales, peinture/rugosité/métal). Toutes sont répétables.
+
+Usage : python3 tools/textures.py engine/tex [nom ...]. Sans nom, tout est refait."""
 import numpy as np, cv2, sys, os
 out = sys.argv[1] if len(sys.argv) > 1 else 'tex'; os.makedirs(out, exist_ok=True)
-rng = np.random.default_rng(7)
+only = sys.argv[2:]; rng = np.random.default_rng(7)
 def fbm(n, beta, lo=1, sx=1, sy=1):
     f = np.hypot(np.fft.fftfreq(n)[:, None] * n * sy, np.fft.rfftfreq(n)[None] * n * sx); f[0, 0] = 1
     a = np.where(f < lo, 0, f ** -beta) * np.exp(2j * np.pi * rng.random((n, n // 2 + 1)))
@@ -16,6 +18,7 @@ def drip(src, k):
 mix = lambda a, b, m: a + (b - a) * m[..., None]
 C = lambda *c: np.array(c, np.float32)
 def save(name, col, h, paint, rough, metal, strength):
+    if only and name not in only: return
     dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * strength; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * strength
     l = 1 / np.sqrt(dx * dx + dy * dy + 1); nrm = np.dstack([-dx * l, dy * l, l]) * .5 + .5
     w = lambda s, im, q: cv2.imwrite(f'{out}/{name}_{s}.webp', np.clip(im, 0, 255).astype(np.uint8)[..., ::-1], [cv2.IMWRITE_WEBP_QUALITY, q])
@@ -67,3 +70,41 @@ d = cv2.distanceTransform((h > .5).astype(np.uint8), cv2.DIST_L2, 5); lz = np.cl
 r = ss(.55, .78, b * .5 + t * .2 + (1 - lz) * g * .35)
 col = np.broadcast_to(C(98, 102, 102), (n, n, 3)) * (.55 + .35 * m)[..., None]; col = mix(col, C(168, 168, 162), lz * wear); col = mix(col, C(92, 50, 26) * 1., r * .75); col = mix(col, C(22, 22, 20), (g - lz).clip(0, 1) * .55)
 save('floor', col, lz * 5 + t * .5 + m, 1 - r, np.clip(.62 - .32 * lz * wear + .15 * t - ss(.6, .75, b) * .4, .08, 1), (1 - r) * .85, .45)
+
+# Matières des épisodes suivants. Chacune a sa propre graine, pour ne pas changer les autres.
+def wood(name, seed, base, dark, planks, varnish):
+    """Planches : fil du bois étiré, nœuds, joints. varnish : 0 bois sec, 1 vernis brillant."""
+    global rng; rng = np.random.default_rng(seed); n = 1024; grain, fine, big = fbm(n, 1.1, 3, sx=1, sy=.06), fbm(n, .55, 20, sx=1, sy=.05), fbm(n, 1.7, 1, sx=1, sy=.3)
+    y = np.arange(n)[:, None] * np.ones((1, n)); r = n // planks; j = (y // r).astype(int); shift = rng.integers(0, n, planks); tone = rng.random(planks).astype(np.float32)
+    x = np.arange(n)[None] * np.ones((n, 1)); xs = ((x + shift[j]) % n).astype(int); yi = y.astype(int); grain, fine, big = grain[yi, xs], fine[yi, xs], big[yi, xs]
+    ring = .5 + .5 * np.sin((big * 26 + grain * 5) * 2.2); joint = np.minimum(y % r, r - 1 - y % r); end = np.minimum(xs, n - xs); gap = np.clip(1 - np.minimum(joint, end) / 2.6, 0, 1)
+    col = mix(np.broadcast_to(C(*base), (n, n, 3)), C(*dark), np.clip(.55 * ring * (.4 + .6 * grain) + .35 * fine + .3 * tone[j] - .12, 0, 1)); col = col * (.86 + .24 * big)[..., None]; col = mix(col, C(12, 8, 6), gap * .92)
+    sc = scratches(n, 160, 160) * (1 - .6 * varnish); col = col * (1 + .22 * sc)[..., None]
+    save(name, col, grain * (2.2 - varnish) + fine * 1.4 - gap * 6 - sc * .4, 1 - gap, np.clip(.62 - .38 * varnish + .16 * fine + .12 * ring - .05 * big + gap * .3, .06, 1), np.zeros((n, n), np.float32), .5)
+wood('oak', 21, (150, 104, 62), (74, 44, 24), 8, .35)
+wood('walnut', 22, (104, 58, 34), (38, 18, 10), 4, .9)
+wood('barn', 23, (128, 118, 104), (54, 46, 40), 8, 0)
+
+def stone(name, seed, base, rows, soft):
+    """Pierres taillées en assises décalées, avec éclats et salissures."""
+    global rng; rng = np.random.default_rng(seed); n = 1024; big, mid, fine, tiny = fbm(n, 1.8), fbm(n, 1.2, 5), fbm(n, .8, 24), fbm(n, .3, 90); r = n // rows
+    y = np.arange(n)[:, None] * np.ones((1, n)); x = np.arange(n)[None] * np.ones((n, 1)); wob = (mid - .5) * 14; j = (((y + wob) % n) // r).astype(int); w = n // (rows // 2)
+    bx = (x + wob + (j % 2) * w / 2) % n; i = (bx // w).astype(int); d = np.minimum(np.minimum((y + wob) % r, r - (y + wob) % r), np.minimum(bx % w, w - bx % w)); tone = rng.random((rows + 1, rows + 1)).astype(np.float32)[j % (rows + 1), i % (rows + 1)]
+    gap = 1 - ss(2, 11, d + (fine - .5) * 9); chip = ss(.7, .8, mid * .6 + fine * .4); col = np.broadcast_to(C(*base), (n, n, 3)) * (.62 + .3 * tone + .28 * mid + .12 * tiny)[..., None]
+    col = mix(col, C(*base) * .42, np.clip(gap * .9 + ss(.55, .95, big) * .45, 0, 1)); col = mix(col, C(*base) * 1.16, chip * .3)
+    save(name, col, ss(0, 26 * soft, d) * 9 + mid * 3.5 + fine * 2 - chip * 1.6, 1 - gap, np.clip(.78 + .16 * fine - .1 * chip, 0, 1), np.zeros((n, n), np.float32), .55)
+stone('stone', 31, (132, 126, 118), 8, 1)
+
+def soil():
+    global rng; rng = np.random.default_rng(41); n = 512; big, mid, fine = fbm(n, 1.4, 2), fbm(n, .9, 10), fbm(n, .35, 40); h = np.zeros((n, n), np.float32)
+    for _ in range(900): cv2.circle(h, tuple(int(v) for v in rng.integers(0, n, 2)), int(rng.integers(2, 9)), float(rng.random()), -1, cv2.LINE_AA)
+    h = blur(h, 1.2); col = np.broadcast_to(C(74, 52, 36), (n, n, 3)) * (.4 + .4 * mid + .35 * h + .2 * fine)[..., None]; col = mix(col, C(70, 92, 40), ss(.6, .85, big) * .55)
+    save('soil', col, h * 7 + mid * 6 + fine * 2, np.ones((n, n), np.float32), np.full((n, n), .95, np.float32), np.zeros((n, n), np.float32), .7)
+soil()
+
+def cloth():
+    """Velours : poil fin, zones couchées."""
+    global rng; rng = np.random.default_rng(51); n = 512; big, mid, fine = fbm(n, 1.6, 2), fbm(n, 1.1, 6), fbm(n, .2, 80); u = np.arange(n); weave = (.5 + .5 * np.sin(u * 2 * np.pi / 4))[None] * (.5 + .5 * np.sin(u * 2 * np.pi / 4))[:, None]
+    col = np.broadcast_to(C(214, 210, 206), (n, n, 3)) * (.62 + .3 * mid + .18 * fine + .1 * weave)[..., None]
+    save('velvet', col, weave * .8 + fine * 1.2 + mid * 2, np.ones((n, n), np.float32), np.clip(.8 + .2 * big, 0, 1).astype(np.float32), np.zeros((n, n), np.float32), .5)
+cloth()

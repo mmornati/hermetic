@@ -4,8 +4,21 @@
 2. Commence par `rules.js` : les solutions et les fonctions qui les vérifient, sans 3D. Écris les tests en même temps, dont un qui prouve que chaque solution est unique.
 3. Écris les textes dans `lang/en.json` et `lang/fr.json`, sur le modèle de l'épisode 1 : `ai`, `goals`, `tips`, `lines`, `hints`, `docs`, plus `spots` et `read`, qui nomment chaque poste et son document. Une réplique qui commence par `*` est une narration. Aucun texte dans le code : `t('goals.0')` va le chercher. Dans la page, `<html data-lang="lang/">` indique le dossier.
 4. Construis la salle avec `engine/build.js` (`mesh`, `box`, `cyl`, `label`, `decal`, `pbr`). `act(objet, poste, fonction)` rend un objet manipulable.
-5. Dans `main.js`, dans cet ordre : construire la scène, `mergeStatic()`, `setup()` (postes et clavier), `setupHud()` (textes et repères), puis `loop()`.
-6. Ajoute l'épisode à `index.html` à la racine et un parcours complet dans `tests/`.
+5. Dans `main.js`, dans cet ordre : construire la scène, `mergeStatic()`, `setup()` (postes et clavier), `setupHud()` (textes et repères), puis `launch()`.
+6. Ajoute l'épisode à `episodes/list.js`, son image `card.jpg` (1280 × 720) dans son dossier, et ses textes d'accueil dans `engine/lang/`, sous `home.episodes`. `npm test` refuse un épisode oublié. Écris aussi un parcours complet avec `tests/driver.js`, et ajoute-le à `.github/workflows/ci.yml`.
+
+Afterglow est le modèle à suivre. Undersong est antérieur à `engine/game.js` et gère encore sa partie lui-même.
+
+## Le déroulement d'une partie
+
+`engine/game.js` relie les règles à la salle. `rules.js` fournit `LAST`, `fresh()`, `valid(état)` et `move(état, geste, valeur, rôle)`, qui modifie l'état et rend le nom de ce qui vient de se passer. La salle appelle `act('geste', valeur)`, puis réagit dans `change(état, avant, événement)`. Le moteur s'occupe du reste : reprise après un rechargement, indices, temps, écran de fin, et partage de l'état à deux.
+
+## Les matières et les objets
+
+- Les textures sont dans `engine/tex/`, faites par `tools/textures.py`. Seules celles qu'un épisode demande avec `pbr('nom')` sont chargées.
+- `engine/props.js` fournit la fiche, le cadran, la vanne, les signes et la zone sensible.
+- `grade({...})` règle les couleurs de l'image, et `theme.css` celles de l'interface.
+- `tools` dans `setupHud()` ajoute un repère qui agit sans quitter le centre de la salle.
 
 ## Ajouter une langue
 
@@ -29,7 +42,9 @@ La clé vit dans `engine/mind/vault.worker.js`. Le joueur peut la garder sur son
 
 ## Jouer à deux
 
-Undersong sert d'exemple : `duo.html` et le dossier `duo/`. La page solo n'est pas touchée, et ne peut toujours joindre que son propre site.
+Tain est le modèle à suivre : une seule page `duo.html`, une seule salle construite selon le rôle, et `engine/game.js` qui partage l'état. `move(état, geste, valeur, rôle)` décide qui a le droit de faire quoi, `send()` transmet ce qui ne change pas les règles (la position de l'autre joueur), et la clé `station` ou `surface` des textes remplace les textes communs. Le relais n'a que ces deux noms de rôle : garde-les dans le code, et donne-leur un autre nom dans `roles`.
+
+Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.html` chargent le même `boot.js`, et `rules.js` donne un jeu de solutions par mode. Undersong, plus ancien, ajoute un mode à deux à un jeu solo : `duo.html` et le dossier `duo/`. La page solo n'est pas touchée, et ne peut toujours joindre que son propre site.
 
 1. Choisis qui décide. Un seul des deux joueurs, la station dans Undersong, juge les énigmes et partage l'état avec `session.room.share(état)`. L'autre affiche cet état et n'envoie que des gestes avec `session.room.send({ k: 'geste' })`.
 2. Répartis les informations : chaque énigme doit avoir besoin des deux. Prends d'autres solutions qu'en solo (`SETS` dans `rules.js`), et prouve-les dans un test comme `tests/duo.test.js`.

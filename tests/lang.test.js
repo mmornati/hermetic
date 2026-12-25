@@ -25,7 +25,7 @@ for (const f of folders) {
 const get = (o, p) => p.split('.').reduce((v, k) => v?.[k], o);
 // Même fusion que engine/i18n.js : le dernier dossier l'emporte, clé par clé.
 const plain = v => v && typeof v === 'object' && !Array.isArray(v), merge = (a, b) => { for (const k in b) a[k] = plain(a[k]) && plain(b[k]) ? merge(a[k], b[k]) : b[k]; return a; };
-const pages = ['index.html', ...folders.slice(1).map(f => f.endsWith('duo/lang/') ? f.replace('duo/lang/', 'duo.html') : f.replace('lang/', 'index.html'))];
+const pages = ['index.html', ...folders.slice(1).map(f => f.endsWith('duo/lang/') ? f.replace('duo/lang/', 'duo.html') : f.replace('lang/', existsSync(at(f.replace('lang/', 'index.html'))) ? 'index.html' : 'duo.html'))];
 for (const page of pages) test(`${page} : le texte affiché avant le chargement est celui de ${DEFAULT}.json`, () => {
   const html = read(page), own = (html.match(/data-lang="([^"]+)"/)?.[1].split(' ') || []).map(f => page.replace(/[^/]+$/, f)), all = ['engine/lang/', ...own].map(f => JSON.parse(read(f + DEFAULT + '.json'))).reduce(merge, {});
   for (const [, key, text] of html.matchAll(/data-t="([^"]+)"[^>]*>([^<]*)</g)) if (text.trim()) assert.equal(text, get(all, key), key);

@@ -20,3 +20,11 @@ export const sound = {
   pump() { noise(180, 1, .6, 4.5, .5, 90, 'lowpass'); osc('triangle', 48, .5, 4, .22, 62); }, note(i, v = 1) { osc('sine', NOTES[i], .05, .9, .26 * v); osc('sine', NOTES[i] * 2.01, .06, .6, .06 * v); osc('triangle', NOTES[i] / 2, .08, 1, .12 * v); },
   low() { osc('sine', 120, .1, 1.2, .3, 60); }, whale() { osc('sine', 74, .8, 3.8, .5, 210); osc('triangle', 150, 1.2, 3.4, .14, 72); setTimeout(() => osc('sine', 230, .7, 3, .25, 66), 2200); }
 };
+// Sons d'action ajoutés par les épisodes suivants, à partir des mêmes briques.
+Object.assign(sound, {
+  servo() { osc('sawtooth', 90, .04, .5, .05, 170); noise(1200, 6, .05, .45, .12, 700); }, water() { noise(700, 1.2, .3, 2.6, .45, 380, 'lowpass'); for (let i = 0; i < 6; i++) setTimeout(() => osc('sine', 420 + Math.random() * 500, .004, .1, .12, 900), 200 + i * 230); },
+  chime(i = 0) { const f = [523, 659, 784, 988, 1175][i % 5]; osc('sine', f, .005, 1.6, .2); osc('sine', f * 2.76, .005, .6, .05); }, bloom() { [0, 1, 2, 3, 4].forEach(i => setTimeout(() => sound.chime(i), i * 170)); }, drop() { osc('sine', 900, .003, .09, .16, 380); },
+  tick(k = 0) { noise(k ? 2100 : 1500, 12, .001, .04, .5); osc('square', k ? 420 : 310, .001, .025, .05); }, crack() { noise(5000, .5, .001, .16, .7, 700, 'lowpass'); noise(260, .7, .03, 2.2, .7, 50, 'lowpass'); }, grind() { noise(700, 5, .02, .35, .5, 240); osc('sawtooth', 70, .01, .3, .1, 45); },
+  puff() { noise(1400, .8, .01, .3, .3, 260, 'lowpass'); }, ratchet() { for (let i = 0; i < 3; i++) setTimeout(() => noise(2600, 8, .001, .03, .3), i * 55); }, shine() { [0, 2, 3, 4, 2, 4].forEach((k, i) => setTimeout(() => sound.chime(k), i * 90)); noise(5200, 2, .5, 1.4, .06, 8000); },
+  bell(n = 1) { for (let i = 0; i < n; i++) setTimeout(() => { for (const [f, v] of [[196, .26], [392, .12], [523, .08], [784, .05]]) osc('sine', f, .004, 2.6, v); }, i * 900); }
+});

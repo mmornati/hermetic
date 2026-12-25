@@ -14,6 +14,38 @@ Quatre énigmes, en solo ou [à deux](https://hermetic.mornati.net/episodes/01-u
 
 **Commandes.** Glisse pour regarder, clique ou touche pour agir. Au clavier : flèches pour regarder, `1` à `4` pour aller à un poste, `Échap` pour reculer, `S` pour les documents.
 
+## Épisode 2 : Afterglow
+
+<a href="https://hermetic.mornati.net/episodes/02-afterglow/"><img src="episodes/02-afterglow/card.jpg" alt="La serre, la nuit : des fleurs lumineuses et une planète à anneaux" width="100%"></a>
+
+> Une serre tourne autour d'une planète géante. L'équipage est parti, les plantes ont tout envahi, et la jardinière artificielle trouve que tu ferais une très belle bouture.
+
+En solo. Tu orientes la serre pour amener le soleil, ou la nuit : certains indices ne se voient que le jour, d'autres que dans le noir.
+
+## Épisode 3 : Tain
+
+<a href="https://hermetic.mornati.net/episodes/03-tain/duo.html"><img src="episodes/03-tain/card.jpg" alt="Un salon abandonné, dont le miroir montre la même pièce éclairée pour une fête" width="100%"></a>
+
+> Deux personnes entrent dans la même pièce, chacune de son côté du miroir. L'une est en 1923, l'autre en 1983. Une seule date est la bonne.
+
+À deux. Le miroir ne montre jamais ton reflet : il montre la salle de l'autre joueur, en direct, à soixante ans d'écart. Ce que l'un cache dans le passé, l'autre le retrouve, ou pas.
+
+## Épisode 4 : Standstill
+
+<a href="https://hermetic.mornati.net/episodes/04-standstill/"><img src="episodes/04-standstill/card.jpg" alt="L'intérieur d'une tour d'horloge, avec la foudre, la pluie et des éclats de verre arrêtés en l'air" width="100%"></a>
+
+> Minuit moins une. L'horloge s'est arrêtée, et tout le reste avec elle : la pluie, la foudre, un pigeon. Toi seul peux pousser le temps.
+
+En solo. Tu pousses le temps dans les deux sens, et toute la tour suit : les roues, la pluie, les éclats de verre.
+
+## Épisode 5 : Sleeper
+
+<a href="https://hermetic.mornati.net/episodes/05-sleeper/"><img src="episodes/05-sleeper/card.jpg" alt="Une voiture-lits la nuit : bois verni, couchettes éclairées, et une forêt sous la neige et l'aurore qui défile aux fenêtres" width="100%"></a>
+
+> Le train ne s'arrête plus aux gares. Dans la couchette 7, quelqu'un dort depuis le départ.
+
+[En solo](https://hermetic.mornati.net/episodes/05-sleeper/) dans la voiture-lits, ou [à deux](https://hermetic.mornati.net/episodes/05-sleeper/duo.html) : l'un dans la voiture, l'autre dans la locomotive, avec d'autres solutions. Le paysage est une vraie boucle de voie, et les énigmes s'y lisent.
+
 ## Lancer en local
 
 ```bash

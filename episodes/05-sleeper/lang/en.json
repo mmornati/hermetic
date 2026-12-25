@@ -1,0 +1,146 @@
+{
+  "page": {
+    "title": "Sleeper · Hermetic",
+    "description": "A 3D escape room in your browser. A night train under the northern lights, windows that lie in the tunnels, and someone who has been asleep since departure.",
+    "canvas": "3D view of the sleeping car"
+  },
+  "title": {
+    "episode": "Hermetic, episode 5",
+    "intro": "The train no longer stops at stations. Outside there is snow, the northern lights, and always the same loop. In berth 7, someone has been asleep since departure.",
+    "play": "Get on board",
+    "loading": "Warming up the car…"
+  },
+  "ai": "NOCTURNE",
+  "end": {
+    "title": "End of the line.",
+    "text": "It is daylight. In berth 7, the bed is unmade and still warm. You step down onto the platform, and you wake up.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "spots": {
+    "signals": "Signals",
+    "line": "Line",
+    "lamps": "Window",
+    "brake": "Brake"
+  },
+  "read": {
+    "signals": "Read the sheet",
+    "line": "Read the table",
+    "lamps": "Read the note",
+    "brake": "Read the rules"
+  },
+  "tools": {
+    "watch": "Berth 7"
+  },
+  "room": {
+    "papers": [
+      "SIGNALS",
+      "LINES",
+      "REFLECTIONS",
+      "STOPPING"
+    ],
+    "stops": [
+      "Brumal",
+      "Sorbier",
+      "Givrine"
+    ],
+    "tunnel": "tunnel",
+    "line": "Line",
+    "brake": "Emergency brake",
+    "route": "Switch",
+    "speed": "SPEED",
+    "watch": "*Someone is asleep, facing the wall. Their watch has stopped at 5:40."
+  },
+  "goals": [
+    [
+      "Turn the lights back on",
+      "The box is to the right of the door, in front of you. It must repeat the four signals along the track."
+    ],
+    [
+      "Find the right line",
+      "Count the bridges from one station to the next. The selector is behind you."
+    ],
+    [
+      "Believe the reflection",
+      "Wait for the tunnel, and look into the window. The switches are below it."
+    ],
+    [
+      "Stop the train at the right station",
+      "The watch in berth 7 tells you which. Pull the brake after the yellow board."
+    ],
+    [
+      "End of the line",
+      ""
+    ]
+  ],
+  "tips": {
+    "signals": "Touch a lens to change its colour. The first one is on the left.",
+    "line": "Touch the number to change lines, then pull the red lever.",
+    "lamps": "Touch a switch: that berth's lamp changes. Drag the view to turn your head.",
+    "brake": "Watch for the yellow disc outside, then touch the red handle."
+  },
+  "lines": {
+    "start": [
+      "*A jolt wakes you, standing in a dark carriage. The train is racing through a tunnel.",
+      "Keep your voice down, please. I am NOCTURNE, the voice of this train. Someone is asleep in berth 7."
+    ],
+    "lights": [
+      "*The lamps come on one by one, all the way down the car.",
+      "There. You see, all is well. We are moving, and it is snowing."
+    ],
+    "wrongLine": [
+      "*The lever swings back by itself. This is not the line you see going past."
+    ],
+    "route": [
+      "*The train leans gently, and takes another track under the same snow.",
+      "That was the morning line. I never take it. Mornings make me nervous.",
+      "*In the tunnel, the windows will show the car. Look closely to see if it is the same one."
+    ],
+    "berth": [
+      "*The car and its reflection agree at last. A curtain opens.",
+      "Quieter, please. If they wake up, I do not know what will become of us."
+    ],
+    "early": [
+      "*The train slows, then picks up again. No station is announced here."
+    ],
+    "wrongStop": [
+      "*The train slows, then picks up again. This station's time is not the right one."
+    ],
+    "stop": [
+      "*The wheels scream. For the first time, the platform stops in front of the window.",
+      "Ah. Morning already.",
+      "I do not blame you. No one can sleep forever. Step down: this is your station."
+    ]
+  },
+  "hints": [
+    [
+      "Look through the windows, on the right. Four coloured signals go by on every lap.",
+      "The first is the one after the tunnel exit. One loop takes a little over a minute and a half.",
+      "There is one before Brumal station, one before Sorbier, one before Givrine, and one after it.",
+      "From left to right: green, red, yellow, red."
+    ],
+    [
+      "You can see and hear a bridge: its girders flicker past the windows.",
+      "Count the bridges between two stations, then look for the only line in the table that fits.",
+      "There are two bridges between Brumal and Sorbier, and three between Sorbier and Givrine.",
+      "It is line 4. Set the number to 4, then pull the red lever."
+    ],
+    [
+      "In the tunnel, look at the berth lamps in the window, then behind you.",
+      "A mirror swaps left and right. Trust the numbers, not the places.",
+      "The reflection shows four lamps lit, exactly one per column.",
+      "Turn on 2, 3, 6 and 8, and turn off all the others."
+    ],
+    [
+      "Go and look at berth 7: a watch is hanging next to the sleeper.",
+      "It says 5:40. Look at the clocks on the platforms while the train slows down.",
+      "That is the time at Sorbier, the second station after the tunnel.",
+      "When the yellow disc before Sorbier passes the window, pull the brake within five seconds. It comes right after the two bridges."
+    ]
+  ],
+  "docs": [
+    "<h3>Lighting failure</h3><p>The car lights up again only if the box repeats <b>the four signals along the track</b>.</p><p>From left to right, in the order they go by. <b>The first is the one after the tunnel exit.</b></p><p class=\"gap\">Three possible colours: red, green, yellow. If you miss one, it will come round again. Everything does, on this line.</p>",
+    "<h3>Table of lines</h3><p>Number of bridges from one station to the next.</p><table><tr><th>Line</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>1</td><td>3</td><td>2</td></tr><tr><td>2</td><td>3</td><td>2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>5</td><td>3</td><td>1</td><td>2</td></tr><tr><td>6</td><td>1</td><td>2</td><td>3</td></tr></table><p class=\"gap\">The train believes it is on one line, and is on another. Tell it which one it really sees, and it will let itself be guided. One lap is not always enough: count carefully.</p>",
+    "<h3>About the windows</h3><p>In the open, they show the outside. <b>In the tunnel, they show the car</b>, like any window at night.</p><p>But it is not quite the same car. The lamps are not the same, and someone is standing in it.</p><p class=\"gap\">The reflection is the one that is right. Make the real lamps agree with it. A mirror swaps left and right, but it does not change the numbers.</p>",
+    "<h3>Emergency stop</h3><p>The train slows down in stations, and does not stop. A <b>yellow</b> disc announces each platform.</p><p>Pull the brake <b>just after the disc</b>. Any earlier or later, and the train picks up again.</p><p class=\"gap\">The passenger in berth 7 must get off <b>at the time on their watch</b>. It has stopped. So have the station clocks, each at its own time.</p>"
+  ]
+}

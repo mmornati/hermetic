@@ -26,10 +26,42 @@ Four puzzles, solo or [as a pair](https://hermetic.mornati.net/episodes/01-under
 
 **Controls.** Drag to look around, click or tap to act. On a keyboard: arrows to look, `1` to `4` to walk to a station, `Esc` to step back, `S` for the documents.
 
+## Episode 2: Afterglow
+
+<a href="https://hermetic.mornati.net/episodes/02-afterglow/"><img src="episodes/02-afterglow/card.jpg" alt="The greenhouse at night, with glowing flowers and a ringed planet" width="100%"></a>
+
+> A greenhouse circles a giant planet. The crew is gone, the plants have taken over, and the artificial gardener thinks you would make a lovely cutting.
+
+Solo, in English and French. You steer the greenhouse to bring the sun, or the night: some clues only show by day, others only in the dark.
+
+## Episode 3: Tain
+
+<a href="https://hermetic.mornati.net/episodes/03-tain/duo.html"><img src="episodes/03-tain/card.jpg" alt="A dark, abandoned drawing room whose mirror shows the same room lit for a party" width="100%"></a>
+
+> Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right.
+
+For two, in English and French. The mirror never shows your reflection: it shows the other player's room, live, sixty years away. What one hides in the past, the other finds, or does not.
+
+## Episode 4: Standstill
+
+<a href="https://hermetic.mornati.net/episodes/04-standstill/"><img src="episodes/04-standstill/card.jpg" alt="Inside a clock tower, with lightning, rain and broken glass frozen in mid-air" width="100%"></a>
+
+> One minute to midnight. The clock has stopped, and everything else with it: the rain, the lightning, a pigeon. Only you can push time.
+
+Solo, in English and French. You push time forward and back, and the whole tower follows: every gear, raindrop and shard of glass is a pure function of the moment you choose.
+
+## Episode 5: Sleeper
+
+<a href="https://hermetic.mornati.net/episodes/05-sleeper/"><img src="episodes/05-sleeper/card.jpg" alt="A sleeping car at night: varnished wood, lit berths, and a snowy forest under the northern lights going past the windows" width="100%"></a>
+
+> The train no longer stops at stations. In berth 7, someone has been asleep since departure.
+
+[Solo](https://hermetic.mornati.net/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.mornati.net/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The landscape is a real loop of track, and the puzzles are read from it.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.
-- **Textures from code.** Paint, rust, rivets and tread plate come from [`tools/textures.py`](tools/textures.py). No downloaded art or sound: the audio is synthesised too.
+- **Textures from code.** Paint, rust, rivets, wood, stone and soil come from [`tools/textures.py`](tools/textures.py). No downloaded art or sound: the audio is synthesised too.
 - **Adaptive quality.** When frames get slow, the game lowers resolution, then reflections, then shadows.
 - **Rules kept apart from the scene.** Whether a puzzle is solved is decided in one small file with no 3D in it, so tests can prove each solution exists and is unique.
 - **One text file per language.** The game follows the browser's language and can switch mid-game, down to the labels on the machines. Adding a language [takes two files and one line](docs/new-episode.md#ajouter-une-langue), and tests check that a translation keeps every puzzle solvable.
@@ -60,7 +92,9 @@ CI runs them all on every push and pull request. When they pass on `main`, the s
 ## Layout
 
 ```
-engine/                 shared by every episode: rendering, player, interface, sound
+engine/                 shared by every episode: rendering, player, interface, sound, textures, props
+episodes/list.js        the games shown on the home page
+episodes/02-afterglow/  rules.js decides, engine/game.js runs the game, the rest is the room
 episodes/01-undersong/
   rules.js              puzzles and solutions (spoilers!)
   lang/                 every line of text, one file per language
@@ -76,7 +110,11 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 
 ## Next
 
-- [ ] Episode 2
+- [x] Two players: one in the station, one at the surface
+- [x] Episode 2: Afterglow, a greenhouse in orbit
+- [x] Episode 3: Tain, two rooms and one mirror, for two
+- [x] Episode 4: Standstill, a clock tower where time has stopped
+- [x] Episode 5: Sleeper, a night train, solo or for two
 
 ## License
 

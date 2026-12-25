@@ -13,15 +13,21 @@ R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
 export const scene = new T.Scene(), cam = new T.PerspectiveCamera(65, 1, .05, 220); cam.rotation.order = 'YXZ'; scene.add(cam);
 export const comp = new EffectComposer(R, new T.WebGLRenderTarget(4, 4, {type: T.HalfFloatType, samples: touch ? 2 : 4}));
 const bloom = new UnrealBloomPass(new T.Vector2(4, 4), .5, .6, 1);
-export const lens = new ShaderPass({uniforms: {tDiffuse: {value: null}, t: {value: 0}, hit: {value: 0}},
+export const lens = new ShaderPass({uniforms: {tDiffuse: {value: null}, t: {value: 0}, hit: {value: 0}, dark: {value: new T.Color(.86, 1, 1.06)}, light: {value: new T.Color(1.05, 1, .95)}, sat: {value: 1.08}, edge: {value: 1.05}, fringe: {value: .012}},
   vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform float t,hit;
+  fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform float t,hit,sat,edge,fringe;uniform vec3 dark,light;
   float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}
-  void main(){vec2 d=u-.5;float r=dot(d,d);vec2 o=d*r*(.012+hit*.05);
+  void main(){vec2 d=u-.5;float r=dot(d,d);vec2 o=d*r*(fringe+hit*.05);
   vec3 c=vec3(texture2D(tDiffuse,u+o).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-o).b);
   if(!(c.r>=0.&&c.r<1e4))c.r=0.;if(!(c.g>=0.&&c.g<1e4))c.g=0.;if(!(c.b>=0.&&c.b<1e4))c.b=0.;c=min(c,vec3(12.));
-  c*=1.-r*1.05;float g=dot(c,vec3(.3,.6,.1));c=mix(vec3(g),c,1.08);c*=mix(vec3(.86,1.,1.06),vec3(1.05,1.,.95),smoothstep(0.,.5,g));c+=(h(u*900.+fract(t))-.5)*.018;gl_FragColor=vec4(max(c,0.),1.);}`});
+  c*=1.-r*edge;float g=dot(c,vec3(.3,.6,.1));c=mix(vec3(g),c,sat);c*=mix(dark,light,smoothstep(0.,.5,g));c+=(h(u*900.+fract(t))-.5)*.018;gl_FragColor=vec4(max(c,0.),1.);}`});
 [new RenderPass(scene, cam), lens, bloom, new OutputPass()].forEach(p => comp.addPass(p));
+
+// L'étalonnage de l'épisode : teinte des ombres et des lumières, saturation, vignettage, irisation, exposition et éclat.
+export function grade({ dark, light, sat, edge, fringe, exposure, glow, threshold }) {
+  const u = lens.uniforms; if (dark) u.dark.value.setRGB(...dark); if (light) u.light.value.setRGB(...light); if (sat) u.sat.value = sat; if (edge) u.edge.value = edge; if (fringe) u.fringe.value = fringe;
+  if (exposure) R.toneMappingExposure = exposure; if (glow) bloom.strength = glow; if (threshold) bloom.threshold = threshold;
+}
 
 let ratio = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2), side = false;
 const listeners = [];
