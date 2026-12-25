@@ -1,0 +1,290 @@
+{
+  "page": {
+    "title": "Tain · Hermetic",
+    "description": "A 3D escape game for two, in your browser. The same drawing room, two eras, and a mirror that never shows your reflection.",
+    "canvas": "3D view of the drawing room and its mirror"
+  },
+  "title": {
+    "episode": "Hermetic, episode 3, for two",
+    "intro": "Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right, and you will have to talk to find it.",
+    "loading": "Loading the drawing room…"
+  },
+  "roles": {
+    "station": {
+      "name": "In 1923",
+      "short": "1923",
+      "text": "A fire, candles, a party that never happened. Whatever you touch will last sixty years."
+    },
+    "surface": {
+      "name": "In 1983",
+      "short": "1983",
+      "text": "Moonlight, dust, a torch. You see what time has done to everything else."
+    }
+  },
+  "ai": "ARGENTINE",
+  "end": {
+    "title": "The glass is empty.",
+    "text": "Day breaks over the drawing room, on 29 February 1948. There are no longer two eras or two rooms, and there is no one behind the mirror. You are both on the right side.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "spots": {
+    "candle": "Candles",
+    "clock": "Clock",
+    "hide": "Side table",
+    "date": "Calendar"
+  },
+  "read": {
+    "candle": "Read the card",
+    "clock": "Read the note",
+    "hide": "Read the list",
+    "date": "Read the papers"
+  },
+  "tools": {
+    "chimney": "Fireplace",
+    "piano": "Piano",
+    "frame": "Painting",
+    "floor": "Floorboard",
+    "hand": "Place your hand"
+  },
+  "room": {
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "papers": [
+      "FLAMES",
+      "CLOCK",
+      "OBJECTS",
+      "DATES"
+    ],
+    "picked": [
+      "*The letter is in your hand. Choose a hiding place in the room.",
+      "*The plate is in your hand. Choose a hiding place in the room.",
+      "*The seal is in your hand. Choose a hiding place in the room."
+    ]
+  },
+  "look": [
+    "*The hearth is black right up to the ceiling. The flue caught fire, long ago.",
+    "*Mice have nested in the piano, with everything they could chew.",
+    "*The painting has fallen, facing the window. The sun has almost wiped it out.",
+    "*The board is swollen, and the wood underneath is still damp."
+  ],
+  "lost": [
+    "*In the hearth, you find only ash.",
+    "*In the piano, only crumbs are left, and the marks of tiny teeth.",
+    "*Behind the painting, you find something pale and warped, ruined by the sun.",
+    "*Under the board, you find only grey pulp. Water has been here."
+  ],
+  "lines": {
+    "clear": [
+      "*The black veil burns off the glass, like paper.",
+      "*What is behind it is not your reflection. It is the same room, and someone else.",
+      "Good evening. I am ARGENTINE. I am what lies behind the glass."
+    ],
+    "strikeBad": [
+      "*The clock hiccups, but does not strike."
+    ],
+    "strikeMirror": [
+      "*The clock hiccups. You read it well, but in a mirror."
+    ],
+    "struck": [
+      "*Both clocks strike together, sixty years apart."
+    ],
+    "hideGood": [
+      "*Something has held, on the other side."
+    ],
+    "hideBad": [
+      "*On the other side, sixty years go by at once. The object did not last."
+    ],
+    "hideFull": [
+      "*That hiding place is already taken."
+    ],
+    "pickFirst": [
+      "*Your hands are empty. First, take an object from the side table."
+    ],
+    "cold": [
+      "*The glass stays cold. This is not the right date."
+    ],
+    "coldOther": [
+      "*A hand rests on the far side, then pulls away. The glass stayed cold."
+    ],
+    "handMine": [
+      "*The glass warms under your hand. One is missing, on the far side."
+    ],
+    "handTheirs": [
+      "*A hand rests on the other side of the glass. Quick, place yours against it."
+    ],
+    "through": [
+      "*Two hands, one glass. It turns warm, then liquid.",
+      "Wait. If you both leave, I will have no one left to show.",
+      "…Go on. I will keep the light."
+    ]
+  },
+  "station": {
+    "goals": [
+      [
+        "Break through the veil on the mirror",
+        "Go to the candles, in front of you. The other player has half of the rules."
+      ],
+      [
+        "Set the clock right",
+        "It is behind you, left of the door. You only control the short hand."
+      ],
+      [
+        "Hide the three objects for sixty years",
+        "Take them from the side table. The other player knows what became of each hiding place."
+      ],
+      [
+        "Set the right date",
+        "The calendar is on the desk. You set the day and the month. Then place your hands on the glass, together."
+      ],
+      [
+        "Step through",
+        ""
+      ]
+    ],
+    "tips": {
+      "candle": "Touch a candle: its flame crosses to the other side of the glass, or comes back.",
+      "clock": "Touch the dial to move the short hand forward. Pull the chain beside it to strike.",
+      "hide": "Touch an object to take it, then choose a hiding place in the room.",
+      "date": "Touch a digit or the month to change it."
+    },
+    "lines": {
+      "start": [
+        "*31 December 1923. The table is set, the fire is lit, and no one has come.",
+        "*The great mirror is black. Behind it, something moves."
+      ],
+      "struck": [
+        "*Both clocks strike together, sixty years apart.",
+        "The person across from you is only an image, you know. I make them very lifelike.",
+        "*Three objects have appeared on the side table."
+      ],
+      "kept": [
+        "*On the other side, three objects are waiting, unharmed. The ink has had time to appear.",
+        "The calendar is right, believe me. It is 31 December 1923, and so it will stay."
+      ]
+    },
+    "hints": [
+      [
+        "The card gives only two rules. The other player has three.",
+        "A flame burns on one side at a time. Write down five places, and work out who has each one.",
+        "The middle one is on your side, the left one is across. So the right one is on your side.",
+        "On your side, the second, third and fifth must burn, counting from the left."
+      ],
+      [
+        "Your note is about the long hand, but the other player controls it. And theirs is about the short one.",
+        "The hand was seen in a mirror: left and right are swapped. Up and down do not change.",
+        "Twenty past in a mirror is forty past. Tell the other player, and ask what their note says.",
+        "It is 9:40. Move the short hand forward nine steps, then pull the chain."
+      ],
+      [
+        "Your list says what each object fears. Ask the other player what happened to each hiding place.",
+        "There was fire in the fireplace, mice in the piano, sunlight on the painting, water under the floorboard.",
+        "They all fear fire, so the fireplace is no use. Each object can stand only one of the other three.",
+        "The letter behind the painting, the plate in the piano, the seal under the floorboard."
+      ],
+      [
+        "The three objects have reached 1983. The other player can read them now.",
+        "Your table gives a day of the week for each leap year. The other player knows that day, and a limit.",
+        "The day that comes back only every four years is 29 February.",
+        "Set 2, 9 and February. The other player sets 48. Then both place a hand on the glass."
+      ]
+    ],
+    "docs": [
+      "<h3>To whoever lights the candles</h3><p>Five flames for two rooms. Each burns on one side or the other, never on both.</p><p><b>1.</b> I keep three on my side, in 1923.</p><p><b>2.</b> The two ends of the row are never on the same side.</p><p class=\"gap\">Left is the same for both of us. The other half of the rules is across the glass. <i>Odile</i></p>",
+      "<h3>The moment everything stopped</h3><p>The dial has no numbers, and I did not dare turn round. I looked at the clock in the mirror.</p><p>There, the <b>long</b> hand stood where <b>twenty past</b> should be.</p><p class=\"gap\">The works in this room now drive only the short hand. The other one stayed across the glass. <i>Odile</i></p>",
+      "<h3>Three objects that fell from the mirror</h3><p>They are still silent. The ink and the picture will take years to appear. They must be hidden here, each in its place, and they must last.</p><table><tr><th>Object</th><th>Fears</th></tr><tr><td>The letter</td><td>mice, water, fire</td></tr><tr><td>The photographic plate</td><td>daylight, water, fire</td></tr><tr><td>The wax seal</td><td>daylight, mice, fire</td></tr></table><p class=\"gap\">Four hiding places: the fireplace, the piano, behind the painting, the floorboard.</p>",
+      "<h3>Table of leap years</h3><p>The day of the week on which the extra day falls.</p><table><tr><td>1924</td><td>Friday</td></tr><tr><td>1928</td><td>Wednesday</td></tr><tr><td>1932</td><td>Monday</td></tr><tr><td>1936</td><td>Saturday</td></tr><tr><td>1940</td><td>Thursday</td></tr><tr><td>1944</td><td>Tuesday</td></tr><tr><td>1948</td><td>Sunday</td></tr><tr><td>1952</td><td>Friday</td></tr><tr><td>1956</td><td>Wednesday</td></tr><tr><td>1960</td><td>Monday</td></tr><tr><td>1964</td><td>Saturday</td></tr><tr><td>1968</td><td>Thursday</td></tr><tr><td>1972</td><td>Tuesday</td></tr><tr><td>1976</td><td>Sunday</td></tr><tr><td>1980</td><td>Friday</td></tr></table><p class=\"gap\">Only one date is right: the day this mirror was hung. When the calendar shows it, place your hands on the glass, one facing the other. <i>Odile</i></p>"
+    ]
+  },
+  "surface": {
+    "goals": [
+      [
+        "Break through the veil on the mirror",
+        "Go to the candles, in front of you. The other player has half of the rules."
+      ],
+      [
+        "Set the clock right",
+        "It is behind you, left of the door. You only control the long hand."
+      ],
+      [
+        "Find three objects, unharmed",
+        "They come from 1923. See what time has done to the hiding places, and describe it."
+      ],
+      [
+        "Set the right date",
+        "Read the three objects, on the desk. You set the year. Then place your hands on the glass, together."
+      ],
+      [
+        "Step through",
+        ""
+      ]
+    ],
+    "tips": {
+      "candle": "Touch a candle: its flame crosses to the other side of the glass, or comes back.",
+      "clock": "Touch the dial to move the long hand forward five minutes. Pull the chain beside it to strike.",
+      "hide": "The side table is empty. Everything happens in the hiding places around the room.",
+      "date": "Touch one of the last two digits of the year to change it."
+    },
+    "lines": {
+      "start": [
+        "*1983. The house has been shut for a long time. Your torch is the only light.",
+        "*The great mirror is black. Behind it, something glows."
+      ],
+      "struck": [
+        "*Both clocks strike together, sixty years apart.",
+        "The person across from you is only a memory, you know. They left long ago.",
+        "*On the other side, three objects have appeared on the side table."
+      ],
+      "hideGood": [
+        "*An object has just appeared, aged but whole."
+      ],
+      "kept": [
+        "*Three objects are waiting for you, unharmed. The ink has had time to appear. What they say is written down at the desk.",
+        "Leave that calendar alone. Over there, nothing will ever move again, I assure you."
+      ]
+    },
+    "hints": [
+      [
+        "The sheet gives only three rules. The other player has two.",
+        "A flame burns on one side at a time. Write down five places, and work out who has each one.",
+        "The left one is on your side, the middle one is across. So the right one is across.",
+        "On your side, the first and fourth must burn, counting from the left."
+      ],
+      [
+        "Your note is about the short hand, but the other player controls it. And theirs is about the long one.",
+        "The hand was seen in a mirror: left and right are swapped. Up and down do not change.",
+        "Between two and three in a mirror is between nine and ten. Tell the other player.",
+        "It is 9:40. Move the long hand forward eight steps, then pull the chain."
+      ],
+      [
+        "Look at the four hiding places. The inventory helps to make sense of what you see.",
+        "Tell the other player what happened to each one: fire, mice, sunlight or water.",
+        "The fireplace burned, the piano has mice, the painting got the sun, the floorboard got the water.",
+        "The letter behind the painting, the plate in the piano, the seal under the floorboard. The other player places them."
+      ],
+      [
+        "Read the three objects at the desk, then tell the other player what they say.",
+        "The letter gives the day and month, the plate the day of the week, the seal a limit. The other player has a table of years.",
+        "Two years in their table have a 29 February that falls on a Sunday. The seal rules out the later one.",
+        "Set 4 and 8. The other player sets 29 February. Then both place a hand on the glass."
+      ]
+    ],
+    "docs": [
+      "<h3>On the back of a card, in faded ink</h3><p>Five flames for two rooms. Here are the other rules.</p><p><b>3.</b> The first on the left is on your side, in 1983.</p><p><b>4.</b> The middle one is not.</p><p><b>5.</b> Your flames are never next to each other.</p><p class=\"gap\">Left is the same for both of us. <i>Odile</i></p>",
+      "<h3>The moment everything stopped</h3><p>A dial with no numbers. I saw it in the mirror, over my shoulder.</p><p>There, the <b>short</b> hand stood <b>between two and three</b>.</p><p class=\"gap\">The works in this room now drive only the long hand. The other one stayed across the glass. <i>Odile</i></p>",
+      "<h3>Inventory, 1983</h3><p><b>Fireplace.</b> Soot up to the ceiling. Sealed off.</p><p><b>Piano.</b> Keys missing. Nests inside.</p><p><b>Painting.</b> Fallen, left facing the window. Colours gone.</p><p><b>Floor.</b> One swollen board, a dark stain around it.</p><p class=\"gap\">The house has been emptied. If anyone hid something here, let us hope they chose well.</p>",
+      "<h3>What the three objects say</h3><p><b>The letter.</b> “The mirror was hung on a day that comes back only every four years. Not in 1923, not in 1983: those are only its two reflections.”</p><p><b>The photographic plate.</b> Two workmen are carrying a large mirror. On the wall behind them, a tear-off calendar: SUNDAY.</p><p><b>The seal.</b> “House closed in 1960. No one has entered since.”</p><p class=\"gap\">When the calendar shows the right date, place your hands on the glass, one facing the other.</p>"
+    ]
+  }
+}

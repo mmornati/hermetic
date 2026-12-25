@@ -22,6 +22,14 @@ Quatre énigmes, en solo, en français ou en anglais. Le jeu suit la langue du n
 
 En solo. Tu orientes la serre pour amener le soleil, ou la nuit : certains indices ne se voient que le jour, d'autres que dans le noir.
 
+## Épisode 3 : Tain
+
+<a href="https://hermetic.mornati.net/episodes/03-tain/duo.html"><img src="episodes/03-tain/card.jpg" alt="Un salon abandonné, dont le miroir montre la même pièce éclairée pour une fête" width="100%"></a>
+
+> Deux personnes entrent dans la même pièce, chacune de son côté du miroir. L'une est en 1923, l'autre en 1983. Une seule date est la bonne.
+
+À deux. Le miroir ne montre jamais ton reflet : il montre la salle de l'autre joueur, en direct, à soixante ans d'écart. Ce que l'un cache dans le passé, l'autre le retrouve, ou pas.
+
 ## Lancer en local
 
 ```bash

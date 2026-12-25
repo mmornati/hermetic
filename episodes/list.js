@@ -2,5 +2,6 @@
 // Les textes de l'accueil sont dans engine/lang/, sous home.episodes.<dossier>. npm test refuse un épisode oublié ou incomplet.
 export const EPISODES = [
   { id: '01-undersong', name: 'Undersong', modes: ['solo'] },
-  { id: '02-afterglow', name: 'Afterglow', modes: ['solo'] }
+  { id: '02-afterglow', name: 'Afterglow', modes: ['solo'] },
+  { id: '03-tain', name: 'Tain', modes: ['duo'] }
 ];

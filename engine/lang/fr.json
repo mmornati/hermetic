@@ -132,6 +132,10 @@
       "02-afterglow": {
         "number": "Épisode 2",
         "story": "Une serre tourne autour d'une planète géante. L'équipage est parti, les plantes ont tout envahi, et la jardinière artificielle trouve que tu ferais une très belle bouture."
+      },
+      "03-tain": {
+        "number": "Épisode 3",
+        "story": "Deux personnes entrent dans la même pièce, chacune de son côté du miroir. L'une est en 1923, l'autre en 1983. Une seule date est la bonne."
       }
     }
   }

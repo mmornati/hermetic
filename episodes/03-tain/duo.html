@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="lang/" data-mode="duo"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dSRTBhkeoA8OdsKDx57WpBgFQC/8GGnwm1fAAc1sxsE='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' wss://salon.mornati.net; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types hermetic">
+<title data-t="page.title">Tain · Hermetic</title>
+<meta name="description" data-t="page.description" content="A 3D escape game for two, in your browser. The same drawing room, two eras, and a mirror that never shows your reflection.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Tain · Hermetic"><meta property="og:description" content="A 3D escape game for two, in your browser. The same drawing room, two eras, and a mirror that never shows your reflection."><meta property="og:image" content="https://hermetic.mornati.net/episodes/03-tain/card.jpg">
+<link rel="stylesheet" href="../../engine/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../engine/style.css">
+<link rel="stylesheet" href="theme.css">
+</head><body>
+<canvas id="c" data-t-label="page.canvas" aria-label="3D view of the drawing room and its mirror"></canvas>
+<section id="title" class="duo"><select class="lang" data-t-label="ui.language" aria-label="Language"></select><small data-t="title.episode">Hermetic, episode 3, for two</small><h1>Tain</h1>
+<p data-t="title.intro">Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right, and you will have to talk to find it.</p>
+<div id="lobby"></div><button class="go" id="play" hidden></button><button id="fresh" hidden></button><p id="load"></p></section>
+<section id="end" hidden><h2 data-t="end.title">The glass is empty.</h2><p id="score"></p><p data-t="end.text">Day breaks over the drawing room, on 29 February 1948. There are no longer two eras or two rooms, and there is no one behind the mirror. You are both on the right side.</p><button class="go" id="again" data-t="ui.again">Play again</button></section>
+<script type="importmap">{"imports":{"three":"../../engine/vendor/three/build/three.module.min.js","three/addons/":"../../engine/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="boot.js"></script>
+</body></html>
