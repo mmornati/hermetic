@@ -16,15 +16,15 @@ export function sing(i) { keys[i].lit = 1; sound.note(i); if (S.stage !== 2) { i
 export function press(s, g) { if (S.stage < 1) return say('noPower'); if (S.stage > 3 || duo?.open) return; if (g) { g.position.z = .045; later(.12, () => g.position.z = .06); } sound.click(); if (s === 'C') S.typed = ''; else if (s === 'OK') { if (S.typed.length === 4) test(); return; } else if (S.typed.length < 4) S.typed += s; disp.redraw(); if (S.typed.length === 4) later(.35, () => S.typed.length === 4 && test()); }
 function test() { const r = codeAnswer(S.typed); S.typed = ''; if (r === 'ok' && S.stage === 3) return duo ? unlock() : advance(4); disp.redraw(true); sound.zap(); C.shake = .4; later(.9, () => disp.redraw()); hush(); if (r === 'lie') { S.lied = true; S.hintAt = Math.max(S.hintAt, 1); say('lie'); } else say('codeBad'); }
 // À deux, le bon code ne suffit pas : la surface doit encore remonter la nacelle.
-function unlock() { duo.open = true; S.typed = CODE; disp.redraw(); sound.power(); hush(); say('unlocked'); duo.changed(); }
+function unlock() { duo.open = true; S.aside = 'opened'; S.typed = CODE; disp.redraw(); sound.power(); hush(); goal(); say('unlocked'); duo.changed(); }
 export function crank() { if (S.stage !== 3 || !duo.open) return; duo.turns++; sound.valve(); C.shake = .15; if (duo.turns >= WINCH) advance(4); else duo.changed(); }
-function advance(n) { S.stage = n; S.hintAt = 0; hush(); goal(); S.t = time.now; save(); disp.redraw();
+function advance(n) { S.stage = n; S.aside = ''; S.hintAt = 0; hush(); goal(); S.t = time.now; save(); disp.redraw();
   if (n === 1) { sound.power(); C.shake = .3; later(1.4, leave); say('power'); W.tease = time.now + 3; }
   if (n === 2) { sound.pump(); say('dry'); later(1.6, () => { leave(); C.ty = Math.round(C.ty / (2 * PI)) * 2 * PI; C.tx = .05; }); }
   if (n === 3) { sound.whale(); say('eye'); }
   if (n === 4) { disp.redraw(); sound.pump(); sound.power(); C.tp.set(0, 1.5, 1.4); C.ty = Math.round((C.ty - PI) / (2 * PI)) * 2 * PI + PI; C.tx = 0; $('back').hidden = true; S.focus = null; say('out'); const s = Math.round((Date.now() - S.t0) / 1000);
     $('score').textContent = t(S.lied ? 'end.scoreLied' : 'end.score', { min: Math.floor(s / 60), s: String(s % 60).padStart(2, '0'), hints: t('ui.hints', { n: S.hints }) }); later(6.5, () => { $('fade').style.opacity = 1; }); later(7.4, () => { $('spots').hidden = true; $('end').hidden = false; $('fade').style.opacity = 0; $('hud').hidden = true; S.on = false; $('again').focus(); }); } }
-export function reset(d = {}) { Object.assign(S, {stage: 0, fuses: [...FUSES_START], valves: [...VALVES_START], sel: -1, played: [], typed: '', hints: 0, hintAt: 0, lied: false, t0: Date.now()}, d); if (S.stage > 0) S.fuses = [...FUSES]; if (S.stage > 1) S.valves = [...VALVES]; lever.down = S.stage > 0 ? 1 : 0; fuseObj.forEach(f => f.tag.redraw()); wheels.forEach(w => w.cnt.redraw()); disp.redraw(); W.level = S.stage < 2 ? .2 : -.1; clearTimers(); hush(); leave(); C.ty = C.y = 0; C.tx = C.x = 0; goal(); }
+export function reset(d = {}) { Object.assign(S, {stage: 0, fuses: [...FUSES_START], valves: [...VALVES_START], sel: -1, played: [], typed: '', hints: 0, hintAt: 0, lied: false, t0: Date.now()}, d); S.aside = duo?.open ? 'opened' : ''; if (S.stage > 0) S.fuses = [...FUSES]; if (S.stage > 1) S.valves = [...VALVES]; lever.down = S.stage > 0 ? 1 : 0; fuseObj.forEach(f => f.tag.redraw()); wheels.forEach(w => w.cnt.redraw()); disp.redraw(); W.level = S.stage < 2 ? .2 : -.1; clearTimers(); hush(); leave(); C.ty = C.y = 0; C.tx = C.x = 0; goal(); }
 
 // Point de reprise, dans cet onglet seulement : un rechargement ne fait pas perdre la partie.
 const KEY = 'hermetic.undersong';

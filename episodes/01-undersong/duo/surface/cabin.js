@@ -42,7 +42,7 @@ export const HX = 2.3, FZ = -2.35, BZ = 2.4, H = 2.45, SILL = 1.22, HEAD = 2.2;
   // plafond : barrots, tuyaux
   for (let i = 0; i < 4; i++) mesh(box(HX * 2, .13, .1), M.steel, 0, H - .06, FZ + .6 + i * 1.15); for (const [x, r, m] of [[-1.7, .04, M.pipe], [-1.58, .025, M.brass], [1.75, .05, M.pipe]]) mesh(cyl(r, D, 14), m, x, H - .19, mz).rotation.x = PI / 2;
   mesh(cyl(.1, .42), M.red, HX - .16, .42, 1.95); mesh(cyl(.03, .1), M.dark, HX - .16, .68, 1.95);
-  const name = decal(1.3, .24, 340, (g, w, h) => { g.fillStyle = '#e8c98c'; g.font = `700 ${h * .85}px "Saira Condensed",Arial Narrow,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t('cabin.ship'), w / 2, h * .55, w * .96); }, 60); name.position.set(.1, 2.31, FZ + .03);
+  const name = decal(1.3, .24, 340, (g, w, h) => { g.fillStyle = '#e8c98c'; g.font = `700 ${h * .85}px "Saira Condensed",Arial Narrow,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t('cabin.ship'), w / 2, h * .55, w * .96); }, 12); name.position.set(.1, 2.31, FZ + .03);
 }
 // la lampe du plafond, seule lumière chaude : elle balance avec la houle
 export const LX = -1.12;
