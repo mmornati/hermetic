@@ -3,7 +3,7 @@ import * as T from 'three';
 import { $, S, V, PI, clamp, damp, later, touch } from '../../engine/core.js';
 import { scene, environment, grade } from '../../engine/render.js';
 import { mergeStatic, canvas, tex } from '../../engine/build.js';
-import { glyph } from '../../engine/props.js';
+import { glyph, hot } from '../../engine/props.js';
 import { C, setup, leave } from '../../engine/player.js';
 import { setupHud, say, hush } from '../../engine/hud.js';
 import { setupMind } from '../../engine/mind/index.js';
@@ -15,7 +15,7 @@ import { M, U, STOPS, sunAt } from './materials.js';
 import { updateSky } from './sky.js';
 import { RD, BY, shutters, door, beyond, updateBlobs } from './room.js';
 import { beds } from './plants.js';
-import { ST, papers, pipes, setPipes, knobs, feeder, airKeys, airShow, helm, rim, helmZone, slats } from './stations.js';
+import { ST, papers, pipes, setPipes, knobs, feeder, airKeys, airShow, helm, rim, slats } from './stations.js';
 
 const HOME = V(0, 1.6, .5), S1 = V(0, 0, 0), UP = V(0, 1, 0), WARM = new T.Color(0xff9a50);
 export const W = { p: STOPS[1], to: null, hold: 0, day: 1, open: 1, wet: 0, glow: 0, spin: 0, dark: 0, boost: 0 };
@@ -34,15 +34,16 @@ export const panes = rules.PANES.map((k, i) => {
 // Rayons de soleil : ils prennent sa direction et s'éteignent avec lui.
 const beams = Array.from({ length: touch ? 6 : 11 }, (_, i) => { const m = new T.Mesh(new T.CylinderGeometry(.16 + i % 3 * .12, .3 + i % 3 * .16, 9, 20, 1, true), new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { k: { value: 0 }, t: U.t, s: { value: i * 2.3 } }, vertexShader: 'varying vec2 u;varying vec3 n,v;void main(){u=uv;n=normalMatrix*normal;vec4 p=modelViewMatrix*vec4(position,1.);v=-p.xyz;gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec2 u;varying vec3 n,v;uniform float k,t,s;void main(){float e=pow(abs(dot(normalize(n),normalize(v))),2.2);float f=.7+.3*sin(t*.4+s+u.y*5.);gl_FragColor=vec4(vec3(1.,.78,.48)*k*e*f*smoothstep(0.,.35,u.y)*smoothstep(1.,.7,u.y)*smoothstep(.4,2.2,length(v)),1.);}' })); m.off = V(Math.sin(i * 2.4) * (.8 + i * .28), 0, Math.cos(i * 2.4) * (.8 + i * .28) - .6); m.renderOrder = 5; m.frustumCulled = false; scene.add(m); return m; });
 
+hot(.8, .8, .3, helm.position.x, helm.position.y, helm.position.z, scene, 'decor', () => steer()); // le volant se touche aussi dans la salle
 mergeStatic(M, [helm, rim, door, ...door.children]);
-// Le volant : il amène le soleil à la position suivante, puis la serre reprend sa dérive.
-export function steer() { if (W.to !== null) return; const n = STOPS.find(p => p > W.p + .025) ?? STOPS[0] + 1; W.to = n; W.spin += PI / 2; sound.servo(); }
+// Le volant : il amène le soleil à la position suivante, puis la serre reprend sa dérive. Un nouveau coup pendant qu'elle tourne va une position plus loin.
+export function steer() { if (S.stage >= rules.LAST) return; const from = W.to ?? W.p, lap = Math.floor(from), n = lap + (STOPS.find(p => p > from - lap + .025) ?? STOPS[0] + 1); if (n - W.p > .95) return; W.to = n; W.spin += PI / 2; sound.servo(); }
 setup({
   home: HOME, stations: ST,
   onKey(st, k) { const i = k - 1; if (st === 'water' && /^[1-9]$/.test(k)) act('pipe', i); else if (st === 'dose') { if (/^[1-4]$/.test(k)) act('dose', i); else if (k === 'l') act('feed'); } else if (st === 'air' && /^[1-4]$/.test(k)) act('air', i); else if (st === 'shut' && /^[1-9]$/.test(k)) act('shutter', i); }
 });
 addEventListener('keydown', e => { if (e.key === 'h' && S.on && !e.metaKey && !e.ctrlKey && $('docs-all').hidden) steer(); });
-setupHud({ papers, spots: [['water', V(-3.55, 2.32, 0)], ['dose', V(3.55, 2.28, 0)], ['air', V(.42, 1.28, -3.3), .2], ['shut', V(-1.5, 2.08, 3.95)]], tools: [['helm', helmZone, steer]] });
+setupHud({ papers, spots: [['water', V(-3.55, 2.32, 0)], ['dose', V(3.55, 2.28, 0)], ['air', V(.42, 1.28, -3.3), .2], ['shut', V(-1.5, 2.08, 3.95)]], tools: [['helm', null, steer, () => S.stage < rules.LAST, true]] });
 setupMind(mind);
 
 const isDay = () => sunAt(W.p, S1).y > .03;

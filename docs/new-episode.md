@@ -18,7 +18,7 @@ Afterglow est le modèle à suivre. Undersong est antérieur à `engine/game.js`
 - Les textures sont dans `engine/tex/`, faites par `tools/textures.py`. Seules celles qu'un épisode demande avec `pbr('nom')` sont chargées.
 - `engine/props.js` fournit la fiche, le cadran, la vanne, les signes et la zone sensible.
 - `grade({...})` règle les couleurs de l'image, et `theme.css` celles de l'interface.
-- `tools` dans `setupHud()` ajoute un repère qui agit sans quitter le centre de la salle.
+- `tools` dans `setupHud()` ajoute un repère qui agit sans quitter le centre de la salle. Avec `true` en dernier, c'est un bouton de la barre du bas, toujours à portée.
 
 ## Ajouter une langue
 
