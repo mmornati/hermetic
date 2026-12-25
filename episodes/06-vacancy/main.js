@@ -14,7 +14,7 @@ import mind from './mind.js';
 import { M, HZ } from './materials.js';
 import { NEON, beam, updateNeon } from './neon.js';
 import { bed, drawer, lamp, fan, drapes, heater, dim, updateRoom } from './room.js';
-import { ST, frame, vault, doors, top, wheels, hotTap, loose, hung, door, leaf, flap, bulb, lever, you, reveal, settle, shake, updateThings } from './things.js';
+import { ST, frame, vault, doors, top, wheels, hotTap, loose, hung, door, leaf, flap, bulb, lever, you, reveal, settle, shake, updateThings, toFind } from './things.js';
 import { items } from './items.js';
 import * as T from 'three';
 
@@ -52,4 +52,4 @@ function step(d, now) {
   if (S.on && S.focus === 'wall' && !s.seen && rules.readable(s) && NEON.blue > .85 && NEON.open > .8) act('see');
   if (gone) { gone += d; NEON.vacant = clamp((gone - 3) * 2, 0, 1); const o = clamp((gone - 4.2) / 4, 0, 1), e = o * o * (3 - 2 * o); leaf.rotation.y = -e * 1.7; beyond.material.color.setRGB(1.9 * e, 1.75 * e, 1.6 * e); dawn.intensity = 22 * e; dim.intensity += e * .7; if (gone > 9) C.tp.set(-1.05, 1.58, 1.25); }
 }
-await launch({ id: 'vacancy', rules, change, begin, ending: 14, step, test: { focus, examine, NEON }, savings: [() => { beam.shadow.mapSize.setScalar(1024); beam.shadow.map?.dispose(); beam.shadow.map = null; }, () => { lamp.light.castShadow = false; }] });
+await launch({ id: 'vacancy', rules, change, begin, ending: 14, step, test: { focus, examine, NEON, toFind }, savings: [() => { beam.shadow.mapSize.setScalar(1024); beam.shadow.map?.dispose(); beam.shadow.map = null; }, () => { lamp.light.castShadow = false; }] });
