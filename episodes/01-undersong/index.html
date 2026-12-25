@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Undersong · Hermetic</title>
+<meta name="description" content="Escape game 3D dans le navigateur. Une station sous-marine prend l'eau, et quelque chose chante dehors.">
+<meta name="claude:search" content="Undersong, premier épisode de la série Hermetic, est un escape game 3D en français, jouable en solo dans le navigateur, à la souris ou au doigt. Le joueur est enfermé dans une station sous-marine qui prend l'eau et fouille la salle, ses fiches et ses carnets pour résoudre quatre énigmes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Undersong · Hermetic"><meta property="og:description" content="Une station sous-marine prend l'eau, et quelque chose chante dehors."><meta property="og:image" content="https://mmornati.github.io/hermetic/assets/banner.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../engine/style.css">
+</head><body>
+<canvas id="c" aria-label="Vue 3D de la station sous-marine"></canvas>
+<section id="title"><small>Hermetic, épisode 1</small><h1>Undersong</h1>
+<p>6 200 mètres de fond. Le courant est coupé, la salle prend l'eau et l'équipage a disparu. Pour sortir, fouille la salle : les fiches et les carnets laissés sur place disent comment tout fonctionne.</p>
+<button class="go" id="play" disabled>Descendre</button><button id="fresh" hidden>Recommencer</button>
+<p id="load">Chargement de la station…</p></section>
+<section id="end" hidden><h2>Tu es dehors.</h2><p id="score"></p><p>Derrière toi, NÉRÉE a rallumé toutes les lampes de la station. Quelque chose d'immense lui répond, à rebours.</p><button class="go" id="again">Rejouer</button></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>

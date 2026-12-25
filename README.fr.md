@@ -1,0 +1,26 @@
+<p align="center"><a href="https://mmornati.github.io/hermetic/"><img src="assets/banner.jpg" alt="Hermetic : des escape games 3D dans le navigateur" width="100%"></a></p>
+
+<h3 align="center"><a href="https://mmornati.github.io/hermetic/episodes/01-undersong/">▶ Jouer à l'épisode 1</a> &nbsp;·&nbsp; <a href="README.md">Read in English</a></h3>
+
+Hermetic est une série d'escape games à jouer dans le navigateur : une salle fermée par épisode, sur ordinateur ou téléphone, sans rien installer. Les jeux sont écrits avec Claude, pour voir jusqu'où une page web peut s'approcher d'une vraie salle.
+
+## Épisode 1 : Undersong
+
+<img src="assets/loop.webp" alt="La station inondée, avec une conduite percée" width="100%">
+
+> 6 200 mètres de fond. Le courant est coupé, la salle prend l'eau, et quelque chose chante dehors. L'intelligence de bord propose son aide.
+
+Quatre énigmes, en solo et en français.
+
+**Commandes.** Glisse pour regarder, clique ou touche pour agir. Au clavier : flèches pour regarder, `1` à `4` pour aller à un poste, `Échap` pour reculer, `S` pour les documents.
+
+## Lancer en local
+
+```bash
+git clone https://github.com/mmornati/hermetic && cd hermetic
+npm start          # http://localhost:8080
+```
+
+Les détails techniques, les tests et l'organisation du code sont dans le [README anglais](README.md). Pour créer un épisode : [docs/new-episode.md](docs/new-episode.md).
+
+Licence [MIT](LICENSE).
