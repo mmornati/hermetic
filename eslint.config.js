@@ -3,7 +3,7 @@ const node = ['process', 'console', 'URL', 'setTimeout'];
 const globals = names => Object.fromEntries(names.map(n => [n, 'readonly']));
 const rules = { 'no-undef': 'error', 'no-unused-vars': 'error', 'no-const-assign': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-import-assign': 'error' };
 export default [
-  { ignores: ['node_modules/', 'dist/', 'shots/'] },
+  { ignores: ['node_modules/', 'engine/vendor/', 'dist/', 'shots/'] },
   { files: ['engine/**/*.js', 'episodes/**/*.js'], languageOptions: { globals: globals(browser) }, rules },
-  { files: ['tests/**/*.js', 'tools/**/*.js', '*.js'], languageOptions: { globals: globals([...node, 'window', 'document', 'G']) }, rules }
+  { files: ['tests/**/*.js', 'tools/**/*.js', '*.js'], languageOptions: { globals: globals([...node, 'window', 'document', 'fetch', 'addEventListener', 'G']) }, rules }
 ];

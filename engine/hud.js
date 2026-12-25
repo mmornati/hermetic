@@ -4,8 +4,9 @@ import { cam, frame } from './render.js';
 import { C, focus, leave } from './player.js';
 import { sound } from './sound.js';
 import { t, translate, pickers, onLang } from './i18n.js';
+import { setHtml, addHtml } from './html.js';
 
-document.body.insertAdjacentHTML('beforeend', `
+addHtml(document.body, `
 <div id="hud" hidden>
   <div id="top"><div id="goal"></div><button id="snd" aria-pressed="true" data-t="ui.sound"></button></div>
   <div id="say" role="status" aria-live="polite"></div>
@@ -36,18 +37,18 @@ export const hush = () => { queue.length = 0; clearTimeout(talking); talking = 0
 export function goal() { const [a, b] = t('goals.' + S.stage) || ['', '']; $('goal').replaceChildren(a); const s = document.createElement('small'); s.textContent = !S.focus ? b : t('tips.' + S.focus); $('goal').append(s); }
 
 /* Documents */
-export function read(i) { if (!papers[i].visible) return; opened = i; $('readt').innerHTML = t('docs.' + i); $('read').hidden = false; $('read').scrollTop = 0; sound.click(); frame(true); }
+export function read(i) { if (!papers[i].visible) return; opened = i; setHtml($('readt'), t('docs.' + i)); $('read').hidden = false; $('read').scrollTop = 0; sound.click(); frame(true); }
 export function shut() { if ($('read').hidden) return; $('read').hidden = true; frame(false); }
 export function allDocs(on) {
   $('docs-all').hidden = !on; $('hud').hidden = $('spots').hidden = on; shut(); sound.muffle(on); if (!on) return;
   fillDocs(); $('docs-all').scrollTop = 0; $('down').focus();
 }
 function fillDocs() {
-  $('plan').innerHTML = plan(S.stage); $('docs').innerHTML = t('docs').slice(0, S.stage + 1).map((d, i) => `<article class="doc${i === S.stage ? ' new' : ''}">${d}</article>`).reverse().join('');
+  setHtml($('plan'), plan(S.stage)); setHtml($('docs'), t('docs').slice(0, S.stage + 1).map((d, i) => `<article class="doc${i === S.stage ? ' new' : ''}">${d}</article>`).reverse().join(''));
 }
 
 // Changement de langue en cours de partie : l'objectif et les documents suivent, la réplique en cours s'arrête.
-onLang(() => { hush(); $('say').classList.remove('on'); goal(); if (!$('read').hidden) $('readt').innerHTML = t('docs.' + opened); if (!$('docs-all').hidden) fillDocs(); });
+onLang(() => { hush(); $('say').classList.remove('on'); goal(); if (!$('read').hidden) setHtml($('readt'), t('docs.' + opened)); if (!$('docs-all').hidden) fillDocs(); });
 
 /* Repères : ce qui se manipule est nommé à l'écran, l'objectif en cours est en rouge */
 function place(b, p, stick) {

@@ -9,11 +9,12 @@
     "start": "node tools/serve.js",
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
-    "play": "node tests/playthrough.js"
+    "play": "node tests/playthrough.js",
+    "vendor": "node tools/vendor.js"
   },
   "devDependencies": {
     "eslint": "^10.17.0",
     "playwright": "^1.66.1",
-    "three": "^0.170.0"
+    "three": "0.170.0"
   }
 }

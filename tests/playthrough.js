@@ -12,9 +12,9 @@ const expect = (what, ok) => { console.log(ok ? 'ok   ' : 'ÉCHEC', what); if (!
 async function play(name, lang, other, viewport) {
   const [T, O] = await Promise.all([lang, other].map(async l => Object.assign({}, ...await Promise.all(['engine/', 'episodes/01-undersong/'].map(async d => JSON.parse(await readFile(`${root}${d}lang/${l}.json`, 'utf8')))))));
   const page = await browser.newPage({ viewport, locale: lang }); page.setDefaultTimeout(120000);
-  page.on('pageerror', e => errors.push(`${name} : ${e}`)); page.on('console', m => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && errors.push(`${name} : ${m.text()}`));
-  // three vient de node_modules : le test ne dépend pas du réseau
-  await page.route(/^https:/, r => { const m = r.request().url().match(/three@[\d.]+\/(.*)/); return m ? r.fulfill({ path: `${root}node_modules/three/${m[1]}`, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }) : r.abort(); });
+  let blocked = false; page.on('pageerror', e => errors.push(`${name} : ${e}`)); page.on('console', m => m.type() === 'error' && !blocked && errors.push(`${name} : ${m.text()}`));
+  // rien ne doit partir ailleurs que sur le site du jeu
+  await page.route(u => u.protocol.startsWith('http') && u.port !== String(port), r => { errors.push(`${name} : appel extérieur vers ${r.request().url()}`); return r.abort(); });
   await page.addInitScript(() => { window.__test = true; });
   await page.goto(`http://localhost:${port}/episodes/01-undersong/`); await page.waitForFunction(() => window.G);
   const run = s => page.evaluate(n => { for (let i = 0; i < n; i++) window.G.step(1 / 30); }, s * 30);
@@ -39,7 +39,9 @@ async function play(name, lang, other, viewport) {
   await page.click('#all'); await page.selectOption('#docs-all select', lang); await page.waitForFunction(l => document.documentElement.lang === l, lang); await page.click('#down');
   await spot(T.spots.hatch); await keys('7302'); await run(2); await stage(3, 'le faux code est refusé'); await shot('5-sas');
   await keys('6481'); await run(9); await stage(4, 'le sas s\'ouvre'); expect(`${name} : écran de fin`, await page.isVisible('#end')); await reads('dans la bonne langue', '#end h2', T.end.title); expect(`${name} : score complet`, !/undefined|[{}]/.test(await page.textContent('#score'))); await shot('6-fin');
-  await page.click('#again'); await run(1); await stage(0, 'on peut rejouer'); await page.close();
+  await page.click('#again'); await run(1); await stage(0, 'on peut rejouer');
+  blocked = true; const out = await page.evaluate(async () => { const no = []; addEventListener('securitypolicyviolation', e => no.push(e.effectiveDirective)); await fetch('https://example.com/').catch(() => {}); try { document.createElement('div').innerHTML = '<b>'; } catch { /* attendu */ } await new Promise(r => setTimeout(r, 50)); return no; });
+  expect(`${name} : la page ne peut ni appeler l'extérieur ni injecter du HTML`, out.includes('connect-src') && out.includes('require-trusted-types-for')); await page.close();
 }
 try { await play('pc-en', 'en', 'fr', { width: 1100, height: 680 }); await play('mobile-fr', 'fr', 'en', { width: 390, height: 760 }); } catch (e) { errors.push(String(e)); }
 await browser.close(); server.close();

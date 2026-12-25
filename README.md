@@ -1,4 +1,4 @@
-<p align="center"><a href="https://mmornati.github.io/hermetic/"><img src="assets/banner.jpg" alt="Hermetic: 3D escape rooms that run in a browser tab" width="100%"></a></p>
+<p align="center"><a href="https://hermetic.mornati.net/"><img src="assets/banner.jpg" alt="Hermetic: 3D escape rooms that run in a browser tab" width="100%"></a></p>
 
 <p align="center">
   <a href="https://github.com/mmornati/hermetic/actions/workflows/ci.yml"><img src="https://github.com/mmornati/hermetic/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/build_step-none-1c8a74" alt="No build step">
 </p>
 
-<h3 align="center"><a href="https://mmornati.github.io/hermetic/episodes/01-undersong/">▶ Play episode 1</a> &nbsp;·&nbsp; <a href="README.fr.md">Lire en français</a></h3>
+<h3 align="center"><a href="https://hermetic.mornati.net/episodes/01-undersong/">▶ Play episode 1</a> &nbsp;·&nbsp; <a href="README.fr.md">Lire en français</a></h3>
 
 Hermetic is a series of escape rooms you play in a browser tab: one sealed room per episode, on desktop or phone, with nothing to install. The games are written with Claude, as an experiment in how close a web page can get to a real escape room.
 
@@ -33,7 +33,8 @@ Four puzzles, solo, in **English and French**.
 - **Adaptive quality.** When frames get slow, the game lowers resolution, then reflections, then shadows.
 - **Rules kept apart from the scene.** Whether a puzzle is solved is decided in one small file with no 3D in it, so tests can prove each solution exists and is unique.
 - **One text file per language.** The game follows the browser's language and can switch mid-game, down to the labels on the machines. Adding a language [takes two files and one line](docs/new-episode.md#ajouter-une-langue), and tests check that a translation keeps every puzzle solvable.
-- **No build step.** Plain ES modules and three.js from a CDN.
+- **No build step.** Plain ES modules, with three.js and the fonts in the repo.
+- **Nothing from elsewhere.** The page only talks to its own site, and a strict content security policy enforces it.
 
 ## Run it
 

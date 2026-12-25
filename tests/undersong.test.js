@@ -41,8 +41,3 @@ inEach('sas : l\'IA donne le faux code, le dernier indice les vrais chiffres', (
   assert.equal(hints[3].at(-1).match(/\d/g).join(''), r.CODE);
 });
 inEach('chaque étape a un objectif, un document et des indices', ({ goals, docs, hints }) => { for (let i = 0; i < 4; i++) assert.ok(goals[i] && docs[i] && hints[i].length >= 3); });
-test('la version de three est la même dans la page et dans les tests', async () => {
-  const { readFile } = await import('node:fs/promises'), read = p => readFile(new URL(p, import.meta.url), 'utf8');
-  const { version } = JSON.parse(await read('../node_modules/three/package.json'));
-  assert.equal((await read('../episodes/01-undersong/index.html')).match(/three@([\d.]+)/)[1], version);
-});

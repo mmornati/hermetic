@@ -1,6 +1,6 @@
 # Créer un épisode
 
-1. Crée `episodes/NN-nom/` avec un `index.html` : le canvas `#c`, l'écran `#title` (boutons `#play` et `#fresh`, texte `#load`), l'écran `#end` (`#score`, `#again`), l'import map de three.js et `main.js`. Le reste de l'interface est ajouté par `engine/hud.js`.
+1. Crée `episodes/NN-nom/` avec un `index.html` : le canvas `#c`, l'écran `#title` (boutons `#play` et `#fresh`, texte `#load`), l'écran `#end` (`#score`, `#again`), l'import map de three.js et `boot.js`, qui attend les textes puis charge `main.js`. Recopie l'en-tête de l'épisode 1, politique de sécurité comprise. Le reste de l'interface est ajouté par `engine/hud.js`.
 2. Commence par `rules.js` : les solutions et les fonctions qui les vérifient, sans 3D. Écris les tests en même temps, dont un qui prouve que chaque solution est unique.
 3. Écris les textes dans `lang/en.json` et `lang/fr.json`, sur le modèle de l'épisode 1 : `ai`, `goals`, `tips`, `lines`, `hints`, `docs`, plus `spots` et `read`, qui nomment chaque poste et son document. Une réplique qui commence par `*` est une narration. Aucun texte dans le code : `t('goals.0')` va le chercher. Dans la page, `<html data-lang="lang/">` indique le dossier.
 4. Construis la salle avec `engine/build.js` (`mesh`, `box`, `cyl`, `label`, `decal`, `pbr`). `act(objet, poste, fonction)` rend un objet manipulable.
@@ -14,7 +14,16 @@
 3. Garde les `{variables}`, les balises HTML et le `*` au début des narrations. Les pluriels suivent les catégories de la langue (`one`, `few`, `other`…).
 4. Lance `npm test` : il signale un texte oublié, et un chiffre de fiche ou d'indice qui ne mène plus à la solution.
 
-La police Saira couvre l'alphabet latin et le vietnamien. Pour un autre alphabet, il faut aussi changer de police, y compris dans `txt()` et `document.fonts.load()`.
+La police Saira fournie couvre l'alphabet latin. Pour un autre alphabet, il faut aussi ajouter une police dans `engine/vendor/fonts/`, et la nommer dans `txt()` et `document.fonts.load()`.
+
+## Sécurité de la page
+
+Le joueur pourra bientôt confier au jeu sa clé d'API, donc la page ne charge et ne contacte que son propre site. `npm test` vérifie ces règles.
+
+- Pas de script, de `style=` ni de `onclick=` dans le HTML ou dans les textes : utilise un fichier ou une classe. Dans le code, `element.style.x = …` reste permis.
+- Du texte ne devient du HTML que par `engine/html.js`, et seulement s'il vient des fichiers du jeu.
+- Si l'import map change, `npm test` donne la nouvelle empreinte à mettre dans la politique de sécurité.
+- Pour changer de version de three.js ou utiliser un nouveau module, lance `npm run vendor`.
 
 ## Ce que le premier épisode a appris
 

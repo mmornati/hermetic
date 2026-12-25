@@ -1,6 +1,6 @@
-<p align="center"><a href="https://mmornati.github.io/hermetic/"><img src="assets/banner.jpg" alt="Hermetic : des escape games 3D dans le navigateur" width="100%"></a></p>
+<p align="center"><a href="https://hermetic.mornati.net/"><img src="assets/banner.jpg" alt="Hermetic : des escape games 3D dans le navigateur" width="100%"></a></p>
 
-<h3 align="center"><a href="https://mmornati.github.io/hermetic/episodes/01-undersong/">▶ Jouer à l'épisode 1</a> &nbsp;·&nbsp; <a href="README.md">Read in English</a></h3>
+<h3 align="center"><a href="https://hermetic.mornati.net/episodes/01-undersong/">▶ Jouer à l'épisode 1</a> &nbsp;·&nbsp; <a href="README.md">Read in English</a></h3>
 
 Hermetic est une série d'escape games à jouer dans le navigateur : une salle fermée par épisode, sur ordinateur ou téléphone, sans rien installer. Les jeux sont écrits avec Claude, pour voir jusqu'où une page web peut s'approcher d'une vraie salle.
 

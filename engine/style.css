@@ -46,3 +46,4 @@ button:hover{background:#12414a}button:focus-visible{outline:3px solid var(--cor
 #title,#end{z-index:2}
 select.lang{position:absolute;top:16px;right:16px;font:600 16px Saira,system-ui,sans-serif;color:var(--ink);background:#08262bdd;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px;cursor:pointer}
 select.lang:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#readt .gap,#docs .gap{margin-top:12px}
