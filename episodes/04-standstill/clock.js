@@ -16,4 +16,4 @@ export function setupClock() {
   addEventListener('keydown', e => { if (!S.on || !$('docs-all').hidden || e.metaKey || e.ctrlKey) return; if (e.key === 'b') go(game.state.t - 1); else if (e.key === 'n') go(game.state.t + 1); });
   onLang(showClock);
 }
-export function showClock() { const s = game.state; $('t-at').value = s.t; $('t-now').textContent = s.t === MIDNIGHT ? t('time.midnight') : t('time.now', { n: MIDNIGHT - s.t, at: s.t }); $('time').hidden = s.stage > 3; }
+export function showClock() { const s = game.state; $('t-at').value = s.t; $('t-now').textContent = s.t === MIDNIGHT ? t('time.midnight') : t('time.now', { n: MIDNIGHT - s.t, at: s.t }); $('time').hidden = s.stage > 0; }

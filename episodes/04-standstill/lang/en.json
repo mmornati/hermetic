@@ -22,77 +22,95 @@
     "back": "Go back one beat",
     "on": "Go forward one beat"
   },
-  "spots": {
-    "key": "Key",
-    "sky": "Chest",
-    "gears": "Wheels",
-    "wires": "Couplings"
-  },
-  "read": {
-    "key": "Read the note",
-    "sky": "Read the label",
-    "gears": "Read the instructions",
-    "wires": "Read the letter"
+  "ai": "JACK",
+  "items": {
+    "key": {
+      "name": "Brass key",
+      "text": "Picked out of the air. Its tag says “drawer”."
+    },
+    "oil": {
+      "name": "Oil can",
+      "text": "Clock oil, very fine. There is enough left for one old joint."
+    },
+    "wedge": {
+      "name": "Wedge",
+      "text": "Polished bone, cut to fit the gap between two teeth. A red dot on its side."
+    },
+    "handle": {
+      "name": "Red handle",
+      "text": "A steel rod and a red ball. The foot is square."
+    },
+    "bar": {
+      "name": "Copper bar",
+      "text": "A strip of copper with a red knob, drilled at the bottom. It used to swing on something."
+    }
   },
   "room": {
-    "papers": [
-      "TIME",
-      "CHEST",
-      "WHEELS",
-      "LETTER"
-    ],
+    "papers": {
+      "time": "TIME",
+      "bolts": "CHEST",
+      "wheels": "WHEELS",
+      "letter": "LETTER"
+    },
     "engage": "Engage",
     "sky": "To the sky",
     "earth": "To the ground"
   },
-  "ai": "JACK",
-  "goals": [
-    [
-      "Catch the key",
-      "It fell from the beam, in front of you on the left. Push time to the right moment."
-    ],
-    [
-      "Open the chest",
-      "Three bolts, three weathervanes. The label says which. The chest is under the clock face."
-    ],
-    [
-      "Engage the three wheels",
-      "They are on the left. Get all three red marks in place on the same beat, using the wedge."
-    ],
-    [
-      "Make the tower ready for midnight",
-      "Join the three couplings, on the right, so that they all hold at midnight. Then push time that far."
-    ],
-    [
-      "Midnight",
-      ""
-    ]
-  ],
-  "tips": {
-    "key": "Drag the time slider, then touch the key when it is within reach.",
-    "sky": "Touch a disc to change the weathervane. The dots give the number of the disc.",
-    "gears": "Touch a wheel to wedge it, again to free it. The red lever engages them.",
-    "wires": "Touch a coupling while its shutter is open. Touch it again to undo it."
-  },
   "lines": {
     "start": [
       "*The rain has stopped in mid-air. So has a bolt of lightning.",
-      "Leave time alone, would you? I am Jack, Jack of the clock. I had trouble enough stopping it."
+      "Touch nothing, would you? I am Jack, Jack of the clock. I had trouble enough stopping time."
     ],
     "high": [
-      "*The key is still hanging from the beam, far too high."
+      "*The key is still hanging from its nail, far too high."
     ],
     "gone": [
-      "*The key has already dropped through the grate. You would have to take it earlier."
+      "*The key has already gone by. Your hand closes on nothing."
     ],
-    "key": [
-      "*You pick the key out of the air. In your hand, it stays.",
-      "Well caught. It used to open Agatha's chest, before she added the discs.",
-      "*Behind the clock face, the sky seems to be waiting for someone to look."
+    "take": {
+      "key": [
+        "*You pick the key out of the air. In your hand, it stays.",
+        "Well caught. I would rather you had missed."
+      ],
+      "oil": [
+        "*The oil can is cold, and almost full."
+      ],
+      "wedge": [
+        "*A bone wedge, quite small. There is only one."
+      ],
+      "handle": [
+        "*The handle slides out of the bronze fingers.",
+        "Take it. I was holding it so that nobody could use it."
+      ],
+      "bar": [
+        "*A copper bar. That red knob looks familiar."
+      ]
+    },
+    "drawer": [
+      "*The lock turns. The drawer smells of oil and old paper."
     ],
-    "unlock": [
-      "*The chest opens. Inside: grease, a rag, and the instructions for the three wheels on the left wall.",
-      "The wheels, now? You know they will set the clock going again."
+    "oiled": [
+      "*One drop on each joint. The bronze fingers open, one by one.",
+      "Oh. I had not felt that hand for thirty years."
+    ],
+    "lever": [
+      "*The handle fits onto the square. The lever is whole."
+    ],
+    "barred": [
+      "*The bar goes back on its pin. The second coupling can close again."
+    ],
+    "nope": [
+      "*No, those do not go together."
+    ],
+    "bob": [
+      "*The pendulum's bob is right in front. Your hand cannot get past."
+    ],
+    "niche": [
+      "*The pendulum is on the other side. The hatch opens on a hollow lined with felt."
+    ],
+    "chest": [
+      "*The three discs stop together, and the lid rises.",
+      "Agatha used to say the sky had a memory. I never dared to look."
     ],
     "hold": [
       "*You slide the wedge between the teeth. From this beat on, the wheel stays put."
@@ -101,7 +119,7 @@
       "*You pull the wedge out. The wheel follows time again."
     ],
     "slip": [
-      "*It grinds. The marks are not all in place on this beat."
+      "*It grinds. Something is not in place on this beat."
     ],
     "engage": [
       "*The three wheels take hold, and something starts beating in the wall on the right.",
@@ -110,6 +128,12 @@
     ],
     "near": [
       "No further, please. There is nothing for you after midnight."
+    ],
+    "still": [
+      "*The iron shutter does not move, whatever the beat. Nothing is driving it."
+    ],
+    "noBar": [
+      "*The bar of this coupling is missing. Only the pin is left."
     ],
     "shutter": [
       "*The shutter is closed on this beat."
@@ -122,7 +146,7 @@
     ],
     "wired": [
       "*From sky to ground, the cable is whole again.",
-      "Then perhaps you are right. Go on to midnight. I will count with you."
+      "Then perhaps you are right. I will count with you."
     ],
     "refuse": [
       "No. Not while the cable is cut.",
@@ -132,37 +156,158 @@
       "One.",
       "*Lightning strikes the tower, and runs down the cable without touching you.",
       "You are still here. Then I can finish striking."
-    ]
+    ],
+    "look": {
+      "empty": [
+        "*There is nothing left."
+      ],
+      "nail": [
+        "*A bent nail in the beam. Something hung there for a long time."
+      ],
+      "grate": [
+        "*Down there, under the bars, a glint of brass. Much too far to reach."
+      ],
+      "grateEmpty": [
+        "*A black shaft, under a sealed grate. Nothing shines at the bottom."
+      ],
+      "chest": [
+        "*The clockmaker's chest. Three discs, with three lightning bolts engraved above them."
+      ],
+      "chestOpen": [
+        "*The chest stays open, whatever the beat."
+      ],
+      "gear": [
+        "*The wheel follows time, not your hand. You would have to hold it back."
+      ],
+      "geared": [
+        "*The wheels are engaged. They will not let go again."
+      ],
+      "stub": [
+        "*The stub of a lever, square, with nothing on it. You cannot pull it by hand."
+      ],
+      "drawer": [
+        "*The workbench drawer. Locked."
+      ],
+      "drawerOpen": [
+        "*Red felt, a smell of oil."
+      ],
+      "dust": [
+        "*A clean rectangle in the dust. A stack of papers was lying here, not long ago."
+      ],
+      "flying": [
+        "*Sheets of paper, stopped in flight. One of them bears three lightning bolts, but the wind has folded it. You cannot read it like that."
+      ],
+      "tools": [
+        "*A vice, some files, two wheels waiting for their clock."
+      ],
+      "bob": [
+        "*The pendulum's bob is passing right in front of a small hatch. It covers it completely."
+      ],
+      "pendulum": [
+        "*The pendulum. One beat left, one beat right, for three centuries."
+      ],
+      "jack": [
+        "I strike the hours, that is all. Look somewhere else, please.",
+        "*He is not hiding his left hand very well."
+      ],
+      "jackHappy": [
+        "*Jack bends and straightens his fingers, without a word."
+      ],
+      "fist": [
+        "*The left fist is closed on a red ball. The joints have seized: he could not open it if he wanted to."
+      ],
+      "door": [
+        "*The door to the stairs. The wood is frozen in its frame, like everything else. It will not open before midnight."
+      ],
+      "counter": [
+        "*A counter. It shows the beat you are at. Midnight will be the thirtieth."
+      ],
+      "weights": [
+        "*The weights go down when time moves on, and up when it goes back."
+      ]
+    }
   },
-  "hints": [
-    [
-      "The slider at the bottom moves time forward and back. Watch the key while you move it.",
-      "Go back. The key hangs there until beat 8, then falls very fast.",
+  "hints": {
+    "key": [
+      "The grate in the floor and the nail in the beam are one above the other. Something fell.",
+      "Go back. The key hangs from the nail until beat 8, then falls very fast.",
       "It comes within reach on beat 9. Stop there, then touch the key."
     ],
-    [
-      "Lightning strikes six times. Read the label again: it speaks of the key, of the glass, then of the time between two bolts.",
+    "drawer": [
+      "The key has a tag. Look at it in your bag.",
+      "The workbench, against the right-hand wall, has a locked drawer.",
+      "Take the key from your bag, “Use”, then touch the workbench drawer."
+    ],
+    "oil": [
+      "The workbench drawer is open, and it is not empty.",
+      "Take the oil can, and read the instructions next to it."
+    ],
+    "jack": [
+      "Oil, for an old joint. Who, in this tower, has joints?",
+      "Jack is clutching something in his left hand, and that hand has seized.",
+      "Use the oil can on Jack's left hand."
+    ],
+    "handle": [
+      "Jack's hand is open now.",
+      "Take the red handle from his hand."
+    ],
+    "lever": [
+      "The handle has a square foot. Look for an iron square with nothing on it.",
+      "Use the handle on the broken lever, to the right of the three wheels."
+    ],
+    "bolts": [
+      "Three lightning bolts are engraved on the chest. Agatha wrote everything down on her papers, and her papers are flying away.",
+      "Before the glass broke, the papers were still lying somewhere. Look for their mark in the dust.",
+      "Go back to beat 23 or earlier, then touch the stack on the workbench, on the right."
+    ],
+    "chest": [
+      "The sheet about the chest speaks of the key, of the glass, then of the time between two bolts. And each bolt strikes a weathervane.",
       "The key falls after beat 8. The glass breaks just after beat 23.",
       "The three right bolts strike on beats 6, 24 and 15, in the order of the discs.",
       "In the order of the discs: the moon, the rooster, the star."
     ],
-    [
-      "The three marks are never in place together on their own. The wedge holds a wheel from the beat you place it, and you can then move on.",
+    "niche": [
+      "Look at the wall behind the pendulum, to the right of the clock face.",
+      "There is a small hatch. The pendulum covers it every other beat.",
+      "Stop time on an odd beat, open the hatch, then take the wedge."
+    ],
+    "wedge": [
+      "The wedge has the shape of the gap between two teeth.",
+      "Use it on one of the three wheels, on the left-hand wall. You can move it afterwards."
+    ],
+    "gears": [
+      "The three marks are never in place together on their own. The instructions in the drawer say where they go. The wedge holds a wheel from the beat you place it, and you can then move on.",
       "Write down the beats when each wheel is in place. Two of them never agree: the wedge is for one of those two.",
       "The large one is in place on beats 3, 9, 15, 21 and 27. The other two agree only once.",
       "Wedge the large one on beat 15, move on to beat 16, then touch the red lever."
     ],
-    [
+    "bar": [
+      "The chest is open. There are two things in it.",
+      "Take the copper bar, and read the letter."
+    ],
+    "link": [
+      "The bar has a red knob. Where have you seen others like it?",
+      "Use it on coupling 2, on the right-hand wall."
+    ],
+    "letter": [
+      "There is still a letter in the chest.",
+      "Read it: it says what happens at midnight, and how long each coupling holds."
+    ],
+    "wires": [
       "Start from the end. For each coupling, count back from midnight: what is the earliest beat from which it would still hold?",
       "Coupling 1 must be placed from beat 17 on, coupling 2 from 22, coupling 3 from 25.",
       "Run through those last beats, write down when the shutters open, and keep the order: 1, 2, then 3.",
       "Coupling 1 between 17 and 18, coupling 2 between 23 and 24, coupling 3 between 26 and 27. Then push time to midnight."
+    ],
+    "midnight": [
+      "The cable is whole. There is only one thing left that Jack would not let you do.",
+      "Push time to midnight."
     ]
-  ],
-  "docs": [
-    "<h3>How to use time</h3><p>The clock beats twice a second. The slider gives you the last thirty beats before midnight, both ways.</p><p>Everything in the tower obeys it, except you and Jack.</p><p class=\"gap\">The key to the chest was hanging from a nail on the beam. It fell. Before that, it is too high. After, it is under the grate. In between, there is one beat. <i>Agatha, clockmaker</i></p>",
-    "<h3>The chest</h3><p>Before midnight, lightning strikes the rooftops across the way six times. Only three of those bolts open this chest.</p><p><b>First disc.</b> The last bolt the key saw from its nail.</p><p><b>Second disc.</b> The first bolt to come in without going through the glass.</p><p><b>Third disc.</b> The one that strikes exactly halfway between those two.</p><p class=\"gap\">Count the beats. That is what they are for. <i>A.</i></p>",
-    "<h3>Engaging the three wheels</h3><p>The lever only takes hold if all three red marks are in place <b>on the same beat</b>.</p><table><tr><th>Wheel</th><th>Mark</th></tr><tr><td>The small one</td><td>at the top</td></tr><tr><td>The large one</td><td>on the right</td></tr><tr><td>The medium one</td><td>at the bottom</td></tr></table><p class=\"gap\">They do not turn at the same speed, nor all in the same direction, and I have never seen them agree. So I cut a wedge. Just one: it holds a wheel from the beat you place it, never before.</p>",
-    "<h3>To whoever is here at midnight</h3><p>At midnight exactly, on beat 30, lightning will strike the tower. The cable of the lightning rod is cut in three places. If it does not hold, the bell will come down.</p><p><b>Start from the ground.</b> Coupling 1, then 2, then 3, each on a later beat than the one before, and while the one below still holds. A shutter protects each coupling.</p><p>The storm shakes everything, and the couplings work loose:</p><table><tr><th>Coupling</th><th>Holds</th></tr><tr><td>1</td><td>13 beats</td></tr><tr><td>2</td><td>8 beats</td></tr><tr><td>3</td><td>5 beats</td></tr></table><p class=\"gap\">A coupling placed on beat 3 that holds for 4 beats still holds on 7, not on 8. Once all three hold to the end, do not be afraid of midnight. <i>Agatha</i></p>"
-  ]
+  },
+  "docs": {
+    "time": "<h3>To whoever finds the tower stopped</h3><p>The clock beats twice a second. From here, you can push time through the last thirty beats before midnight, both ways.</p><p>Everything in the tower obeys it, except you and Jack. <b>What you hold in your hand no longer does.</b></p><p class=\"gap\">Never hang anything that matters from a nail. That is where I kept the key to my drawer. <i>Agatha, clockmaker</i></p>",
+    "letter": "<h3>To whoever is here at midnight</h3><p>At midnight exactly, on beat 30, lightning will strike the tower. The cable of the lightning rod is cut in three places. If it does not hold, the bell will come down.</p><p><b>Start from the ground.</b> Coupling 1, then 2, then 3, each on a later beat than the one before, and while the one below still holds. A shutter protects each coupling.</p><p>The storm shakes everything, and the couplings work loose:</p><table><tr><th>Coupling</th><th>Holds</th></tr><tr><td>1</td><td>13 beats</td></tr><tr><td>2</td><td>8 beats</td></tr><tr><td>3</td><td>5 beats</td></tr></table><p class=\"gap\">A coupling placed on beat 3 that holds for 4 beats still holds on 7, not on 8. Once all three hold to the end, do not be afraid of midnight. <i>Agatha</i></p>",
+    "bolts": "<h3>The chest</h3><p>Before midnight, lightning strikes the rooftops across the way six times. Only three of those bolts open this chest.</p><p><b>First disc.</b> The last bolt the key saw from its nail.</p><p><b>Second disc.</b> The first bolt to come in without going through the glass.</p><p><b>Third disc.</b> The one that strikes exactly halfway between those two.</p><p class=\"gap\">Count the beats. That is what they are for. <i>A.</i></p>",
+    "wheels": "<h3>Engaging the three wheels</h3><p>The lever only takes hold if all three red marks are in place <b>on the same beat</b>.</p><table><tr><th>Wheel</th><th>Mark</th></tr><tr><td>The small one</td><td>at the top</td></tr><tr><td>The large one</td><td>on the right</td></tr><tr><td>The medium one</td><td>at the bottom</td></tr></table><p class=\"gap\">They do not turn at the same speed, nor all in the same direction, and I have never seen them agree. So I cut a wedge. Just one, and I keep it behind the pendulum: it holds a wheel from the beat you place it, never before.</p>"
+  }
 }
