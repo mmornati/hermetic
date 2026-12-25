@@ -1,0 +1,27 @@
+// Les objets du sac. Chacun tient dans une sphère de rayon 1, sa face tournée vers +z, et peut avoir quelque chose au dos.
+import * as T from 'three';
+import { PI } from '../../engine/core.js';
+import { mesh, box, cyl, label, txt } from '../../engine/build.js';
+import { t, lang } from '../../engine/i18n.js';
+import { M } from './materials.js';
+import { PHOTO, ROOM } from './rules.js';
+
+const ink = (g, s, x, y, px, col = '#23314f') => { g.fillStyle = col; g.font = `italic 500 ${px}px Saira,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y, g.canvas.width * .92); };
+const face = (p, w, h, draw, z, back) => { const l = label(w, h, 420, draw, .1); l.material.transparent = true; l.position.z = z; if (back) l.rotation.y = PI; p.add(l); return l; };
+// Trois enfants sur une plage, un phare derrière eux
+function snapshot(g, w, h) {
+  g.fillStyle = '#f3ead6'; g.fillRect(0, 0, w, h); const a = w * .05, W = w - 2 * a, H = h - 2 * a; g.save(); g.beginPath(); g.rect(a, a, W, H); g.clip(); const q = g.createLinearGradient(0, a, 0, h); q.addColorStop(0, '#e8b98a'); q.addColorStop(.5, '#e9cfa6'); q.addColorStop(.52, '#5f8f95'); q.addColorStop(.66, '#7ba6a0'); q.addColorStop(.68, '#d9b987'); q.addColorStop(1, '#b98f5e'); g.fillStyle = q; g.fillRect(a, a, W, H);
+  g.fillStyle = '#efe6d2'; g.beginPath(); g.moveTo(w * .8, h * .53); g.lineTo(w * .815, h * .2); g.lineTo(w * .865, h * .2); g.lineTo(w * .88, h * .53); g.fill(); g.fillStyle = '#a8392c'; g.fillRect(w * .808, h * .28, w * .064, h * .07); g.fillRect(w * .803, h * .42, w * .074, h * .06); g.fillRect(w * .815, h * .14, w * .05, h * .06);
+  for (const [x, s, c] of [[.27, .74, '#c2543c'], [.45, 1, '#3f6a7c'], [.63, .56, '#d8a13c']]) { const y = h * .9, k = h * .5 * s, X = w * x; g.fillStyle = '#6b4632'; g.fillRect(X - k * .1, y - k * .3, k * .08, k * .3); g.fillRect(X + k * .03, y - k * .3, k * .08, k * .3); g.fillStyle = c; g.beginPath(); g.moveTo(X - k * .13, y - k * .72); g.lineTo(X + k * .13, y - k * .72); g.lineTo(X + k * .19, y - k * .24); g.lineTo(X - k * .19, y - k * .24); g.fill(); g.fillStyle = '#c98f68'; g.beginPath(); g.arc(X, y - k * .87, k * .13, 0, 7); g.fill(); g.fillStyle = '#4a2c1c'; g.beginPath(); g.arc(X, y - k * .91, k * .135, PI, 2 * PI); g.fill(); }
+  g.globalAlpha = .14; g.fillStyle = '#ff9a4a'; g.fillRect(a, a, W, H); g.restore();
+}
+export const items = {
+  coin() { const g = new T.Group(); mesh(cyl(.8, .12, 64), M.chrome, 0, 0, 0, g).rotation.x = PI / 2; for (const b of [0, 1]) face(g, 1.4, 1.4, (c, w, h) => { c.fillStyle = '#b9bdc2'; c.beginPath(); c.arc(w / 2, h / 2, w * .48, 0, 7); c.fill(); c.strokeStyle = '#4a5058'; c.lineWidth = 10; c.beginPath(); c.arc(w / 2, h / 2, w * .45, 0, 7); c.stroke(); txt(c, b ? '★' : '25', w / 2, h / 2 + 10, b ? 260 : 290, '#3c424a'); }, b ? -.064 : .064, b); return g; },
+  photo() { const g = new T.Group(); mesh(box(1.72, 1.26, .02, .004), M.white, 0, 0, 0, g); face(g, 1.7, 1.24, snapshot, .013); face(g, 1.7, 1.24, (c, w, h) => { c.fillStyle = '#efe6d0'; c.fillRect(0, 0, w, h); const { june, milo, walt } = PHOTO.ages; ink(c, t('room.photo.date', { year: PHOTO.year }), w / 2, h * .2, 78); [['June', june], ['Milo', milo], ['Walt', walt]].forEach(([n, age], i) => ink(c, `${n}, ${t('room.photo.age', { n: age })}`, w / 2, h * (.42 + i * .19), 76)); }, -.013, true); return g; },
+  handle() { const g = new T.Group(); mesh(cyl(.2, .5, 28, .26), M.chrome, 0, 0, -.1, g).rotation.x = PI / 2; for (let k = 0; k < 2; k++) { const o = mesh(cyl(.09, 1.5, 18), M.chrome, 0, 0, .05, g); o.rotation.z = PI / 4 + k * PI / 2; for (const s of [-1, 1]) mesh(new T.SphereGeometry(.15, 18, 14), M.chrome, Math.cos(PI / 4 + k * PI / 2) * .75 * s, Math.sin(PI / 4 + k * PI / 2) * .75 * s, .05, g); } mesh(cyl(.19, .06, 28), M.red, 0, 0, .17, g).rotation.x = PI / 2; return g; },
+  // Le médaillon n'a ni haut ni bas : le chiffre se lit dans les deux sens. Le plan, sur la porte, tranche.
+  fob() { const g = new T.Group(); mesh(cyl(.66, .12, 64), M.door, .2, 0, 0, g).rotation.x = PI / 2; for (const b of [0, 1]) face(g, 1.1, 1.1, (c, w, h) => { c.save(); c.translate(w / 2, h / 2); c.rotate(b ? 0 : PI); txt(c, ROOM, 0, 14, 330, '#f3e6c0'); c.restore(); }, b ? -.064 : .064, b).position.x = .2; const r = mesh(new T.TorusGeometry(.2, .03, 10, 36), M.brass, -.6, 0, 0, g); r.rotation.x = .5; const k = new T.Group(); k.position.set(-.78, -.1, 0); k.rotation.z = -.35; g.add(k); mesh(cyl(.17, .05, 24), M.brass, 0, 0, 0, k).rotation.x = PI / 2; mesh(box(.07, .62, .05, .01), M.brass, 0, -.42, 0, k); mesh(box(.15, .07, .05, .01), M.brass, .08, -.62, 0, k); mesh(box(.12, .07, .05, .01), M.brass, .07, -.48, 0, k); return g; },
+  key() { const g = new T.Group(); mesh(new T.TorusGeometry(.28, .07, 14, 40), M.brass, 0, .55, 0, g); mesh(cyl(.06, 1.1, 18), M.brass, 0, -.25, 0, g); mesh(cyl(.09, .06, 18), M.brass, 0, .24, 0, g); mesh(box(.28, .1, .07, .01), M.brass, .16, -.7, 0, g); mesh(box(.2, .1, .07, .01), M.brass, .12, -.52, 0, g); return g; },
+  cord() { const g = new T.Group(), p = []; for (let i = 0; i <= 360; i++) { const a = i / 360, th = a * 2 * PI * .86 + .4, tw = a * 2 * PI * 26, r = .62 + Math.cos(tw) * .13; p.push(new T.Vector3(Math.cos(th) * r, Math.sin(th) * r, Math.sin(tw) * .13)); } mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 520, .032, 7), M.cream, 0, 0, 0, g); for (const e of [p[0], p.at(-1)]) mesh(box(.16, .22, .13, .02), M.white, e.x, e.y, e.z, g); return g; }
+};
+export const caps = k => t(k).toLocaleUpperCase(lang), written = ink;

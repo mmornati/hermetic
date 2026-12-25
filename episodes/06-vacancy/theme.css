@@ -1,0 +1,5 @@
+/* Couleurs de Vacancy */
+:root{--ink:#fbeede;--deep:#120a12;--panel:#2c1a26;--line:#7b4a58;--voice:#7fd0ff;--coral:#ff5a78}
+button:hover{background:#4a2a3c}.go:hover{background:#ff8298}#end{background:#f3d9c8f2;color:#2a121c}
+#docs-all{background:#e9dccb;color:#2a1a1c}
+@media (orientation:portrait){#read{bottom:142px;max-height:46vh}}

@@ -15,6 +15,10 @@
     "putDown": "Put down",
     "documentsIntro": "A copy of everything useful so far. The originals are in the room, next to each station.",
     "backToRoom": "Back to the room",
+    "bag": "Bag",
+    "use": "Use",
+    "stow": "Put away",
+    "inHand": "{name}: touch what to use it on.",
     "hints": { "one": "{n} hint", "other": "{n} hints" }
   },
   "mind": {
@@ -120,6 +124,7 @@
     "description": "A series of 3D escape rooms you play in the browser, with nothing to install.",
     "intro": "A series of 3D escape rooms to play in your browser, solo or for two. One sealed room per episode, and nothing to install.",
     "info": "Four puzzles, in English or French, with mouse, touch or keyboard.",
+    "infoSearch": "To search, with no goal on screen. In English or French, with mouse or touch.",
     "play": "Play",
     "playDuo": "Play as a pair",
     "source": "Source code on GitHub",
@@ -144,6 +149,10 @@
       "05-sleeper": {
         "number": "Episode 5",
         "story": "The train no longer stops at stations. In berth 7, someone has been asleep since departure. Play alone in the car, or with someone in the locomotive."
+      },
+      "06-vacancy": {
+        "number": "Episode 6",
+        "story": "A motel room, a rainy night, a door with no handle. Nobody tells you where to start: you have to search."
       }
     }
   }

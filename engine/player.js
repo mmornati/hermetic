@@ -6,26 +6,27 @@ import { hits } from './build.js';
 import { goal, shut, hush, allDocs } from './hud.js';
 import { sound } from './sound.js';
 
+// grab : reçoit les gestes à la place de la caméra, quand un objet est en main.
 // p/tp : position et cible, y/ty : lacet, x/tx : tangage.
-export const C = { p: V(0, 1.55, 0), tp: V(0, 1.55, 0), y: 0, ty: 0, x: 0, tx: 0, shake: 0 };
+export const C = { p: V(0, 1.55, 0), tp: V(0, 1.55, 0), y: 0, ty: 0, x: 0, tx: 0, shake: 0, grab: null };
 export const ptr = new T.Vector2(), aim = V(0, 0, -1);
 const ray = new T.Raycaster(), dir = V(0, 0, 0); let home = V(0, 1.55, 0), stations = {}, order = [], onKey = () => {};
 
-// stations = {nom: {at, n, w, h, max?}} : point visé, normale, taille à cadrer, recul maximal.
+// stations = {nom: {at, n, w, h, max?, min?}} : point visé, normale, taille à cadrer, recul maximal et minimal.
 export function setup(o) { home = o.home; stations = o.stations; order = Object.keys(stations); onKey = o.onKey; C.p.copy(home); C.tp.copy(home); }
 
 export function focus(k, again) {
-  const s = stations[k], f = cam.fov * PI / 360, n = s.n.clone().normalize(), d = clamp(Math.max(s.h / 2 / Math.tan(f), s.w / 2 / (Math.tan(f) * cam.aspect)) * 1.08, .8, s.max || 3.9);
+  const s = stations[k], f = cam.fov * PI / 360, n = s.n.clone().normalize(), d = clamp(Math.max(s.h / 2 / Math.tan(f), s.w / 2 / (Math.tan(f) * cam.aspect)) * 1.08, s.min || .8, s.max || 3.9);
   C.tp.copy(s.at).addScaledVector(n, d); const v = s.at.clone().sub(C.tp); let y = Math.atan2(-v.x, -v.z); while (y - C.y > PI) y -= 2 * PI; while (y - C.y < -PI) y += 2 * PI; C.ty = y; C.tx = Math.atan2(v.y, Math.hypot(v.x, v.z));
   if (!again && S.focus !== k) shut(); S.focus = k; $('back').hidden = false; goal(); if (!again) sound.step();
 }
 export function leave() { S.focus = null; shut(); goal(); C.tp.copy(home); C.tx *= .3; $('back').hidden = true; }
 let dr = null; const cv = $('c'); const setPtr = e => ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
 cv.addEventListener('pointerdown', e => { setPtr(e); dr = {x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now()}; cv.setPointerCapture?.(e.pointerId); });
-cv.addEventListener('pointermove', e => { setPtr(e); if (dr && S.on) { const k = (S.focus ? .0022 : .0045); C.ty += (e.clientX - dr.x) * k; C.tx = clamp(C.tx + (e.clientY - dr.y) * k, -1.2, 1.35); dr.x = e.clientX; dr.y = e.clientY; } else if (S.on) cv.style.cursor = pick() ? 'pointer' : 'grab'; });
+cv.addEventListener('pointermove', e => { setPtr(e); if (dr && S.on) { if (C.grab) { C.grab(e.clientX - dr.x, e.clientY - dr.y); dr.x = e.clientX; dr.y = e.clientY; return; } const k = (S.focus ? .0022 : .0045); C.ty += (e.clientX - dr.x) * k; C.tx = clamp(C.tx + (e.clientY - dr.y) * k, -1.2, 1.35); dr.x = e.clientX; dr.y = e.clientY; } else if (S.on) cv.style.cursor = pick() ? 'pointer' : 'grab'; });
 cv.addEventListener('pointerup', e => { if (dr && S.on && Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 10 && performance.now() - dr.t < 500) { setPtr(e); tap(); } dr = null; }); cv.addEventListener('pointercancel', () => dr = null);
 export function pick() { ray.setFromCamera(ptr, cam); const h = ray.intersectObjects(hits, true)[0]; if (!h) return; let o = h.object; while (o && !o.userData.st) o = o.parent; return o?.userData; }
-export function tap() { const u = pick(); if (!u) return; if (u.st === 'decor') { hush(); sound.step(); return u.f(); } if (S.focus !== u.st) focus(u.st); else u.f?.(); }
+export function tap() { if (C.grab) return; const u = pick(); if (!u) return; if (u.st === 'decor') { hush(); sound.step(); return u.f(); } if (S.focus !== u.st) focus(u.st); else u.f?.(); }
 addEventListener('keydown', e => { if (!S.on || e.metaKey || e.ctrlKey) return; const k = e.key;
   if (!$('docs-all').hidden) { if (k === 'Escape' || k === 's') allDocs(false); return; }
   if (k === 'Escape') $('read').hidden ? leave() : shut(); else if (k === 's') allDocs(true); else if (k === 'ArrowLeft') C.ty += .3; else if (k === 'ArrowRight') C.ty -= .3; else if (k === 'ArrowUp') C.tx = clamp(C.tx + .2, -1.2, 1.35); else if (k === 'ArrowDown') C.tx = clamp(C.tx - .2, -1.2, 1.35);

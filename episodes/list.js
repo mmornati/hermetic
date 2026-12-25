@@ -1,9 +1,10 @@
 // Les jeux en ligne, dans l'ordre de l'accueil. Chaque dossier fournit card.jpg (1280 × 720), index.html pour 'solo', duo.html pour 'duo'.
-// Les textes de l'accueil sont dans engine/lang/, sous home.episodes.<dossier>. npm test refuse un épisode oublié ou incomplet.
+// info remplace la phrase commune home.info. Les textes de l'accueil sont dans engine/lang/, sous home.episodes.<dossier>. npm test refuse un épisode oublié ou incomplet.
 export const EPISODES = [
   { id: '01-undersong', name: 'Undersong', modes: ['solo', 'duo'] },
   { id: '02-afterglow', name: 'Afterglow', modes: ['solo'] },
   { id: '03-tain', name: 'Tain', modes: ['duo'] },
   { id: '04-standstill', name: 'Standstill', modes: ['solo'] },
-  { id: '05-sleeper', name: 'Sleeper', modes: ['solo', 'duo'] }
+  { id: '05-sleeper', name: 'Sleeper', modes: ['solo', 'duo'] },
+  { id: '06-vacancy', name: 'Vacancy', modes: ['solo'], info: 'home.infoSearch' }
 ];

@@ -4,7 +4,7 @@ import { $, S } from '../core.js';
 import { t, translate, lang } from '../i18n.js';
 import { LANGS } from '../lang/index.js';
 import { addHtml } from '../html.js';
-import { speak, hush } from '../hud.js';
+import { speak, hush, hintKey } from '../hud.js';
 import { vault } from './vault.js';
 import { link, setupSettings, openSettings } from './settings.js';
 import { leaks, kept, tidy, lines } from './guard.js';
@@ -12,7 +12,7 @@ import { leaks, kept, tidy, lines } from './guard.js';
 const MAX = 60, MEMORY = 12; // messages par partie, et messages gardés dans la conversation
 let mind, talk = [], count = 0, game = 0, busy = false;
 
-const hintsGiven = () => (t('hints.' + S.stage) || []).slice(0, S.hintAt);
+const hintsGiven = () => (t(hintKey()) || []).slice(0, S.hintAt);
 export function prompt() {
   const known = hintsGiven(), voice = (mind.voice || []).flatMap(k => t('lines.' + k)).filter(l => !l.startsWith('*'));
   return [

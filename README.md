@@ -58,6 +58,14 @@ Solo, in English and French. You push time forward and back, and the whole tower
 
 [Solo](https://hermetic.mornati.net/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.mornati.net/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The landscape is a real loop of track, and the puzzles are read from it.
 
+## Episode 6: Vacancy
+
+<a href="https://hermetic.mornati.net/episodes/06-vacancy/"><img src="episodes/06-vacancy/card.jpg" alt="A motel room at night, lit by the neon sign outside, with rain on the window" width="100%"></a>
+
+> A motel room, a rainy night, a door with no handle. Nobody tells you where to start.
+
+Solo, in English and French, and closer to a real escape room: no goal on screen, no markers, several trails open at once, and a bag of objects to turn over and try. The neon sign outside really lights the room, and its two colours do not show the same things.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.
