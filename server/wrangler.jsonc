@@ -1,0 +1,12 @@
+{
+  // Déploiement : voir server/README.md
+  "name": "hermetic-relay",
+  "main": "cloudflare.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "salon.mornati.net", "custom_domain": true }],
+  "vars": { "ORIGINS": "https://hermetic.mornati.net" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomObject"] }]
+}

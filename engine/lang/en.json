@@ -77,6 +77,44 @@
       "noPrf": "This passkey cannot encrypt. Choose a passphrase instead, and delete the Hermetic passkey if you like."
     }
   },
+  "net": {
+    "choose": "Pick your place. Your teammate gets the other one.",
+    "code": "Or paste a link or code you received",
+    "join": "Join",
+    "invited": "Someone is waiting for you to play together.",
+    "leave": "New game",
+    "share": "Send this link to your teammate",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "await": "Waiting for the other player. To talk: side by side, on the phone, or with the in-game text radio.",
+    "you": "Your place: {role}.",
+    "radio": "Radio",
+    "radioMessage": "Message to the other player",
+    "send": "Send",
+    "waiting": {
+      "title": "The other player has left.",
+      "text": "The game is paused. They can come back with the same link."
+    },
+    "lost": {
+      "title": "Connection lost.",
+      "text": "The game is paused. Trying again…"
+    },
+    "refused": {
+      "title": "The game stops here."
+    },
+    "errors": {
+      "code": "That code is not valid. It has eight letters and digits.",
+      "full": "This room already has its two players.",
+      "gone": "This room does not exist, or it was idle for two hours.",
+      "taken": "This room already exists. Try again.",
+      "version": "The game has been updated. Reload the page.",
+      "episode": "This code belongs to another episode.",
+      "moved": "You resumed the game in another tab.",
+      "bad": "The relay did not understand this message. Reload the page.",
+      "size": "Message too long. Reload the page.",
+      "rate": "Too many messages at once. Reload the page."
+    }
+  },
   "home": {
     "title": "Hermetic",
     "description": "A series of 3D escape rooms you play in the browser, with nothing to install.",

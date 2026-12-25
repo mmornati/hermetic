@@ -1,4 +1,4 @@
-// Petit serveur statique pour jouer en local : npm start, puis http://localhost:8080
+// Petit serveur pour jouer en local, seul ou à deux : npm start, puis http://localhost:8080
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
@@ -15,4 +15,5 @@ export const serve = port => new Promise(done => {
     } catch { res.writeHead(404); res.end('404'); }
   }).listen(port, '127.0.0.1', () => done(s));
 });
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const port = +process.env.PORT || 8080; await serve(port); console.log(`http://localhost:${port}`); }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const port = +process.env.PORT || 8080; const s = await serve(port);
+  try { (await import('../server/node.js')).relay(s); console.log(`http://localhost:${port}`); } catch { console.log(`http://localhost:${port} (pour jouer à deux, lancer npm ci d'abord)`); } }

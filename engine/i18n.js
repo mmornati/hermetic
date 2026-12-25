@@ -2,9 +2,12 @@
 import { LANGS, DEFAULT } from './lang/index.js';
 
 const KEY = 'hermetic.lang', root = document.documentElement, listeners = [];
-// Textes communs, puis ceux de l'épisode si la page en indique le dossier : <html data-lang="lang/">.
-const folders = [new URL('lang/', import.meta.url), ...(root.dataset.lang ? [new URL(root.dataset.lang, document.baseURI)] : [])];
-let texts = {}, asked = 0;
+// Textes communs, puis ceux des dossiers indiqués par la page : <html data-lang="lang/ duo/lang/">. Le dernier l'emporte.
+const folders = [new URL('lang/', import.meta.url), ...(root.dataset.lang?.split(' ') || []).map(f => new URL(f, document.baseURI))];
+let texts = {}, asked = 0, role = null;
+const plain = v => v && typeof v === 'object' && !Array.isArray(v), merge = (a, b) => { for (const k in b) a[k] = plain(a[k]) && plain(b[k]) ? merge({ ...a[k] }, b[k]) : b[k]; return a; };
+// À deux, chaque rôle a ses propres textes : ceux de la clé qui porte son nom remplacent les autres.
+export function scope(r) { role = r; merge(texts, texts[r]); translate(); }
 export let lang = DEFAULT;
 
 // t('ui.back'), t('goals.0'), t('ui.hints', {n: 2}). Une entrée {one, other} suit le pluriel de la langue.
@@ -25,7 +28,7 @@ export const onLang = f => listeners.push(f);
 async function load(l) {
   const me = ++asked, parts = await Promise.all(folders.map(async f => { const r = await fetch(new URL(l + '.json', f)); if (!r.ok) throw new Error(`${r.status} ${r.url}`); return r.json(); }));
   if (me !== asked) return; // une autre langue a été demandée entre-temps
-  texts = Object.assign({}, ...parts); lang = root.lang = l; translate(); listeners.forEach(f => f());
+  texts = parts.reduce(merge, {}); if (role) merge(texts, texts[role]); lang = root.lang = l; translate(); listeners.forEach(f => f());
 }
 const remember = l => { try { localStorage.setItem(KEY, l); } catch { /* stockage indisponible */ } };
 export async function setLang(l) {
