@@ -13,6 +13,7 @@
     "play:afterglow": "node tests/afterglow-play.js",
     "play:tain": "node tests/tain-play.js",
     "play:standstill": "node tests/standstill-play.js",
+    "play:sleeper": "node tests/sleeper-play.js",
     "play:mind": "node tests/mind-play.js",
     "play:duo": "node tests/duo-play.js",
     "vendor": "node tools/vendor.js"

@@ -50,6 +50,14 @@ For two, in English and French. The mirror never shows your reflection: it shows
 
 Solo, in English and French. You push time forward and back, and the whole tower follows: every gear, raindrop and shard of glass is a pure function of the moment you choose.
 
+## Episode 5: Sleeper
+
+<a href="https://hermetic.mornati.net/episodes/05-sleeper/"><img src="episodes/05-sleeper/card.jpg" alt="A sleeping car at night: varnished wood, lit berths, and a snowy forest under the northern lights going past the windows" width="100%"></a>
+
+> The train no longer stops at stations. In berth 7, someone has been asleep since departure.
+
+[Solo](https://hermetic.mornati.net/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.mornati.net/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The landscape is a real loop of track, and the puzzles are read from it.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.
@@ -102,7 +110,7 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 - [x] Episode 2: Afterglow, a greenhouse in orbit
 - [x] Episode 3: Tain, two rooms and one mirror, for two
 - [x] Episode 4: Standstill, a clock tower where time has stopped
-- [ ] Episode 5: Sleeper, a night train, solo or for two
+- [x] Episode 5: Sleeper, a night train, solo or for two
 
 ## License
 

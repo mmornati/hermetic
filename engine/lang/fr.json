@@ -140,6 +140,10 @@
       "04-standstill": {
         "number": "Épisode 4",
         "story": "Minuit moins une. L'horloge s'est arrêtée, et tout le reste avec elle : la pluie, la foudre, un pigeon. Toi seul peux pousser le temps."
+      },
+      "05-sleeper": {
+        "number": "Épisode 5",
+        "story": "Le train ne s'arrête plus aux gares. Dans la couchette 7, quelqu'un dort depuis le départ. Seul dans la voiture, ou à deux avec la locomotive."
       }
     }
   }

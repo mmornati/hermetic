@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="lang/"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dSRTBhkeoA8OdsKDx57WpBgFQC/8GGnwm1fAAc1sxsE='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types hermetic">
+<title data-t="page.title">Sleeper · Hermetic</title>
+<meta name="description" data-t="page.description" content="A 3D escape room in your browser. A night train under the northern lights, windows that lie in the tunnels, and someone who has been asleep since departure.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Sleeper · Hermetic"><meta property="og:description" content="A 3D escape room in your browser. A night train under the northern lights, windows that lie in the tunnels, and someone who has been asleep since departure."><meta property="og:image" content="https://hermetic.mornati.net/episodes/05-sleeper/card.jpg">
+<link rel="stylesheet" href="../../engine/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../engine/style.css">
+<link rel="stylesheet" href="theme.css">
+</head><body>
+<canvas id="c" data-t-label="page.canvas" aria-label="3D view of the sleeping car"></canvas>
+<section id="title"><select class="lang" data-t-label="ui.language" aria-label="Language"></select><small data-t="title.episode">Hermetic, episode 5</small><h1>Sleeper</h1>
+<p data-t="title.intro">The train no longer stops at stations. Outside there is snow, the northern lights, and always the same loop. In berth 7, someone has been asleep since departure.</p>
+<button class="go" id="play" data-t="title.play" disabled>Get on board</button><button id="fresh" data-t="ui.restart" hidden>Start over</button>
+<p id="load" data-t="title.loading">Warming up the car…</p></section>
+<section id="end" hidden><h2 data-t="end.title">End of the line.</h2><p id="score"></p><p data-t="end.text">It is daylight. In berth 7, the bed is unmade and still warm. You step down onto the platform, and you wake up.</p><button class="go" id="again" data-t="ui.again">Play again</button></section>
+<script type="importmap">{"imports":{"three":"../../engine/vendor/three/build/three.module.min.js","three/addons/":"../../engine/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="boot.js"></script>
+</body></html>

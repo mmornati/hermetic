@@ -1,0 +1,5 @@
+/* Couleurs de Sleeper */
+:root{--ink:#f5ecd8;--deep:#0a1018;--panel:#14283a;--line:#5f7d8c;--voice:#ffc98a;--coral:#ff9d5c}
+button:hover{background:#1f3e56}.go:hover{background:#ffb988}#spots .now{background:#8a2438e6}
+#end{background:#f8dcc4f2;color:#1c2436}
+#say.on{background:radial-gradient(closest-side,color-mix(in srgb,var(--deep) 62%,transparent),transparent)}
