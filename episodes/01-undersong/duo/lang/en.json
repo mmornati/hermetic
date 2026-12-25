@@ -16,6 +16,7 @@
     }
   },
   "station": {
+    "opened": ["The pod is on its way", "The airlock is unlocked. Ask the surface to turn the winch."],
     "goals": [
       [
         "Restore the power",

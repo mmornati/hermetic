@@ -16,6 +16,7 @@
     }
   },
   "station": {
+    "opened": ["La nacelle remonte bientôt", "Le sas est déverrouillé. Demande à la surface de tourner le treuil."],
     "goals": [
       [
         "Rétablir le courant",

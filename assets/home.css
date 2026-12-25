@@ -7,5 +7,6 @@ h1{font-size:clamp(76px,17vw,230px)}header p{max-width:32em;margin:18px 0 0;font
 main{padding:clamp(20px,5vw,72px);display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}
 main img{width:100%;height:auto;display:block}h2{font-size:clamp(44px,7vw,84px);margin:4px 0 14px}main p{max-width:34em;margin:0 0 18px}
 .go{display:inline-block;background:#ff6a4d;color:#1c0702;font-weight:600;font-size:19px;padding:13px 28px;border-radius:4px;text-decoration:none}.go:hover{background:#ff8a72}
+.two{background:#08262b;color:#d9f4ec;outline:1px solid #2c5a5e;outline-offset:-1px;margin-top:10px}.two:hover{background:#0f3a40}
 select.lang{position:absolute;top:16px;right:16px;font:600 16px Saira,system-ui,sans-serif;color:#d9f4ec;background:#08262bdd;border:1px solid #2c5a5e;border-radius:4px;min-height:44px;padding:8px 12px}select.lang:focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
 footer{padding:0 clamp(20px,5vw,72px) 40px}

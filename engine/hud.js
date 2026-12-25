@@ -34,7 +34,8 @@ const queue = []; let talking = 0; export function say(k) { speak(t('lines.' + k
 export function speak(lines) { queue.push(...lines); if (!talking) next(); }
 function next() { const q = queue.shift(), l = q?.text ?? q, el = $('say'); if (!l) { el.classList.remove('on'); talking = 0; return; } el.replaceChildren(); if (q.who || !l.startsWith('*')) { const b = document.createElement('b'); b.textContent = (q.who || t('ai')) + '  '; el.append(b); } el.append(q.who ? l : l.replace(/^\*/, '')); el.classList.add('on'); talking = setTimeout(next, 1900 + l.length * 48); }
 export const hush = () => { queue.length = 0; clearTimeout(talking); talking = 0; };
-export function goal() { const [a, b] = t('goals.' + S.stage) || ['', '']; $('goal').replaceChildren(a); const s = document.createElement('small'); s.textContent = !S.focus ? b : t('tips.' + S.focus); $('goal').append(s); }
+// S.aside : clé d'un objectif de passage, qui remplace celui de l'étape.
+export function goal() { const [a, b] = t(S.aside || 'goals.' + S.stage) || ['', '']; $('goal').replaceChildren(a); const s = document.createElement('small'); s.textContent = S.focus && b && !S.aside ? t('tips.' + S.focus) : b; $('goal').append(s); }
 
 /* Documents */
 export function read(i) { if (!papers[i].visible) return; opened = i; setHtml($('readt'), t('docs.' + i)); $('read').hidden = false; $('read').scrollTop = 0; sound.click(); frame(true); }
