@@ -40,7 +40,7 @@ Solo, in English and French, and to be searched like Vacancy. You steer the gree
 
 > Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right.
 
-For two, in English and French. The mirror never shows your reflection: it shows the other player's room, live, sixty years away. What one hides in the past, the other finds, or does not.
+For two, in English and French, and to be searched like Vacancy. The mirror never shows your reflection: it shows the other player's room, live, sixty years away. What one hides in the past, the other finds, or does not.
 
 ## Episode 4: Standstill
 

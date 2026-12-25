@@ -2,3 +2,5 @@
 :root{--ink:#f6ecd9;--deep:#120c10;--panel:#2c1c24;--line:#7d5f45;--voice:#c9dbe6;--coral:#d9a24a}
 button:hover{background:#4a2c38}.go:hover{background:#efc06c}#spots .now{background:#7a2431e6}
 #end{background:#f3e6cff2;color:#2a1520}
+#say.on{background:radial-gradient(closest-side,color-mix(in srgb,var(--deep) 62%,transparent),transparent)}
+@media (max-width:520px){#bag{bottom:124px}#look,#held{bottom:194px}#read{bottom:194px;max-height:42vh}}
