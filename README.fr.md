@@ -62,6 +62,14 @@ En solo, et plus proche d'un vrai escape game : ni objectif ni repère, plusieur
 
 En solo, et à fouiller comme Vacancy. Chaque meuble a un devant, un derrière et un dessous, et la plupart se déplient en autre chose.
 
+## Épisode 8 : Nightwatch
+
+<a href="https://hermetic.mornati.net/episodes/08-nightwatch/"><img src="episodes/08-nightwatch/card.jpg" alt="La grande salle d'un muséum dans le noir, un squelette éclairé par une seule lampe sous une verrière au clair de lune" width="100%"></a>
+
+> Ta première nuit de gardien. Le courant a sauté, le portail de bronze s'est verrouillé tout seul, et tu n'as qu'une lampe.
+
+À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/08-nightwatch/) ou [à deux](https://hermetic.mornati.net/episodes/08-nightwatch/duo.html). La lampe est presque la seule lumière : on ne voit que ce qu'on éclaire, et les ombres bougent avec elle. À deux, une grille coupe le musée, les réponses changent, et chacun voit la lampe de l'autre à travers les barreaux.
+
 ## Lancer en local
 
 ```bash

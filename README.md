@@ -74,6 +74,14 @@ Solo, in English and French, and closer to a real escape room: no goal on screen
 
 Solo, in English and French, and to be searched like Vacancy. Every piece of furniture has a front, a back and an underside, and most of them unfold into something else.
 
+## Episode 8: Nightwatch
+
+<a href="https://hermetic.mornati.net/episodes/08-nightwatch/"><img src="episodes/08-nightwatch/card.jpg" alt="The great hall of a dark natural history museum, with a skeleton lit by a single lamp under a moonlit glass roof" width="100%"></a>
+
+> Your first night as watchman. The power has failed, the bronze gates have locked themselves, and all you have is a lamp.
+
+To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/08-nightwatch/) or [for two](https://hermetic.mornati.net/episodes/08-nightwatch/duo.html), in English and French. The lamp is almost the only light: you see what you point it at, and shadows move with it. For two, a grille cuts the museum in half, with different answers, and each player sees the other's lamp through the bars.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.

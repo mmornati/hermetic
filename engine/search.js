@@ -11,13 +11,14 @@ import { t, translate, onLang } from './i18n.js';
 import { addHtml } from './html.js';
 import { act, game } from './game.js';
 
-let makers = {}, shown = null, look = null, spin = { x: 0, y: 0, tx: 0, ty: 0 };
+let mine = () => game.state?.bag || [], makers = {}, shown = null, look = null, spin = { x: 0, y: 0, tx: 0, ty: 0 };
 export const hand = { item: null }; // l'objet prêt à servir
 const pictures = {}, holder = new T.Group(), light = new T.PointLight(0xfff0dc, 0, .55, 1.2);
 
 // items : { nom: () => groupe }, un objet tenant dans une sphère de rayon 1 et dont la face est tournée vers +z.
-export function setupSearch({ items }) {
-  makers = items; cam.add(holder); holder.position.set(0, .016, -.31); holder.scale.setScalar(.075); holder.visible = false; light.position.set(.15, .18, -.08); cam.add(light);
+// bag : le sac de ce joueur, si la partie en compte deux.
+export function setupSearch({ items, bag }) {
+  makers = items; mine = bag || mine; cam.add(holder); holder.position.set(0, .016, -.31); holder.scale.setScalar(.075); holder.visible = false; light.position.set(.15, .18, -.08); cam.add(light);
   const veil = new T.Mesh(new T.PlaneGeometry(6, 6), new T.MeshBasicMaterial({ color: 0x020206, transparent: true, opacity: 0, depthWrite: false })); veil.position.z = -.395; veil.renderOrder = 20; veil.visible = false; cam.add(veil); holder.veil = veil;
   addHtml($('hud'), '<div id="bag" role="group" data-t-label="ui.bag" hidden></div><div id="look" hidden><h2 id="look-name"></h2><p id="look-text"></p><div class="row"><button id="look-use" class="go" data-t="ui.use"></button><button id="look-stow" data-t="ui.stow"></button></div></div><div id="held" role="status" hidden></div>'); translate();
   $('look-stow').onclick = () => stow(); $('look-use').onclick = () => hold(shown); addEventListener('keydown', e => { if (e.key === 'Escape' && (shown || hand.item)) { e.stopImmediatePropagation(); stow(); } }, true);
@@ -31,7 +32,7 @@ function picture(name) {
   const c = document.createElement('canvas'), g = (c.width = c.height = n, c.getContext('2d')), d = g.createImageData(n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (let k = 0, a = ((n - 1 - y) * n + x) * 4, b = (y * n + x) * 4; k < 4; k++) d.data[b + k] = k < 3 ? 255 * (px[a + k] / 255) ** .4545 : px[a + k]; g.putImageData(d, 0, 0); return pictures[name] = c;
 }
 export function showBag() {
-  const bag = game.state?.bag || []; if (hand.item && !bag.includes(hand.item)) hand.item = null; if (shown && !bag.includes(shown)) close();
+  const bag = mine(); if (hand.item && !bag.includes(hand.item)) hand.item = null; if (shown && !bag.includes(shown)) close();
   $('bag').replaceChildren(...bag.map(name => { const b = document.createElement('button'); b.dataset.item = name; b.setAttribute('aria-label', t(`items.${name}.name`)); b.setAttribute('aria-pressed', String(hand.item === name)); b.append(picture(name)); b.onclick = () => shown === name ? stow() : examine(name); return b; })); $('bag').hidden = !bag.length; words();
 }
 function words() { const h = hand.item; $('held').hidden = !h || !!shown; if (h) $('held').textContent = t('ui.inHand', { name: t(`items.${h}.name`) }); if (shown) { $('look-name').textContent = t(`items.${shown}.name`); $('look-text').textContent = t(`items.${shown}.text`); } }

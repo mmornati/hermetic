@@ -1,0 +1,294 @@
+{
+  "page": {
+    "title": "Nightwatch · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Un muséum la nuit, une panne de courant, et une seule lampe. Ni objectif, ni repère : tu fouilles.",
+    "canvas": "Vue 3D du muséum dans le noir"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 8",
+    "intro": "Ta première nuit de gardien au muséum. Le courant vient de sauter, le portail de bronze s'est verrouillé tout seul, et tu n'as qu'une lampe.",
+    "play": "Allumer la lampe",
+    "loading": "Chargement du muséum…"
+  },
+  "end": {
+    "title": "Fin de ronde.",
+    "text": "La ville se réveille. Derrière toi, dans la grande salle, la Dame est de nouveau sur son socle, exactement comme avant. Presque.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "ai": "LA DAME",
+  "tools": {
+    "lamp": "Lampe"
+  },
+  "items": {
+    "key": {
+      "name": "Clé de laiton",
+      "text": "Une vieille clé, polie par des années de poche. Elle pèse son poids."
+    },
+    "bar": {
+      "name": "Pied-de-biche",
+      "text": "Rouge, court, lourd. Pour ce qui est cloué."
+    },
+    "horn": {
+      "name": "Corne fossile",
+      "text": "Une corne couleur de thé. La base est creusée pour s'emboîter sur de l'os."
+    },
+    "clock": {
+      "name": "Mouchard",
+      "text": "L'horloge de ronde du gardien, dans son étui de cuir. Quatre sceaux sur le cadran, une petite serrure sur le côté."
+    }
+  },
+  "room": {
+    "lady": [
+      "La Dame",
+      "Il manque une corne"
+    ],
+    "leaflet": "Bienvenue",
+    "guard": "Gardien",
+    "stones": "Minéraux",
+    "crate": "Fragile",
+    "loans": "Prêts",
+    "log": "Mes nuits",
+    "plan": [
+      "Galerie",
+      "Grande salle",
+      "Gardien"
+    ]
+  },
+  "docs": {
+    "leaflet": "<h3>Bienvenue au muséum</h3><p>La nuit, nos collections sont sous la garde d'un seul gardien et de son <b>mouchard</b>, une horloge à présenter, à chaque ronde, à <b>quatre petites boîtes de fer</b>.</p><p>Chaque boîte porte un sceau, et l'horloge vérifie que la ronde est faite <b>dans l'ordre</b>. Une fois la ronde complète, et seulement alors, le portail de bronze se déverrouille.</p><p class=\"gap\">Ce mécanisme n'a pas besoin d'électricité. Il date de 1889, et n'a jamais eu de panne.</p>",
+    "log": "<h3>Mes nuits, carnet du gardien</h3><p>Trente ans que je range les boîtes là où les visiteurs ne regardent pas. À toi de les trouver, toi qui arrives. Ça occupe les premières nuits.</p><p>Il y en a une derrière quelqu'un qui dort mal. Les autres me renvoient ma lumière. <b>Lui, plus.</b></p><p>Quand la Dame avait encore son nez, je posais la lampe <b>sur le comptoir</b>, et elle me montrait du bout de la corne où regarder.</p><p>La ronde suit l'ordre de la <b>vieille dalle</b>. De face, elle n'a rien à dire à personne. Il faut lui parler <b>de côté</b>.</p><p class=\"gap\">Et pour rentrer ici sans lampe, j'ai mes petits pas à moi.</p>",
+    "loans": "<h3>Registre des prêts</h3><table><tr><td>Atelier</td><td>Une corne nasale, moulage à refaire. <b>Revenue, en caisse, jamais remontée.</b></td></tr><tr><td>École</td><td>Un hérisson. Rendu, vexé.</td></tr><tr><td>Gardien</td><td>Un pot de poudre des pierres à lumière. Motif : « Peindre mes repères, au bureau, par terre. »</td></tr><tr><td>Gardien</td><td>Une chouette. Motif : « Je la garde un moment. » <b>Remplacée par une copie, yeux en bois peint.</b></td></tr></table>",
+    "stones": "<h3>Huit pierres ordinaires</h3><p>À la lumière, rien ne les distingue. Certaines pourtant <b>boivent la lumière et la rendent</b>, chacune dans sa couleur, une fois que tout est éteint.</p><p>Les anciens gardiens s'en servaient pour retenir <b>les choses qu'il ne fallait pas écrire</b>.</p><p class=\"gap\">À voir aussi : les scarabées de la grande salle, qui ont les mêmes couleurs, et ne s'éteignent jamais.</p>",
+    "crate": "<h3>Fragile</h3><p>De l'atelier de restauration, pour la grande salle.</p><p><b>Une corne nasale.</b> S'emboîte sur l'os, sans colle ni vis.</p><p class=\"gap\">Caisse clouée. Ne pas ouvrir avec les dents.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Un claquement, puis plus rien. Le portail s'est verrouillé dans ton dos, et il ne reste que ta lampe.",
+      "Un nouveau. Approche ta lumière, que je te voie. N'aie pas peur, j'ai déjà mangé."
+    ],
+    "look": {
+      "bare": [
+        "*Il ne reste que des tickets et un peu de monnaie."
+      ],
+      "beast": [
+        "*Une tête longue comme ton bras, et des dents de la taille de tes doigts. Au bout du museau, l'os est entaillé, comme s'il manquait un morceau."
+      ],
+      "ribs": [
+        "*Des côtes, des vertèbres, une queue qui n'en finit pas. Ton ombre et la sienne se mélangent sur le mur."
+      ],
+      "till": [
+        "*Une vieille caisse enregistreuse. Vide."
+      ],
+      "slab": [
+        "*Une grande dalle grise, usée. De face, elle est parfaitement lisse. Sous les doigts, pourtant, elle accroche."
+      ],
+      "hatch": [
+        "*Un petit placard, sous les molettes. Fermé."
+      ],
+      "door": [
+        "*La porte du gardien. Fermée à clé."
+      ],
+      "globe": [
+        "*Un globe d'avant plusieurs guerres. Il tourne encore."
+      ],
+      "portrait": [
+        "*Un directeur, l'air de t'attendre depuis longtemps."
+      ],
+      "gate": [
+        "*Le portail de bronze. Pas de poignée de ce côté, et les verrous sont dans l'épaisseur du mur."
+      ],
+      "box": [
+        "*Une petite boîte de fer, son sceau, et une clé au bout d'une chaîne. Elle attend qu'on lui présente quelque chose."
+      ],
+      "stone": [
+        "*Une pierre grise, comme les autres. Son numéro est écrit devant."
+      ],
+      "crystal": [
+        "*Un dessin de cristal, très soigné, très ennuyeux."
+      ],
+      "crate": [
+        "*Une caisse clouée de tous les côtés."
+      ],
+      "straw": [
+        "*Il ne reste que de la paille."
+      ],
+      "ammonite": [
+        "*Une ammonite plus vieille que tout le reste réuni."
+      ],
+      "cup": [
+        "*Une tasse. Le café est froid depuis des semaines."
+      ],
+      "coat": [
+        "*Le manteau du gardien. Il sent le tabac et la naphtaline."
+      ],
+      "cap": [
+        "*Une casquette, un peu grande pour toi."
+      ],
+      "hook": [
+        "*Un crochet vide."
+      ],
+      "tools": [
+        "*Un tournevis, un marteau, une scie. Bien rangés, bien usés."
+      ],
+      "plan": [
+        "*Le plan du muséum, et quatre petits voyants éteints. En bas, une manivelle."
+      ],
+      "dynamo": [
+        "*La manivelle ronfle. Quatre voyants s'allument sur le plan, puis faiblissent."
+      ]
+    },
+    "take": {
+      "key": [
+        "*Tu prends la clé."
+      ],
+      "bar": [
+        "*Tu décroches le pied-de-biche."
+      ],
+      "horn": [
+        "*Tu sors la corne de la paille. Elle est plus lourde qu'elle n'en a l'air."
+      ],
+      "clock": [
+        "*Tu passes la sangle du mouchard à ton épaule. Il fait tic, tac."
+      ]
+    },
+    "office": [
+      "*La clé tourne, la porte s'ouvre sur une odeur de café froid."
+    ],
+    "crate": [
+      "*Les clous crient, puis cèdent. Le couvercle bascule."
+    ],
+    "nose": [
+      "*La corne s'emboîte avec un claquement sec.",
+      "Ah. Enfin, je peux de nouveau montrer les choses du bout du nez."
+    ],
+    "seen": [
+      "*La lampe posée, l'ombre de la Dame se dresse d'un coup sur le mur d'en face, immense."
+    ],
+    "set": [
+      "*Tu poses la lampe sur son support."
+    ],
+    "owlNo": [
+      "*De vraies plumes, et un œil qui te fixe. Rien derrière."
+    ],
+    "tileNo": [
+      "*Un fossile, bien scellé dans le mur."
+    ],
+    "box": {
+      "owl": [
+        "*Celle-ci pivote sur sa branche. Derrière, une petite boîte de fer, avec un sceau."
+      ],
+      "tile": [
+        "*Le carreau tourne sur une charnière. Derrière, une petite boîte de fer, avec un sceau."
+      ],
+      "floor": [
+        "*La lame de parquet se soulève. Dessous, une petite boîte de fer, avec un sceau."
+      ],
+      "beetle": [
+        "*Quatre déclics. Le placard s'ouvre sur une petite boîte de fer, avec un sceau."
+      ]
+    },
+    "round": {
+      "1": [
+        "*La petite clé tourne dans le mouchard. Un coup de cloche, quelque part dans les murs."
+      ],
+      "2": [
+        "*Un deuxième coup de cloche."
+      ],
+      "3": [
+        "*Un troisième coup de cloche. Le portail a frémi."
+      ]
+    },
+    "again": [
+      "*Cette boîte est déjà pointée."
+    ],
+    "roundNo": [
+      "*Le mouchard grince, et ses aiguilles reviennent à zéro. Ce n'était pas la bonne boîte. La ronde est à refaire."
+    ],
+    "nope": [
+      "*Non, cela ne sert à rien ici."
+    ],
+    "leave": [
+      "*Quatre coups de cloche. Ta lampe vacille, et l'ombre de la Dame tourne la tête.",
+      "Ne me regarde pas comme ça. Tout le monde a droit à sa ronde."
+    ]
+  },
+  "hints": {
+    "drawer": [
+      "Commence là où l'on accueille les visiteurs.",
+      "Le comptoir, à droite du squelette, a un tiroir.",
+      "Ouvre le tiroir du comptoir et prends la clé."
+    ],
+    "door": [
+      "Tu as une clé, et il y a une porte fermée.",
+      "La porte du gardien est dans le mur, au-delà du comptoir. Utilise la clé dessus."
+    ],
+    "owl": [
+      "Le registre de la galerie parle d'une copie. Quelqu'un, dans le muséum, n'est pas un vrai.",
+      "Éclaire les chouettes de la galerie, lampe en main. Les vrais yeux renvoient la lumière.",
+      "Une seule chouette garde les yeux éteints. Touche-la.",
+      "C'est la cinquième en partant de la gauche."
+    ],
+    "floor": [
+      "Le registre de la galerie dit que le gardien a peint des repères par terre, dans le bureau, avec une drôle de poudre.",
+      "Dans le bureau, éteins ta lampe et regarde le sol.",
+      "Les pas mènent à un coin du plancher, à gauche en entrant. Touche les lames plus sombres."
+    ],
+    "bar": [
+      "La caisse de la galerie est clouée. Il te faut un outil.",
+      "Les outils du gardien sont accrochés dans son bureau. Prends le pied-de-biche."
+    ],
+    "crate": [
+      "Quelque chose, dans la galerie, est cloué.",
+      "Utilise le pied-de-biche sur la caisse, près du registre."
+    ],
+    "horn": [
+      "La caisse est ouverte. Fouille la paille.",
+      "Prends la corne dans la caisse."
+    ],
+    "nose": [
+      "À qui manque-t-il une corne ?",
+      "Utilise la corne sur la tête du grand squelette."
+    ],
+    "shadow": [
+      "Le carnet du gardien raconte ce que faisait la Dame quand elle avait encore son nez.",
+      "Il posait la lampe sur le comptoir. Il y a un support exprès.",
+      "Touche l'anneau de laiton, sur le comptoir, pour y poser la lampe."
+    ],
+    "tile": [
+      "Regarde l'ombre, sur le mur aux fossiles, quand la lampe est sur le comptoir.",
+      "La pointe de la corne tombe sur un carreau précis. Touche-le.",
+      "Rangée du haut, deuxième carreau en partant de la gauche."
+    ],
+    "beetle": [
+      "Quatre scarabées, quatre couleurs, quatre molettes. Où as-tu vu des numéros ?",
+      "Dans la galerie, éteins ta lampe devant les pierres, et attends que tes yeux s'habituent.",
+      "Quatre pierres brillent, chacune d'une couleur. Règle chaque molette sur le numéro de la pierre qui a la couleur du scarabée.",
+      "De gauche à droite : 7, 6, 4, 2."
+    ],
+    "clock": [
+      "Tu as trouvé les boîtes, mais il faut quelque chose à leur présenter. Le dépliant du comptoir en parle.",
+      "Le mouchard est accroché dans le bureau, à côté du manteau."
+    ],
+    "round": [
+      "Le dépliant le dit : la ronde se fait dans l'ordre. Et le carnet dit où l'ordre est gravé.",
+      "La vieille dalle, au fond de la grande salle, ne parle qu'en lumière rasante. Il y a un support de lampe sur le même mur.",
+      "Pose la lampe sur le support du mur du fond, puis lis les sceaux de la dalle, de gauche à droite. Utilise le mouchard sur chaque boîte, dans cet ordre.",
+      "Le parquet du bureau, la chouette, le mur aux fossiles, puis les scarabées."
+    ],
+    "wait": [
+      "Regarde encore autour de toi."
+    ],
+    "slab": [
+      "Le dépliant le dit : la ronde se fait dans l'ordre. Et le carnet dit où l'ordre est gravé.",
+      "La vieille dalle, au fond de la grande salle, ne parle qu'en lumière rasante. Il y a un support de lampe sur le même mur.",
+      "Pose la lampe sur le support du mur du fond, puis lis les sceaux de la dalle, de gauche à droite. Utilise le mouchard sur chaque boîte, dans cet ordre."
+    ],
+    "stones": [
+      "Dans la galerie, éteins ta lampe devant les pierres, et attends que tes yeux s'habituent.",
+      "Quatre pierres brillent, chacune d'une couleur. Règle chaque molette sur le numéro de la pierre qui a la couleur du scarabée."
+    ],
+    "pass": [
+      "Regarde encore autour de toi."
+    ]
+  }
+}

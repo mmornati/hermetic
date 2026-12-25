@@ -160,6 +160,10 @@
       "07-curio": {
         "number": "Épisode 7",
         "story": "Le cabinet d'un ébéniste, plein de meubles à secrets. Rien n'y est verrouillé avec une clé."
+      },
+      "08-nightwatch": {
+        "number": "Épisode 8",
+        "story": "Un muséum la nuit, une panne de courant, et une seule lampe. On n'y voit que ce qu'on éclaire. Seul, ou à deux de chaque côté d'une grille."
       }
     }
   }
