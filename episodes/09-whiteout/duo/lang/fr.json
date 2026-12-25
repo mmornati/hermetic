@@ -1,0 +1,167 @@
+{
+  "page": {
+    "title": "Whiteout à deux · Hermetic",
+    "description": "Escape game 3D pour deux joueurs, dans le navigateur. Une base polaire dans le blizzard : l'un dedans, l'autre dehors, dans la tempête.",
+    "canvas": "Vue 3D de la base polaire"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 9, à deux",
+    "intro": "Le blizzard vous a surpris tous les deux sur la glace. L'un a trouvé l'entrée de la vieille base, et la porte a gelé derrière lui. L'autre est resté dehors, près de la chenillette, avec un casque radio. Il y a un émetteur, là-dedans, quelque part."
+  },
+  "end": {
+    "title": "Message reçu.",
+    "text": "Onze minutes plus tard, une lumière traverse le ciel vert, et tourne vers vous. Derrière elle, sur toutes les fréquences, une voix lit la météo. Clair, dit-elle. Clair, clair, clair."
+  },
+  "roles": {
+    "station": {
+      "name": "Dans la base",
+      "short": "Base",
+      "text": "Des salles gelées, un moteur, un labo, la radio."
+    },
+    "surface": {
+      "name": "Dans la tempête",
+      "short": "Dehors",
+      "text": "Le mât, les cuves, la chenillette, et du blanc partout."
+    }
+  },
+  "docs": {
+    "diary": "<h3>Journal de la base</h3><p><b>Mardi.</b> Cinq stations sur six ne répondent plus. Ilse a dessiné la dernière <b>du bout du doigt, sur le hublot</b>, un matin de grand froid. On ne la voit plus, mais une vitre, ça n'oublie pas.</p><p><b>Jeudi.</b> La clé du casier est tombée <b>dans le seau</b>. Le temps d'en rire, le seau avait gelé.</p><p><b>Vendredi.</b> On nous évacue ce soir. On laisse tout, même la soupe. La manivelle est au casier. Le traîneau est resté dehors, sous la neige.</p><p class=\"gap\">On a dit au revoir à Borée. Elle nous a donné la température.</p>",
+    "manual": "<h3>Groupe électrogène</h3><p>Un tuyau commun relie les trois cuves au moteur. Chaque cuve a sa vanne, et deux autres vannes coupent le tuyau. La dernière est la purge.</p><p>Levier <b>dans le sens du tuyau</b> : ouvert. Levier <b>en travers</b> : fermé.</p><ul><li>Une <b>seule</b> cuve à la fois, et pas une vide : une cuve vide envoie de l'air.</li><li>Regarder le verre, <b>dehors, sur les cuves</b>. <b>Le carburant est ambré.</b> Ce qui est clair et reste au fond, c'est de l'eau.</li><li><b>La purge fermée</b>, sinon tout part par terre.</li></ul><p class=\"gap\">Ensuite, le bouton rouge, et prier.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Deux casques qui grésillent. L'un entend le givre craquer, l'autre n'entend que le vent.",
+      "Ici Borée. Vent soixante nœuds, visibilité nulle. Présence humaine : deux. Je recompte. Deux."
+    ],
+    "look": {
+      "sas": [
+        "*Le sas à courrier, un tiroir qui traverse la paroi. On y passe de petits objets, et même des grands."
+      ],
+      "exitDuo": [
+        "*La sortie. Le gel a soudé la porte. Il reste le tiroir jaune, à côté."
+      ],
+      "tank": [
+        "*Une cuve de carburant. Un cadran pour le niveau, un tube de verre pour la couleur."
+      ],
+      "tanks": [
+        "*Trois tuyaux qui viennent de dehors, marqués A, B et C."
+      ],
+      "hole": [
+        "*Un trou dans la neige, à la forme d'une pelle."
+      ]
+    },
+    "pass": {
+      "shovel": [
+        "*Tu glisses la pelle dans le tiroir."
+      ],
+      "ice": [
+        "*Tu glisses le bloc de glace dans le tiroir."
+      ],
+      "key": [
+        "*Tu glisses la petite clé dans le tiroir."
+      ],
+      "suit": [
+        "*Tu glisses la tenue dans le tiroir."
+      ],
+      "crank": [
+        "*Tu glisses la manivelle dans le tiroir."
+      ]
+    },
+    "far": {
+      "pass": {
+        "shovel": [
+          "*Le tiroir claque. L'autre te passe la pelle."
+        ],
+        "ice": [
+          "*Le tiroir claque. L'autre te passe le bloc de glace."
+        ],
+        "key": [
+          "*Le tiroir claque. L'autre te passe la petite clé."
+        ],
+        "suit": [
+          "*Le tiroir claque. L'autre te passe la tenue."
+        ],
+        "crank": [
+          "*Le tiroir claque. L'autre te passe la manivelle."
+        ]
+      },
+      "power": [
+        "*Un grondement, puis la lumière.",
+        "Température intérieure : en hausse. Température extérieure : je suis désolée."
+      ],
+      "lab": [
+        "*Dans la base, de la neige s'effondre. L'autre a dégagé un passage."
+      ],
+      "sled": [
+        "*L'autre a dégagé quelque chose, dehors."
+      ],
+      "core": [
+        "*Dans le casque, un craquement de glace, puis un soupir content. L'autre a remis le labo en ordre."
+      ],
+      "mast": [
+        "*Un choc sourd au-dessus de la base. L'autre a réveillé le mât."
+      ],
+      "locker": [
+        "*Un casier grince, dans la base."
+      ],
+      "static": [
+        "*L'autre appelle. Rien que du souffle : l'antenne ne regarde personne."
+      ],
+      "faint": [
+        "*L'autre appelle. Il y a une voix, très loin, sur un autre canal."
+      ],
+      "leave": [
+        "*Dans le casque, le souffle s'arrête net, et une voix toute proche répond.",
+        "On vous a cru perdus. Ne bougez pas, on arrive."
+      ]
+    }
+  },
+  "hints": {
+    "shovel": [
+      "La neige recouvre tout. Il te faut de quoi creuser.",
+      "Une pelle est plantée dans la neige, entre les cuves et le mât."
+    ],
+    "gen": [
+      "Il y a un moteur dans l'atelier, et un manuel sur l'établi. Les cuves, elles, sont dehors.",
+      "Demande à l'autre ce que montrent le cadran et le verre de chaque cuve.",
+      "Ouvre la vanne B et la première vanne du tuyau, ferme A et la seconde vanne du tuyau. Puis le bouton rouge."
+    ],
+    "tanks": [
+      "L'autre a un moteur à démarrer, et ne voit pas les cuves.",
+      "Décris le cadran et le verre des cuves A, B et C."
+    ],
+    "sled": [
+      "Une bosse de neige porte un fanion rouge.",
+      "Utilise la pelle sur la bosse au fanion."
+    ],
+    "take": [
+      "Le casier est ouvert. Tu as tout pris ?",
+      "Prends la manivelle."
+    ],
+    "crank": [
+      "Cette manivelle fait tourner quelque chose de lourd.",
+      "Utilise la manivelle sur le treuil, au pied du mât."
+    ],
+    "window": [
+      "Une seule station répond encore. Ton journal dit qui l'a dessinée, et sur quoi.",
+      "Touche la vitre du hublot, dans la salle commune, et décris le dessin à l'autre."
+    ],
+    "aim": [
+      "L'antenne ne porte que droit devant elle. L'autre sait quelle station répond encore.",
+      "Demande le dessin du hublot, trouve-le sur la carte de la chenillette, et retiens sa direction depuis la base.",
+      "Tourne la manivelle du mât jusqu'à ce que la flèche rouge soit au sud."
+    ],
+    "call": [
+      "Il manque le canal. L'affiche du traîneau, dehors, dit où le lire.",
+      "Lis la profondeur des trois bandes de cendre sur la règle du labo, de gauche à droite.",
+      "Sous le dôme, règle la radio sur 1, 6, 9, puis appelle."
+    ],
+    "pass": [
+      "Tu as quelque chose qui servirait à l'autre.",
+      "Prends l'objet en main, et touche le tiroir jaune pour le passer. Il est près de la sortie."
+    ],
+    "wait": [
+      "Pour l'instant, c'est l'autre qui a de quoi avancer. Racontez-vous ce que vous voyez, et lisez-vous vos documents."
+    ]
+  }
+}

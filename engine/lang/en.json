@@ -164,6 +164,10 @@
       "08-nightwatch": {
         "number": "Episode 8",
         "story": "A natural history museum at night, a power cut, and one lamp. You only see what you light. Alone, or for two, one on each side of a grille."
+      },
+      "09-whiteout": {
+        "number": "Episode 9",
+        "story": "A polar base under the snow, a storm, and a radio that still works. The rooms open up again one by one. Alone, or for two: one inside, one outside."
       }
     }
   }

@@ -82,6 +82,14 @@ Solo, in English and French, and to be searched like Vacancy. Every piece of fur
 
 To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/08-nightwatch/) or [for two](https://hermetic.mornati.net/episodes/08-nightwatch/duo.html), in English and French. The lamp is almost the only light: you see what you point it at, and shadows move with it. For two, a grille cuts the museum in half, with different answers, and each player sees the other's lamp through the bars.
 
+## Episode 9: Whiteout
+
+<a href="https://hermetic.mornati.net/episodes/09-whiteout/"><img src="episodes/09-whiteout/card.jpg" alt="A polar base buried in the snow, its lamps glowing through a blizzard" width="100%"></a>
+
+> The blizzard caught you on the ice, and the base came out of the white at the last moment. Somewhere in here, there is a radio.
+
+To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/09-whiteout/) or [for two](https://hermetic.mornati.net/episodes/09-whiteout/duo.html), in English and French. The rooms of the base are linked by snow tunnels and open up again one by one, and the frost draws back when the heating does its work. For two, one player is inside and the other is out in the storm, with different answers, and objects go through a drawer in the wall.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.

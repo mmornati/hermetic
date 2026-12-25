@@ -70,6 +70,14 @@ En solo, et à fouiller comme Vacancy. Chaque meuble a un devant, un derrière e
 
 À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/08-nightwatch/) ou [à deux](https://hermetic.mornati.net/episodes/08-nightwatch/duo.html). La lampe est presque la seule lumière : on ne voit que ce qu'on éclaire, et les ombres bougent avec elle. À deux, une grille coupe le musée, les réponses changent, et chacun voit la lampe de l'autre à travers les barreaux.
 
+## Épisode 9 : Whiteout
+
+<a href="https://hermetic.mornati.net/episodes/09-whiteout/"><img src="episodes/09-whiteout/card.jpg" alt="Une base polaire ensevelie sous la neige, ses lampes allumées dans le blizzard" width="100%"></a>
+
+> Le blizzard t'a surpris sur la glace, et la base est sortie du blanc au dernier moment. Quelque part là-dedans, il y a une radio.
+
+À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/09-whiteout/) ou [à deux](https://hermetic.mornati.net/episodes/09-whiteout/duo.html). Les salles de la base sont reliées par des couloirs de neige et se rouvrent une à une, et le givre recule quand le chauffage revient. À deux, l'un est dedans et l'autre dehors, dans la tempête, les réponses changent, et les objets passent par un tiroir dans la paroi.
+
 ## Lancer en local
 
 ```bash
