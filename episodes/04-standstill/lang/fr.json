@@ -1,0 +1,159 @@
+{
+  "page": {
+    "title": "Standstill · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Une tour d'horloge, un orage arrêté en plein ciel, et un temps que tu peux pousser dans les deux sens.",
+    "canvas": "Vue 3D de l'intérieur de la tour d'horloge"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 4",
+    "intro": "Minuit moins une. L'horloge s'est arrêtée, et tout le reste avec elle : la pluie, la foudre, un pigeon. Toi seul peux encore bouger. Et le temps, si tu le pousses, bouge avec toi.",
+    "play": "Entrer dans la tour",
+    "loading": "Chargement de la tour…"
+  },
+  "end": {
+    "title": "Il est minuit une.",
+    "text": "La pluie tombe pour de bon, puis s'arrête. Dans la tour, le Jacquemart pose son marteau. Il a compté jusqu'à douze, et tu es toujours là.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "time": {
+    "now": "Battement {at} · minuit dans {n}",
+    "midnight": "Minuit",
+    "label": "L'instant, en battements",
+    "back": "Reculer d'un battement",
+    "on": "Avancer d'un battement"
+  },
+  "spots": {
+    "key": "Clé",
+    "sky": "Coffre",
+    "gears": "Roues",
+    "wires": "Raccords"
+  },
+  "read": {
+    "key": "Lire la note",
+    "sky": "Lire l'étiquette",
+    "gears": "Lire la notice",
+    "wires": "Lire la lettre"
+  },
+  "room": {
+    "papers": [
+      "LE TEMPS",
+      "COFFRE",
+      "ROUES",
+      "LETTRE"
+    ],
+    "engage": "Embrayer",
+    "sky": "Vers le ciel",
+    "earth": "Vers la terre"
+  },
+  "ai": "JACQUEMART",
+  "goals": [
+    [
+      "Attraper la clé",
+      "Elle est tombée de la poutre, devant toi à gauche. Pousse le temps jusqu'au bon instant."
+    ],
+    [
+      "Ouvrir le coffre",
+      "Trois éclairs, trois girouettes, dans l'ordre. Le coffre est sous le cadran."
+    ],
+    [
+      "Embrayer les trois roues",
+      "Elles sont à gauche. Trouve l'instant où les trois repères rouges sont en place."
+    ],
+    [
+      "Préparer la tour pour minuit",
+      "Relie les trois raccords, à droite, chacun à son heure. Puis pousse le temps jusqu'à minuit."
+    ],
+    [
+      "Minuit",
+      ""
+    ]
+  ],
+  "tips": {
+    "key": "Fais glisser le curseur du temps, puis touche la clé quand elle est à ta portée.",
+    "sky": "Touche un disque pour changer de girouette. Les points donnent l'ordre des éclairs.",
+    "gears": "Fais défiler le temps, puis touche le levier rouge au bon battement.",
+    "wires": "Touche un raccord quand son volet est ouvert. Touche-le encore pour le défaire."
+  },
+  "lines": {
+    "start": [
+      "*La pluie est arrêtée en l'air. Un éclair aussi.",
+      "Ne touche pas au temps, veux-tu ? Je suis le Jacquemart. J'ai eu assez de mal à l'arrêter."
+    ],
+    "high": [
+      "*La clé est encore accrochée à la poutre, bien trop haut."
+    ],
+    "gone": [
+      "*La clé est déjà passée à travers la grille. Il aurait fallu la prendre avant."
+    ],
+    "key": [
+      "*Tu cueilles la clé en plein vol. Dans ta main, elle reste.",
+      "Bien attrapé. Elle ouvrait le coffre d'Agathe, avant qu'elle n'y ajoute des disques.",
+      "*Le ciel, derrière le cadran, a l'air d'attendre qu'on le regarde."
+    ],
+    "unlock": [
+      "*Le coffre s'ouvre. Il ne contient que de la graisse, un chiffon et une notice.",
+      "Les roues, à présent ? Tu sais qu'elles remettront l'horloge en marche."
+    ],
+    "slip": [
+      "*Ça grince. Les repères ne sont pas tous en place à ce battement."
+    ],
+    "engage": [
+      "*Les trois roues se prennent, et quelque chose se met à battre dans le mur de droite.",
+      "Je préfère te le dire maintenant. À minuit, la foudre tombe sur la tour, et la cloche est juste au-dessus de toi.",
+      "J'ai arrêté le temps à six battements. C'était tout ce que je savais faire."
+    ],
+    "near": [
+      "Pas plus loin, s'il te plaît. Il n'y a rien pour toi après minuit."
+    ],
+    "shutter": [
+      "*Le volet est fermé à ce battement."
+    ],
+    "spark": [
+      "*Une étincelle te repousse. Le raccord d'en dessous n'est pas encore posé à cet instant."
+    ],
+    "wired": [
+      "*Du ciel à la terre, le câble ne fait plus qu'un.",
+      "Alors tu as peut-être raison. Va jusqu'à minuit. Je compterai avec toi."
+    ],
+    "refuse": [
+      "Non. Pas tant que le câble est coupé.",
+      "*Le Jacquemart retient le temps d'une main, à un battement de minuit."
+    ],
+    "midnight": [
+      "Un.",
+      "*La foudre frappe la tour, et descend le long du câble sans te toucher.",
+      "Tu es encore là. Alors je peux finir de sonner."
+    ]
+  },
+  "hints": [
+    [
+      "Le curseur, en bas, fait avancer et reculer le temps. Regarde la clé pendant que tu le bouges.",
+      "Recule. La clé est accrochée jusqu'au battement 8, puis elle tombe très vite.",
+      "Elle passe à portée de main au battement 9. Arrête-toi là, puis touche la clé."
+    ],
+    [
+      "Regarde par le cadran pendant que tu fais défiler le temps. Trois éclairs frappent les toits.",
+      "Chaque éclair touche une girouette et l'allume. Note laquelle, et à quel moment.",
+      "Les éclairs tombent aux battements 5, 13 et 24.",
+      "Dans l'ordre : la lune, le bateau, le coq."
+    ],
+    [
+      "La notice dit où doit pointer le repère de chaque roue. Les trois en même temps.",
+      "Commence par la grande roue : elle n'est en place qu'aux battements 5, 11, 17, 23 et 29.",
+      "Parmi ces instants, un seul convient à la petite et à la moyenne.",
+      "C'est au battement 17. Arrête-toi là, puis touche le levier rouge."
+    ],
+    [
+      "La lettre donne l'ordre : le raccord 1, puis le 2, puis le 3. Chacun à un battement plus tardif que le précédent.",
+      "Fais défiler le temps et note quand chaque volet s'ouvre. Chacun s'ouvre deux fois.",
+      "Ne prends pas l'ouverture tardive du raccord 1 : il ne resterait plus de temps pour les autres.",
+      "Raccord 1 entre 9 et 11, raccord 2 entre 18 et 20, raccord 3 entre 22 et 24. Puis pousse le temps jusqu'à minuit."
+    ]
+  ],
+  "docs": [
+    "<h3>Mode d'emploi du temps</h3><p>L'horloge bat deux fois par seconde. Le curseur te donne les trente derniers battements avant minuit, dans les deux sens.</p><p>Tout y obéit dans la tour, sauf toi et le Jacquemart.</p><p class=\"gap\">La clé du coffre pendait à un clou, sur la poutre. Elle est tombée. Avant, elle est trop haut. Après, elle est sous la grille. Entre les deux, il y a un battement. <i>Agathe, horlogère</i></p>",
+    "<h3>Le coffre</h3><p>Avant minuit, la foudre tombe trois fois sur les toits d'en face. Chaque fois, elle choisit une girouette.</p><p>Un disque par éclair, <b>du premier au dernier</b>.</p><p class=\"gap\">Personne ne peut retenir cela en un quart de seconde. Sauf si on arrête le quart de seconde. <i>A.</i></p>",
+    "<h3>Embrayage des trois roues</h3><p>Le levier ne prend que si les trois repères rouges sont en place <b>au même battement</b>.</p><table><tr><th>Roue</th><th>Repère</th></tr><tr><td>La petite</td><td>en haut</td></tr><tr><td>La grande</td><td>à droite</td></tr><tr><td>La moyenne</td><td>en bas</td></tr></table><p class=\"gap\">Elles ne tournent ni à la même vitesse, ni toutes dans le même sens. Les traits clairs, autour, marquent les quarts de tour.</p>",
+    "<h3>À qui sera là à minuit</h3><p>À minuit juste, la foudre frappera la tour. Le câble du paratonnerre est coupé en trois endroits. S'il ne tient pas, c'est la cloche qui tombera.</p><p><b>Commence par la terre.</b> Le raccord 1, puis le 2, puis le 3, chacun à un battement plus tardif que le précédent.</p><p>Un volet protège chaque raccord. Il s'ouvre par moments.</p><p class=\"gap\">Ce que tu poses à un battement tient pour tous ceux qui suivent, jamais pour ceux d'avant. Quand les trois tiennent, n'aie pas peur de minuit. <i>Agathe</i></p>"
+  ]
+}

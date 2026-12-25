@@ -136,6 +136,10 @@
       "03-tain": {
         "number": "Episode 3",
         "story": "Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right."
+      },
+      "04-standstill": {
+        "number": "Episode 4",
+        "story": "One minute to midnight. The clock has stopped, and everything else with it: the rain, the lightning, a pigeon. Only you can push time."
       }
     }
   }

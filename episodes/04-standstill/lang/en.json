@@ -1,0 +1,159 @@
+{
+  "page": {
+    "title": "Standstill · Hermetic",
+    "description": "A 3D escape room in your browser. A clock tower, a storm stopped in mid-air, and time that you can push both ways.",
+    "canvas": "3D view of the inside of the clock tower"
+  },
+  "title": {
+    "episode": "Hermetic, episode 4",
+    "intro": "One minute to midnight. The clock has stopped, and everything else with it: the rain, the lightning, a pigeon. Only you can still move. And time, if you push it, moves with you.",
+    "play": "Enter the tower",
+    "loading": "Loading the tower…"
+  },
+  "end": {
+    "title": "One minute past midnight.",
+    "text": "The rain falls for real, then stops. In the tower, Jack puts down his hammer. He counted to twelve, and you are still here.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "time": {
+    "now": "Beat {at} · midnight in {n}",
+    "midnight": "Midnight",
+    "label": "The moment, in beats",
+    "back": "Go back one beat",
+    "on": "Go forward one beat"
+  },
+  "spots": {
+    "key": "Key",
+    "sky": "Chest",
+    "gears": "Wheels",
+    "wires": "Couplings"
+  },
+  "read": {
+    "key": "Read the note",
+    "sky": "Read the label",
+    "gears": "Read the instructions",
+    "wires": "Read the letter"
+  },
+  "room": {
+    "papers": [
+      "TIME",
+      "CHEST",
+      "WHEELS",
+      "LETTER"
+    ],
+    "engage": "Engage",
+    "sky": "To the sky",
+    "earth": "To the ground"
+  },
+  "ai": "JACK",
+  "goals": [
+    [
+      "Catch the key",
+      "It fell from the beam, in front of you on the left. Push time to the right moment."
+    ],
+    [
+      "Open the chest",
+      "Three bolts of lightning, three weathervanes, in order. The chest is under the clock face."
+    ],
+    [
+      "Engage the three wheels",
+      "They are on the left. Find the moment when all three red marks are in place."
+    ],
+    [
+      "Make the tower ready for midnight",
+      "Join the three couplings, on the right, each at its own time. Then push time to midnight."
+    ],
+    [
+      "Midnight",
+      ""
+    ]
+  ],
+  "tips": {
+    "key": "Drag the time slider, then touch the key when it is within reach.",
+    "sky": "Touch a disc to change the weathervane. The dots give the order of the lightning.",
+    "gears": "Run time back and forth, then touch the red lever on the right beat.",
+    "wires": "Touch a coupling while its shutter is open. Touch it again to undo it."
+  },
+  "lines": {
+    "start": [
+      "*The rain has stopped in mid-air. So has a bolt of lightning.",
+      "Leave time alone, would you? I am Jack, Jack of the clock. I had trouble enough stopping it."
+    ],
+    "high": [
+      "*The key is still hanging from the beam, far too high."
+    ],
+    "gone": [
+      "*The key has already dropped through the grate. You would have to take it earlier."
+    ],
+    "key": [
+      "*You pick the key out of the air. In your hand, it stays.",
+      "Well caught. It used to open Agatha's chest, before she added the discs.",
+      "*Behind the clock face, the sky seems to be waiting for someone to look."
+    ],
+    "unlock": [
+      "*The chest opens. All it holds is grease, a rag and some instructions.",
+      "The wheels, now? You know they will set the clock going again."
+    ],
+    "slip": [
+      "*It grinds. The marks are not all in place on this beat."
+    ],
+    "engage": [
+      "*The three wheels take hold, and something starts beating in the wall on the right.",
+      "I had better tell you now. At midnight, lightning strikes the tower, and the bell is right above you.",
+      "I stopped time six beats short. It was all I knew how to do."
+    ],
+    "near": [
+      "No further, please. There is nothing for you after midnight."
+    ],
+    "shutter": [
+      "*The shutter is closed on this beat."
+    ],
+    "spark": [
+      "*A spark pushes you back. The coupling below is not in place yet at this moment."
+    ],
+    "wired": [
+      "*From sky to ground, the cable is whole again.",
+      "Then perhaps you are right. Go on to midnight. I will count with you."
+    ],
+    "refuse": [
+      "No. Not while the cable is cut.",
+      "*Jack holds time back with one hand, a single beat from midnight."
+    ],
+    "midnight": [
+      "One.",
+      "*Lightning strikes the tower, and runs down the cable without touching you.",
+      "You are still here. Then I can finish striking."
+    ]
+  },
+  "hints": [
+    [
+      "The slider at the bottom moves time forward and back. Watch the key while you move it.",
+      "Go back. The key hangs there until beat 8, then falls very fast.",
+      "It comes within reach on beat 9. Stop there, then touch the key."
+    ],
+    [
+      "Look through the clock face while you run time. Three bolts strike the rooftops.",
+      "Each bolt hits a weathervane and lights it up. Write down which one, and when.",
+      "The bolts strike on beats 5, 13 and 24.",
+      "In order: the moon, the boat, the rooster."
+    ],
+    [
+      "The instructions say where each wheel's mark must point. All three at the same time.",
+      "Start with the large wheel: it is in place only on beats 5, 11, 17, 23 and 29.",
+      "Of those moments, only one suits the small wheel and the medium one.",
+      "It is beat 17. Stop there, then touch the red lever."
+    ],
+    [
+      "The letter gives the order: coupling 1, then 2, then 3. Each on a later beat than the one before.",
+      "Run time and write down when each shutter opens. Each one opens twice.",
+      "Do not use the late opening of coupling 1: there would be no time left for the others.",
+      "Coupling 1 between 9 and 11, coupling 2 between 18 and 20, coupling 3 between 22 and 24. Then push time to midnight."
+    ]
+  ],
+  "docs": [
+    "<h3>How to use time</h3><p>The clock beats twice a second. The slider gives you the last thirty beats before midnight, both ways.</p><p>Everything in the tower obeys it, except you and Jack.</p><p class=\"gap\">The key to the chest was hanging from a nail on the beam. It fell. Before that, it is too high. After, it is under the grate. In between, there is one beat. <i>Agatha, clockmaker</i></p>",
+    "<h3>The chest</h3><p>Before midnight, lightning strikes the rooftops across the way three times. Each time, it picks a weathervane.</p><p>One disc per bolt, <b>from first to last</b>.</p><p class=\"gap\">No one can memorise that in a quarter of a second. Unless you stop the quarter of a second. <i>A.</i></p>",
+    "<h3>Engaging the three wheels</h3><p>The lever only takes hold if all three red marks are in place <b>on the same beat</b>.</p><table><tr><th>Wheel</th><th>Mark</th></tr><tr><td>The small one</td><td>at the top</td></tr><tr><td>The large one</td><td>on the right</td></tr><tr><td>The medium one</td><td>at the bottom</td></tr></table><p class=\"gap\">They do not turn at the same speed, nor all in the same direction. The pale ticks around them mark the quarter turns.</p>",
+    "<h3>To whoever is here at midnight</h3><p>At midnight exactly, lightning will strike the tower. The lightning rod's cable is cut in three places. If it does not hold, the bell will fall.</p><p><b>Start from the ground.</b> Coupling 1, then 2, then 3, each on a later beat than the one before.</p><p>A shutter protects each coupling. It opens now and then.</p><p class=\"gap\">What you fit on one beat holds for every beat after it, never for those before. When all three hold, do not be afraid of midnight. <i>Agatha</i></p>"
+  ]
+}
