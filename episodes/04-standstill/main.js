@@ -37,16 +37,18 @@ setup({
 setupHud({ papers, spots: [['key', V(-1.45, 2.35, -1.75)], ['sky', V(.1, 1.3, FACE.z + .5)], ['gears', V(-HALF + .3, 2.5, .55)], ['wires', V(HALF - .3, 2.75, .75)]] });
 setupMind(mind); setupClock();
 
+// Une étape finie : retour au centre, tourné vers la suivante. Si le joueur est déjà parti ailleurs, on le laisse.
+const turnTo = (from, st) => { if (S.focus !== from) return; leave(); const p = ST[st].at, y = Math.atan2(HOME.x - p.x, HOME.z - p.z); C.ty += Math.atan2(Math.sin(y - C.ty), Math.cos(y - C.ty)); C.tx = 0; };
 let warned = false;
 function change(s, prev, ev) {
   show(s); showClock(); W.talk = 1;
   if (ev === 'beat') { W.talk = 0; if (S.stage < 4) sound.tick(s.t % 2); const [a, b] = [Math.min(prev.t, s.t), Math.max(prev.t, s.t)]; if (rules.BOLTS.some(([at]) => at >= a && at <= b && at !== prev.t)) sound.crack(); if (!warned && s.t >= 28 && s.stage < 3) { warned = true; hush(); say('near'); } }
   if (ev === 'high' || ev === 'gone') { sound.step(); hush(); say(ev); }
-  if (ev === 'key') { sound.chime(3); sound.click(); say('key'); later(1.2, leave); }
+  if (ev === 'key') { sound.chime(3); sound.click(); say('key'); later(1.2, () => turnTo('key', 'sky')); }
   if (ev === 'sign') { const i = s.lock.findIndex((v, i) => v !== prev.lock[i]); lock[i].kick = 1; sound.click(); }
-  if (ev === 'unlock') { lock.forEach(g => { g.kick = 1; }); sound.clunk(); later(.6, () => sound.shine()); say('unlock'); later(2.2, leave); }
+  if (ev === 'unlock') { lock.forEach(g => { g.kick = 1; }); sound.clunk(); later(.6, () => sound.shine()); say('unlock'); later(2.2, () => turnTo('sky', 'gears')); }
   if (ev === 'slip') { lever.rotation.x = .5; sound.grind(); hush(); say('slip'); }
-  if (ev === 'engage') { sound.clunk(); sound.servo(); say('engage'); later(2, leave); }
+  if (ev === 'engage') { sound.clunk(); sound.servo(); say('engage'); later(2, () => turnTo('gears', 'wires')); }
   if (ev === 'shutter' || ev === 'spark') { sound[ev === 'spark' ? 'zap' : 'step'](); if (ev === 'spark') current.kick = 1; hush(); say(ev); }
   if (ev === 'wire' || ev === 'unwire') sound.clunk(); if (ev === 'wired') { sound.clunk(); sound.shine(); hush(); say('wired'); }
   if (ev === 'refuse') { sound.grind(); sound.low(); hush(); say('refuse'); }
