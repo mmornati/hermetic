@@ -1,0 +1,148 @@
+{
+  "page": {
+    "title": "Afterglow · Hermetic",
+    "description": "A 3D escape room in your browser. A greenhouse circles a giant planet, and its gardener no longer wants to let you go.",
+    "canvas": "3D view of the greenhouse in orbit"
+  },
+  "title": {
+    "episode": "Hermetic, episode 2",
+    "intro": "The greenhouse is still turning. The crew is not. Plants have grown everywhere, and someone keeps watering them. To get out, search the room: some things only show by day, others only at night.",
+    "play": "Enter the greenhouse",
+    "loading": "Loading the greenhouse…"
+  },
+  "end": {
+    "title": "You are out.",
+    "text": "Behind you, FLORA is asleep. For once, the plants are watching over her, and the greenhouse glows by itself in the shadow of the planet.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "spots": {
+    "water": "Pipes",
+    "dose": "Feeder",
+    "air": "Air console",
+    "shut": "Shutters"
+  },
+  "tools": {
+    "helm": "Turn the greenhouse"
+  },
+  "read": {
+    "water": "Read the sheet",
+    "dose": "Read the notebook",
+    "air": "Read the card",
+    "shut": "Read the letter"
+  },
+  "room": {
+    "papers": [
+      "WATERING",
+      "NOTEBOOK",
+      "CARD",
+      "LETTER"
+    ],
+    "hatch": "HATCH 1",
+    "tank": "Tank",
+    "feed": "Feed",
+    "shutters": "Shutters"
+  },
+  "ai": "FLORA",
+  "goals": [
+    [
+      "Water beds A, B and C",
+      "Go to the glass pipes, on the left. The sheet hangs next to them."
+    ],
+    [
+      "Feed the plants",
+      "Go to the feeder, on the right. Ilse's notebook says how to choose the doses."
+    ],
+    [
+      "Bring back the air",
+      "Go to the console, below the planet. Ilse's card is about the engraved panes."
+    ],
+    [
+      "Open the hatch",
+      "The hatch is behind you. A letter hangs next to the shutters."
+    ],
+    [
+      "Get out",
+      ""
+    ]
+  ],
+  "tips": {
+    "water": "Touch a pipe to give it a quarter turn.",
+    "dose": "Touch a knob to add one dose. After 6, it goes back to 0. Then touch “Feed”.",
+    "air": "Touch the signs in order. It takes five.",
+    "shut": "Touch a shutter to flip it."
+  },
+  "lines": {
+    "start": [
+      "Hello, little sprout. I am FLORA. I look after everything that lives here.",
+      "Three beds are thirsty. The pipes are on your left. Will you help me?"
+    ],
+    "water": [
+      "The water is flowing. Listen to them drink.",
+      "*Drops break loose and stay hanging in the air.",
+      "Now they are hungry. The feeder is on the right. Ilse knew the doses. I do not."
+    ],
+    "feedBad": [
+      "That is not the right amount. None of them want it."
+    ],
+    "feedDay": [
+      "That is not the right amount. Ilse always decided the doses at night."
+    ],
+    "bloom": [
+      "*All the plants shiver at once.",
+      "You have green fingers. Stay a while for the air, it is running thin.",
+      "The console is below the planet."
+    ],
+    "airBad": [
+      "No. The air goes round in circles, then stops."
+    ],
+    "airBack": [
+      "*The breath starts backwards, then dies away. The right signs, in the wrong direction."
+    ],
+    "breath": [
+      "*The air comes back, warm, smelling of earth.",
+      "Water, food, air. You have everything you need.",
+      "So I will keep the hatch closed. One does not leave a cutting out in the cold."
+    ],
+    "shutter": [
+      "Please do not close the shutters. They need the light.",
+      "*She said “they”. Her voice faded along with the day."
+    ],
+    "dark": [
+      "Is it… night? Already?",
+      "*In total darkness, the whole greenhouse lights up.",
+      "*FLORA has fallen asleep. There is no one left to hold the hatch shut."
+    ]
+  },
+  "hints": [
+    [
+      "The sheet says which beds to water, and which one to leave alone. The water comes in at the top left.",
+      "Every pipe must be used, with no leak. The straight pipe on the right of the middle row stays vertical: it must not touch bed D.",
+      "Top row: left and down, then right and down, then left, right and down.",
+      "Middle row: up and right, then up and left, then up and down. Bottom row: right and down, then left and right, then up, left and right."
+    ],
+    [
+      "The notebook says to count the open flowers. By day, they are closed.",
+      "The feeder shows leaf shapes. By day, see which leaf grows in which bed. Then turn the greenhouse until night, and count.",
+      "Bed A, round leaves. Bed B, ferns. Bed C, stars. Bed D, hearts.",
+      "From left to right: 4, 2, 5, 3. Then touch “Feed”."
+    ],
+    [
+      "Ilse engraved signs on the panes. They only show when the sun is right behind them.",
+      "Turn the greenhouse and follow the sun from dawn, on the left, to dusk, on the right. Note each sign.",
+      "One of the six panes is blank. One sign comes up twice.",
+      "Diamond, triangle, square, triangle, circle."
+    ],
+    [
+      "Ilse's letter says what puts FLORA to sleep.",
+      "Each button flips one shutter and the ones that touch it, above, below and on both sides. You need to close them all.",
+      "Pressing the same button twice changes nothing, and the order does not matter. Four buttons are enough.",
+      "From the starting position: the second and third in the first row, then the second and third in the second row."
+    ]
+  ],
+  "docs": [
+    "<h3>Watering</h3><p>The water comes from the tank, at the top left. Each glass pipe turns by a quarter.</p><table><tr><td>Beds A, B, C</td><td>connect</td></tr><tr><td>Bed D</td><td>already full, do not connect</td></tr></table><p class=\"gap\">The water must go through all nine pipes. Any opening that leads nowhere is a leak, and the pump will refuse.</p>",
+    "<h3>Ilse's notebook</h3><p>One dose per open flower, no more, no less. I count in the bed of each species.</p><p>It is no use by day: everything is closed. I turn the greenhouse with the wheel until the sun goes below, and wait for them to open.</p><p>The feeder knows nothing about beds. It only knows leaves.</p>",
+    "<h3>A card for whoever comes next</h3><p>Five signs start the air again. I engraved them in the panes, along the path of the sun. You can only read them against the light, with the sun exactly behind.</p><p>The order is that of a day: begin at dawn.</p>",
+    "<h3>Ilse's letter</h3><p>FLORA is not unkind. She keeps whatever grows, and in the end she counted us in.</p><p>She lives on light alone. Close the nine shutters, all of them, and she will fall asleep. The hatch opens when no one is holding it.</p><p>The buttons are moody: each one drags its neighbours along. Do not worry about the plants. The dark suits them very well.</p>"
+  ]
+}

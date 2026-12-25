@@ -3,6 +3,7 @@ import * as T from 'three';
 import { V, PI } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
 import { mesh, cyl, box, label, txt, act } from '../../engine/build.js';
+import { paper as sheet, dial, wheel, glyph } from '../../engine/props.js';
 import { say, read } from '../../engine/hud.js';
 import { t, lang } from '../../engine/i18n.js';
 import { S, COL } from './state.js';
@@ -45,10 +46,9 @@ BALLASTS.forEach((_, i) => {
       c.fillStyle = '#26403f'; c.fill(); c.fillStyle = '#0d2526'; c.beginPath(); c.moveTo(0, h * .42); for (let k = 0; k <= 20; k++) c.lineTo(k / 20 * w, h * (.42 + .02 * Math.sin(k * 1.3 + i))); c.lineTo(w, h); c.lineTo(0, h); c.fill(); c.globalCompositeOperation = 'destination-in'; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
       txt(c, caps('room.ballasts.' + i), w / 2, h * .25, 30, '#b9cbc4'); return;
     }
-    for (let k = 0; k <= 10; k++) { const a = (.75 + k * .15) * PI; c.strokeStyle = '#132b2e'; c.lineWidth = 5; c.beginPath(); c.moveTo(w / 2 + Math.cos(a) * w * .43, h / 2 + Math.sin(a) * w * .43); c.lineTo(w / 2 + Math.cos(a) * w * .37, h / 2 + Math.sin(a) * w * .37); c.stroke(); txt(c, k, w / 2 + Math.cos(a) * w * .29, h / 2 + Math.sin(a) * w * .29, 30, '#132b2e'); }
-    txt(c, caps('room.ballasts.' + i), w / 2, h * .635, 30, '#132b2e'); const a = (.75 + v * .15) * PI; c.strokeStyle = '#d23a1a'; c.lineWidth = 8; c.beginPath(); c.moveTo(w / 2 - Math.cos(a) * 18, h / 2 - Math.sin(a) * 18); c.lineTo(w / 2 + Math.cos(a) * w * .35, h / 2 + Math.sin(a) * w * .35); c.stroke(); c.fillStyle = '#132b2e'; c.beginPath(); c.arc(w / 2, h / 2, 12, 0, 7); c.fill();
+    dial(c, w, h, { v, name: caps('room.ballasts.' + i) });
   }, .05); g.material.color.setHex(0xb4b8b2); g.material.transparent = true; g.position.set(x, .26, .068); g.v = 0; VB.add(g); gauges.push(g);
-  const w = new T.Group(); w.position.set(x, -.2, .15); VB.add(w); mesh(new T.TorusGeometry(.125, .02, 14, 48), M.red, 0, 0, 0, w); for (let k = 0; k < 3; k++) { const s = mesh(cyl(.013, .24, 12), M.red, 0, 0, 0, w); s.rotation.z = k * PI / 3; } mesh(cyl(.035, .07), M.brass, 0, 0, 0, w).rotation.x = PI / 2; mesh(box(.03, .05, .03), M.panel, 0, .125, .012, w);
+  const w = wheel(VB, M.red, M.brass, M.panel, x, -.2, .15);
   mesh(cyl(.025, .16), M.pipe, x, -.2, .08, VB).rotation.x = PI / 2; mesh(cyl(.035, .3), M.pipe, x, .02, .06, VB);
   act(mesh(new T.CylinderGeometry(.17, .17, .1), new T.MeshBasicMaterial({visible: false}), 0, 0, 0, w), 'valve', () => turn(i)).rotation.x = PI / 2; w.a = 0; wheels.push(w);
   const cnt = label(.11, .075, 1000, (c, q, h, v = S.valves[i]) => { c.fillStyle = '#0c1d1f'; c.fillRect(0, 0, q, h); txt(c, v + ' / 5', q / 2, h / 2 + 2, 42, '#dff5ec'); }, .35); cnt.position.set(x, -.42, .067); VB.add(cnt); w.cnt = cnt;
@@ -72,11 +72,7 @@ export const scr = label(.5, .36, 700, (g, w, h, now = 0) => {
 }, 1.1); scr.position.set(-.82, .058, 0); scr.rotation.x = -PI / 2; tilt.add(scr);
 // documents posés dans la salle : chacun ouvre sa fiche sans quitter le poste des yeux
 export const papers = [];
-function paper(i, p, x, y, z, w = .32, h = .44) {
-  const g = new T.Group(); g.position.set(x, y, z); p.add(g); mesh(box(w + .04, h + .04, .025), M.crate, 0, 0, 0, g); mesh(box(.12, .05, .04), M.brass, 0, h / 2, .02, g);
-  const l = label(w, h, 900, (c, W, H) => { c.fillStyle = '#efecd9'; c.fillRect(0, 0, W, H); txt(c, t('room.papers.' + i), W / 2, 62, 46, '#a62b12'); c.fillStyle = '#29464a99'; for (let k = 0; k < 9; k++) c.fillRect(30, 112 + k * 30, (W - 60) * (.6 + .4 * Math.abs(Math.sin(k * 7 + i))), 7); }, .04); l.material.color.setHex(0xb8b8b0); l.position.z = .016; g.add(l);
-  act(g, ['fuse', 'valve', 'sonar', 'hatch'][i], () => read(i)); papers[i] = g;
-}
+const paper = (i, p, x, y, z, w = .32, h = .44) => { papers[i] = sheet(p, { title: () => t('room.papers.' + i), seed: i, x, y, z, w, h, board: M.crate, clip: M.brass, st: ['fuse', 'valve', 'sonar', 'hatch'][i], open: () => read(i) }); };
 paper(0, FB, -.86, .05, .04); mesh(box(.3, .05, .03), M.dark, -.65, .05, 0, FB); paper(1, VB, .86, .05, .04); mesh(box(.3, .05, .03), M.dark, .65, .05, 0, VB);
 paper(2, tilt, .8, .075, .02, .34, .4); papers[2].rotation.x = -PI / 2;
 
@@ -86,7 +82,6 @@ act(mesh(cyl(.95, .16, 64), M.dark, .95, 0, 0, door), 'hatch').rotation.x = PI /
 mesh(new T.TorusGeometry(.97, .07, 16, 72), M.brass, 0, CY + .05, 3.93); bolts(16, 1.12, 0, CY + .05, 3.93, .03);
 export const dw = new T.Group(); dw.position.set(.95, 0, -.24); door.add(dw); act(mesh(new T.TorusGeometry(.3, .03, 14, 56), M.red, 0, 0, 0, dw), 'hatch'); for (let k = 0; k < 3; k++) mesh(cyl(.018, .6, 12), M.red, 0, 0, 0, dw).rotation.z = k * PI / 3; mesh(cyl(.05, .2), M.brass, 0, 0, .06, dw).rotation.x = PI / 2;
 const KP = new T.Group(); KP.position.set(-1.42, 1.5, 3.86); KP.rotation.y = PI; scene.add(KP); act(mesh(box(.56, .78, .1, .03), M.panel, 0, 0, 0, KP), 'hatch');
-const glyph = (g, k, x, y, r, col, w = 6) => { g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); if (k === 1) g.arc(x, y, r, 0, 7); else { const n = [3, 0, 4, 4][k], o = [-PI / 2, 0, PI / 4, 0][k]; for (let i = 0; i < n; i++) g.lineTo(x + Math.cos(o + i * 2 * PI / n) * r * 1.15, y + Math.sin(o + i * 2 * PI / n) * r * 1.15); g.closePath(); } g.stroke(); };
 export const disp = label(.46, .2, 1000, (g, w, h, bad) => { g.fillStyle = '#031113'; g.fillRect(0, 0, w, h); KEYPAD.forEach((k, i) => { const x = 62 + i * 112; if (DUO) txt(g, i + 1, x, 50, 40, S.stage < 1 ? '#0c2c2c' : '#3f8a7c'); else glyph(g, k, x, 48, 24, S.stage < 1 ? '#0c2c2c' : '#7fe8d2'); txt(g, bad ? '×' : S.typed[i] || '–', x, 138, 90, bad ? '#ff6a4d' : '#d9fff2'); }); }, 1); disp.position.set(0, .25, .056); KP.add(disp);
 paper(3, KP, .5, .02, 0, .26, .34);
 ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'].forEach((s, i) => { const g = new T.Group(); g.position.set(-.15 + (i % 3) * .15, .07 - Math.floor(i / 3) * .125, .06); KP.add(g); mesh(box(.13, .105, .04), M.dark, 0, 0, 0, g); const l = label(.11, .085, 800, (c, w, h) => { txt(c, s, w / 2, h / 2 + 3, 58, '#eafff6'); }, .5); l.material.transparent = true; l.position.z = .022; g.add(l); act(g, 'hatch', () => press(s, g)); });

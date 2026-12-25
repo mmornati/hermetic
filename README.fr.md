@@ -14,6 +14,14 @@ Quatre énigmes, en solo, en français ou en anglais. Le jeu suit la langue du n
 
 **Commandes.** Glisse pour regarder, clique ou touche pour agir. Au clavier : flèches pour regarder, `1` à `4` pour aller à un poste, `Échap` pour reculer, `S` pour les documents.
 
+## Épisode 2 : Afterglow
+
+<a href="https://hermetic.mornati.net/episodes/02-afterglow/"><img src="episodes/02-afterglow/card.jpg" alt="La serre, la nuit : des fleurs lumineuses et une planète à anneaux" width="100%"></a>
+
+> Une serre tourne autour d'une planète géante. L'équipage est parti, les plantes ont tout envahi, et la jardinière artificielle trouve que tu ferais une très belle bouture.
+
+En solo. Tu orientes la serre pour amener le soleil, ou la nuit : certains indices ne se voient que le jour, d'autres que dans le noir.
+
 ## Lancer en local
 
 ```bash

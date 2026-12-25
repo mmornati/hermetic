@@ -3,6 +3,7 @@ import * as T from 'three';
 import { V, PI } from '../../../../engine/core.js';
 import { scene } from '../../../../engine/render.js';
 import { mesh, box, cyl, label, txt, act, halo } from '../../../../engine/build.js';
+import { paper as sheet, dial, glyph } from '../../../../engine/props.js';
 import { read } from '../../../../engine/hud.js';
 import { t, lang } from '../../../../engine/i18n.js';
 import { S, duo } from '../../state.js';
@@ -17,14 +18,10 @@ export const ST = {
 const caps = k => t(k).toLocaleUpperCase(lang);
 const group = (x, y, z, ry = 0) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g; };
 export const papers = [], order = Object.keys(ST);
-function paper(i, p, x, y, z, w = .32, h = .44) {
-  const g = new T.Group(); g.position.set(x, y, z); p.add(g); mesh(box(w + .04, h + .04, .025), M.dark, 0, 0, 0, g); mesh(box(.12, .05, .04), M.brass, 0, h / 2, .02, g);
-  const l = label(w, h, 900, (c, W, H) => {
-    c.fillStyle = '#efecd9'; c.fillRect(0, 0, W, H); txt(c, t('cabin.papers.' + i), W / 2, 52, 44, '#a62b12'); c.fillStyle = '#29464a99';
-    if (i === 3) KEYPAD.forEach((k, j) => glyph(c, k, W / 2, 128 + j * (H - 150) / 4, 26, '#17353a')); else for (let k = 0; k < 9; k++) c.fillRect(30, 104 + k * 30, (W - 60) * (.6 + .4 * Math.abs(Math.sin(k * 7 + i))), 7);
-  }, .04); l.material.color.setHex(0xb8b8b0); l.position.z = .016; g.add(l); act(g, order[i], () => read(i)); papers[i] = g; return g;
-}
-const glyph = (g, k, x, y, r, col) => { g.strokeStyle = col; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); if (k === 1) g.arc(x, y, r, 0, 7); else { const n = [3, 0, 4, 4][k], o = [-PI / 2, 0, PI / 4, 0][k]; for (let i = 0; i < n; i++) g.lineTo(x + Math.cos(o + i * 2 * PI / n) * r * 1.15, y + Math.sin(o + i * 2 * PI / n) * r * 1.15); g.closePath(); } g.stroke(); };
+const paper = (i, p, x, y, z, w = .32, h = .44) => papers[i] = sheet(p, {
+  title: () => t('cabin.papers.' + i), seed: i, x, y, z, w, h, board: M.dark, clip: M.brass, st: order[i], open: () => read(i), top: 52, size: 44,
+  draw: i === 3 && ((c, W, H) => KEYPAD.forEach((k, j) => glyph(c, k, W / 2, 128 + j * (H - 150) / 4, 26, '#17353a')))
+});
 
 // 1. le tableau d'alimentation du câble
 const PB = group(-HX + .07, 1.5, -.95, PI / 2); act(mesh(box(.86, 1, .12, .03), M.steel, .22, 0, 0, PB), 'power');
@@ -39,9 +36,7 @@ const GB = group(HX - .07, 1.5, -.95, -PI / 2); act(mesh(box(1.12, .62, .12, .03
 export const gauges = BALLASTS.map((_, i) => {
   const x = -.52 + i * .35; mesh(new T.TorusGeometry(.158, .02, 14, 48), M.brass, x, .08, .08, GB);
   const g = label(.31, .31, 900, (c, w, h, v = 0) => {
-    c.fillStyle = '#f2ecd8'; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, 7); c.fill();
-    for (let k = 0; k <= 10; k++) { const a = (.75 + k * .15) * PI; c.strokeStyle = '#132b2e'; c.lineWidth = 5; c.beginPath(); c.moveTo(w / 2 + Math.cos(a) * w * .47, h / 2 + Math.sin(a) * w * .47); c.lineTo(w / 2 + Math.cos(a) * w * .41, h / 2 + Math.sin(a) * w * .41); c.stroke(); txt(c, k, w / 2 + Math.cos(a) * w * .345, h / 2 + Math.sin(a) * w * .345, 32, '#132b2e'); }
-    txt(c, caps('room.ballasts.' + i), w / 2, h * .66, 30, '#132b2e'); const a = (.75 + v * .15) * PI; c.strokeStyle = '#d23a1a'; c.lineWidth = 8; c.beginPath(); c.moveTo(w / 2 - Math.cos(a) * 18, h / 2 - Math.sin(a) * 18); c.lineTo(w / 2 + Math.cos(a) * w * .29, h / 2 + Math.sin(a) * w * .29); c.stroke(); c.fillStyle = '#132b2e'; c.beginPath(); c.arc(w / 2, h / 2, 12, 0, 7); c.fill();
+    dial(c, w, h, { v, name: caps('room.ballasts.' + i), face: '#f2ecd8', tick: [.47, .41], nums: .345, size: 32, hand: .29, at: .66 });
   }, .08); g.material.transparent = true; g.position.set(x, .08, .068); g.v = 0; GB.add(g); return g;
 });
 paper(1, GB, .6, .05, .02);

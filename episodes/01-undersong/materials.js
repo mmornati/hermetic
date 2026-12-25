@@ -1,8 +1,6 @@
 // Matières de la station : peinture usée, caustiques et ligne d'eau injectées dans les shaders.
 import * as T from 'three';
-import { pbr, textureBase } from '../../engine/build.js';
-
-textureBase(new URL('tex/', import.meta.url).href);
+import { pbr } from '../../engine/build.js';
 
 export const U = {t: {value: 0}, water: {value: .1}, caus: {value: .5}, bio: {value: 0}};
 export const NOISE = `float caus(vec2 p,float t){vec2 q=p*2.6;for(int i=0;i<3;i++)q+=.62*vec2(sin(q.y*1.25+t*.7+float(i)*1.7),cos(q.x*1.15-t*.6));vec2 a=1.-abs(sin(q));return pow(max(a.x,a.y),9.)*.55+pow(a.x*a.y,3.)*2.4;}`;

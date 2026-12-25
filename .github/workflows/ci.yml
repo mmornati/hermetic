@@ -19,39 +19,24 @@ jobs:
       - run: npm test
 
   play:
-    name: Play the game to the end
+    name: "Play to the end: ${{ matrix.game }}"
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { game: [play, "play:mind", "play:duo", "play:afterglow"] } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run play
-      - run: npm run play:mind
+      - run: npm run ${{ matrix.game }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
-        with: { name: screenshots, path: shots/, if-no-files-found: ignore }
-
-  duo:
-    name: Play the two-player game to the end
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run play:duo
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with: { name: screenshots-duo, path: shots/, if-no-files-found: ignore }
+        with: { name: "screenshots-${{ strategy.job-index }}", path: shots/, if-no-files-found: ignore }
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: [check, play, duo]
+    needs: [check, play]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions: { contents: read, pages: write, id-token: write }
