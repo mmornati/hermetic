@@ -54,6 +54,14 @@ En solo. Tu pousses le temps dans les deux sens, et toute la tour suit : les rou
 
 En solo, et plus proche d'un vrai escape game : ni objectif ni repère, plusieurs pistes à la fois, et un sac d'objets à retourner et à essayer. L'enseigne éclaire vraiment la chambre, et ses deux couleurs ne montrent pas les mêmes choses.
 
+## Épisode 7 : Curio
+
+<a href="https://hermetic.mornati.net/episodes/07-curio/"><img src="episodes/07-curio/card.jpg" alt="Le cabinet d'un ébéniste au soleil du soir, avec des lambris verts, une table à jeux et un semainier" width="100%"></a>
+
+> Le dernier ébéniste de la maison t'a laissé son cabinet, pour une soirée. Rien ne s'y ouvre avec une clé.
+
+En solo, et à fouiller comme Vacancy. Chaque meuble a un devant, un derrière et un dessous, et la plupart se déplient en autre chose.
+
 ## Lancer en local
 
 ```bash

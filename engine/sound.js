@@ -28,3 +28,5 @@ Object.assign(sound, {
   puff() { noise(1400, .8, .01, .3, .3, 260, 'lowpass'); }, ratchet() { for (let i = 0; i < 3; i++) setTimeout(() => noise(2600, 8, .001, .03, .3), i * 55); }, shine() { [0, 2, 3, 4, 2, 4].forEach((k, i) => setTimeout(() => sound.chime(k), i * 90)); noise(5200, 2, .5, 1.4, .06, 8000); },
   bell(n = 1) { for (let i = 0; i < n; i++) setTimeout(() => { for (const [f, v] of [[196, .26], [392, .12], [523, .08], [784, .05]]) osc('sine', f, .004, 2.6, v); }, i * 900); }
 });
+// Une lame de bois ou un petit tube, du plus grave (5) au plus aigu (0)
+Object.assign(sound, { wood(rank = 0, metal) { const f = [1047, 880, 784, 659, 523, 440][rank]; osc('sine', f, .002, metal ? 1.5 : .32, metal ? .2 : .4); osc('sine', f * (metal ? 2.76 : 3.9), .001, metal ? .5 : .07, .1); if (!metal) noise(f * 2, 4, .001, .03, .25); } });

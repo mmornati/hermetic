@@ -1,0 +1,5 @@
+/* Couleurs de Curio */
+:root{--ink:#fbf0da;--deep:#14100a;--panel:#2c2016;--line:#8a6a3a;--voice:#8fe0cc;--coral:#e8b04a}
+button:hover{background:#4a3622}.go:hover{background:#f6cb74}#end{background:#f1e4c8f2;color:#2a1c0e}
+#docs-all{background:#eadfc6;color:#2a1c0e}
+@media (orientation:portrait){#read{bottom:142px;max-height:46vh}}

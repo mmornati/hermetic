@@ -1,0 +1,307 @@
+{
+  "page": {
+    "title": "Curio · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Le cabinet d'un ébéniste, et pas une seule serrure ordinaire. Ni objectif, ni repère : tu fouilles.",
+    "canvas": "Vue 3D du cabinet de l'ébéniste"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 7",
+    "intro": "Le dernier ébéniste de la maison t'a laissé son cabinet, pour une soirée. Chaque meuble y cache quelque chose, et rien ne s'ouvre avec une clé.",
+    "play": "Entrer",
+    "loading": "Chargement du cabinet…"
+  },
+  "end": {
+    "title": "La maison te connaît.",
+    "text": "Le jardin sent l'herbe coupée et le bois chaud. Derrière toi, trente-deux carreaux se remettent en place, un par un, sans un bruit.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "ai": "L'OISEAU",
+  "items": {
+    "magnet": {
+      "name": "Aimant",
+      "text": "Un gros aimant d'atelier. Il tire doucement vers tout ce qui cache du fer."
+    },
+    "toy": {
+      "name": "Petite chaise",
+      "text": "Une chaise de poupée, dossier de laiton et velours rouge. Tu as déjà vu la même, en plus grand."
+    },
+    "crank": {
+      "name": "Manivelle",
+      "text": "Une manivelle de laiton, avec un bouton de nacre. L'embout est carré, et tout petit."
+    },
+    "sun": {
+      "name": "Médaillon au soleil",
+      "text": "Un soleil de nacre serti dans l'ébène. Au dos, une seule lettre."
+    },
+    "moon": {
+      "name": "Médaillon à la lune",
+      "text": "Un croissant de nacre et trois points d'or. Au dos, une seule lettre."
+    },
+    "star": {
+      "name": "Médaillon à l'étoile",
+      "text": "Une étoile à huit branches, comme sur les vieilles cartes marines. Au dos, une seule lettre."
+    }
+  },
+  "room": {
+    "days": [
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "frames": [
+      "Monsieur",
+      "Madame",
+      "La semaine"
+    ],
+    "ledger": [
+      "Secrets",
+      "à l'usage de mes successeurs"
+    ],
+    "woods": [
+      "Buis",
+      "Érable",
+      "Poirier",
+      "Noyer",
+      "Palissandre",
+      "Ébène"
+    ],
+    "letter": "À toi",
+    "under": "Quill"
+  },
+  "docs": {
+    "ledger": "<h3>Secrets, à l'usage de mes successeurs</h3><p>Un meuble a un devant pour les visiteurs, un derrière pour les curieux et un dessous pour les gens du métier.</p><p>Le bois se lit dans le fil. Sur mes damiers, il va en long dans les cases claires, en travers dans les sombres. <b>Le bois ne se trompe jamais. Moi, exprès.</b></p><p>Longue lame, voix grave. Courte lame, voix claire. L'essence n'y change rien, c'est la taille qui chante.</p><p class=\"gap\">Rien de ce que je fabrique n'est un jouet.</p>",
+    "under": "<h3>Sous la chaise</h3><p><b>A. Quill, ébéniste.</b></p><p>Si l'on me cherche, remonter l'oiseau. Il ne connaît qu'un air, et il regarde ce qu'il chante.</p><p class=\"gap\">Le mur de l'établi le connaît aussi.</p>",
+    "frames": "<h3>Trois silhouettes</h3><p>Papier noir sur papier crème, découpé d'un seul coup de ciseaux.</p><table><tr><td>Monsieur</td><td>de profil</td></tr><tr><td>Madame</td><td>de profil</td></tr><tr><td>La semaine</td><td>de profil</td></tr></table><p class=\"gap\">Le troisième modèle a posé longtemps sans bouger.</p>",
+    "letter": "<h3>À toi</h3><p>Si tu lis ceci, le bureau t'a jugé digne d'un premier tiroir. Il en reste de meilleurs.</p><p>Je sais ce qui se passera après moi. On viendra, on fera de la place, on poussera mes meubles contre les murs. Un meuble déplacé boude, et la porte fait comme lui.</p><p><b>Remets chacun là où il a vécu.</b> Personne ne s'en souvient, sauf la cire du parquet.</p><p class=\"gap\">Ne te fatigue pas à les porter. J'ai toujours préféré travailler en petit.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Une odeur de cire, un grand soleil bas. La porte s'est refermée derrière toi, et elle n'a ni poignée ni serrure.",
+      "Tiens. Quelqu'un qui n'a pas apporté de marteau. Je te regarde faire."
+    ],
+    "look": {
+      "gloves": [
+        "*Des gants de coton, pour ne pas ternir la nacre."
+      ],
+      "veneers": [
+        "*Des chutes de placage, une par essence, rangées avec soin."
+      ],
+      "pearls": [
+        "*Des pastilles de nacre, prêtes à être incrustées."
+      ],
+      "shavings": [
+        "*Des copeaux. Il les gardait pour l'odeur."
+      ],
+      "hinges": [
+        "*Des charnières de laiton, toutes neuves."
+      ],
+      "bare": [
+        "*Il ne reste que le velours."
+      ],
+      "crown": [
+        "*La corniche sonne creux. Elle ne se soulève pas à la main."
+      ],
+      "pale": [
+        "*Une case claire. Le vernis est si profond qu'on y suit chaque fil."
+      ],
+      "deep": [
+        "*Une case sombre. Le vernis est si profond qu'on y suit chaque fil."
+      ],
+      "foot": [
+        "*Un pied solide, trop épais pour un plateau si mince."
+      ],
+      "tubes": [
+        "*Six tubes de laiton, de six longueurs, pendus sous la cage. Au toucher, ils frémissent à peine."
+      ],
+      "bench": [
+        "*Un établi, un rabot, des ciseaux affûtés. Tout est rangé comme pour demain."
+      ],
+      "board": [
+        "*Six lames de bois, chacune à son nom."
+      ],
+      "slot": [
+        "*Un creux rond, doublé d'ébène, avec un dessin d'ivoire au fond. Il attend quelque chose."
+      ],
+      "set": [
+        "*Le médaillon est en place. Il ne bougera plus."
+      ],
+      "roll": [
+        "*Un rideau de lattes. Il ne remonte pas, mais on sent des ressorts derrière."
+      ],
+      "wings": [
+        "*Deux vantaux fleuris de nacre, joints si serré qu'une feuille n'y passerait pas."
+      ],
+      "mini": [
+        "*Le cabinet, au huitième, avec toi au milieu. Tout y est, à sa place du moment."
+      ],
+      "door": [
+        "*Un soleil de marqueterie, en trente-deux carreaux. Ni poignée, ni serrure, ni charnière."
+      ],
+      "window": [
+        "*Le jardin, dans la lumière du soir. La fenêtre est scellée par des couches de peinture."
+      ],
+      "floor": [
+        "*La cire a foncé le parquet, sauf par endroits. Là, des formes plus claires se devinent."
+      ]
+    },
+    "screen": {
+      "1": [
+        "*Le paravent se replie. Il y avait des cadres derrière."
+      ],
+      "0": [
+        "*Tu redéplies le paravent."
+      ]
+    },
+    "chair": {
+      "1": [
+        "*Tu retournes la chaise. Il y a une étiquette sous l'assise."
+      ],
+      "0": [
+        "*Tu remets la chaise sur ses pieds."
+      ]
+    },
+    "take": {
+      "magnet": [
+        "*Tu prends l'aimant."
+      ],
+      "toy": [
+        "*Tu prends la petite chaise. Elle est parfaite, jusqu'aux clous."
+      ],
+      "crank": [
+        "*Tu défais les deux sangles, et la manivelle te tombe dans la main."
+      ],
+      "sun": [
+        "*Un médaillon lourd, un soleil de nacre."
+      ],
+      "moon": [
+        "*Un médaillon lourd, une lune de nacre."
+      ],
+      "star": [
+        "*Un médaillon lourd, une étoile de nacre."
+      ]
+    },
+    "chest": [
+      "*Un déclic en haut du meuble. La corniche monte toute seule sur ses tiges."
+    ],
+    "table": [
+      "*Quelque chose saute contre le bois. Le plateau s'ouvre en quatre, comme une fleur."
+    ],
+    "magnetNo": [
+      "*L'aimant glisse sur le vernis. Rien ne répond dessous."
+    ],
+    "crank": [
+      "*La manivelle entre sans un jeu. Un tour, deux tours.",
+      "Ah ! Enfin. Écoute bien, je ne connais que celle-là. Regarde, surtout."
+    ],
+    "mute": [
+      "*Dans la cage, un oiseau de laiton et d'émail. Sur le socle, un petit trou carré."
+    ],
+    "blades": [
+      "*La dernière note reste dans l'air. Le panneau se fend au milieu et s'ouvre.",
+      "C'était presque aussi bien que moi."
+    ],
+    "slotNo": [
+      "*Le médaillon entre, mais rien ne prend. Il ressort."
+    ],
+    "desk": {
+      "1": [
+        "*Un grand soupir de ressorts. Le rideau de lattes remonte, et découvre des casiers et une lettre."
+      ],
+      "2": [
+        "*Les vantaux s'écartent. Derrière, des colonnes de nacre, et des bougies qui s'allument toutes seules."
+      ],
+      "3": [
+        "*Tout le bureau se met en marche. Une pièce entière en sort, en petit, et se dresse mur par mur.",
+        "Celle-là, il a mis onze ans à la faire."
+      ]
+    },
+    "nope": [
+      "*Non, cela ne va pas ici."
+    ],
+    "slide": [
+      "*Dans ton dos, le vrai meuble glisse sur le parquet."
+    ],
+    "toy": [
+      "*La petite chaise trouve sa place dans la miniature. Dans ton dos, la grande craque, comme si on s'y asseyait."
+    ],
+    "missing": [
+      "*Il manque un meuble dans la miniature."
+    ],
+    "leave": [
+      "*Tout est revenu à sa place. La maison entière fait un seul déclic.",
+      "Il aurait bien aimé te connaître. Va, la porte sait.",
+      "*Un par un, les carreaux de la porte se tournent vers la lumière."
+    ]
+  },
+  "hints": {
+    "screen": [
+      "Ici, tout a un devant, un derrière et un dessous. Le cahier de l'établi ne dit pas autre chose.",
+      "Le paravent, près de la porte, ne cache pas un mur vide.",
+      "Touche le paravent pour le replier, puis regarde les trois cadres."
+    ],
+    "chest": [
+      "Trois silhouettes, trois profils. Le troisième n'est pas une personne.",
+      "« La semaine » a sept étages, et certains dépassent. Quel meuble du cabinet compte jusqu'à sept ?",
+      "Regarde le semainier de côté, dans ta tête : il faut laisser sortis les tiroirs qui dépassent sur la silhouette, et fermer les autres.",
+      "Du haut vers le bas, sors le 2e, le 5e et le 6e tiroir. Tous les autres doivent être fermés."
+    ],
+    "sun": [
+      "Le semainier a bougé tout en haut.",
+      "Prends le médaillon sous la corniche du semainier."
+    ],
+    "magnet": [
+      "La table à jeux a un pied trop épais. Il y a du fer dedans, et on ne l'attrape pas avec les doigts.",
+      "L'outil qu'il te faut est dans un tiroir du semainier.",
+      "L'aimant est dans le tiroir du milieu, le 4e."
+    ],
+    "table": [
+      "Le cahier de l'établi explique comment lire un damier.",
+      "Une seule case de la table à jeux n'a pas le fil dans le bon sens. Approche-toi.",
+      "C'est une case claire, dont le fil va en travers. Pose l'aimant dessus.",
+      "Troisième rangée en partant du fond, quatrième case en partant de la gauche."
+    ],
+    "moon": [
+      "La table à jeux s'est ouverte.",
+      "Prends le médaillon au milieu de la table."
+    ],
+    "chair": [
+      "Un meuble a aussi un dessous.",
+      "La chaise, près de la porte, est assez légère pour être retournée.",
+      "Touche la chaise pour la retourner, puis prends la manivelle attachée sous l'assise."
+    ],
+    "bird": [
+      "La manivelle a un embout carré, tout petit.",
+      "L'oiseau de la cage ne demande qu'à être remonté. Utilise la manivelle sur lui."
+    ],
+    "song": [
+      "L'oiseau regarde ce qu'il chante. Touche-le pour qu'il recommence.",
+      "À chaque note, il se tourne vers un tube. Compare les longueurs des tubes à celles des lames, au-dessus de l'établi.",
+      "Le plus long tube répond à la plus longue lame, et ainsi de suite. Cinq notes, dans l'ordre.",
+      "Frappe Noyer, Ébène, Érable, Palissandre, puis Buis."
+    ],
+    "star": [
+      "Le panneau des lames s'est ouvert.",
+      "Prends le médaillon au-dessus de l'établi."
+    ],
+    "slots": [
+      "Tu as un médaillon. Quel meuble a un creux de cette taille ?",
+      "Le bureau a trois creux, chacun avec un dessin. Qui a besoin du soleil, qui vit la nuit, qui se guide aux étoiles ?",
+      "Le soleil va sur la fleur, la lune sur la chouette, l'étoile sur le navire."
+    ],
+    "toy": [
+      "Dans la miniature, il manque un meuble. Rien de ce qu'il fabriquait n'est un jouet.",
+      "Il y a une chaise de poupée dans le dernier tiroir du semainier.",
+      "Prends la petite chaise dans le tiroir du bas, et utilise-la sur la miniature."
+    ],
+    "home": [
+      "Lis la lettre du bureau. Bouger un petit meuble déplace le grand.",
+      "Le parquet garde des traces claires, à la forme de chaque meuble. Regarde par terre, dans toute la pièce.",
+      "Un carré pour la table, un rond pour la cage, un zigzag pour le paravent, quatre pieds pour la chaise. Touche chaque petit meuble jusqu'à ce que le grand recouvre sa trace.",
+      "La cage va à droite du bureau, la table contre le mur de la fenêtre, côté semainier, le paravent contre le mur de l'établi, et la chaise dans le coin de la fenêtre et de la porte."
+    ]
+  }
+}

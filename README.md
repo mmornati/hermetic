@@ -66,6 +66,14 @@ Solo, in English and French. You push time forward and back, and the whole tower
 
 Solo, in English and French, and closer to a real escape room: no goal on screen, no markers, several trails open at once, and a bag of objects to turn over and try. The neon sign outside really lights the room, and its two colours do not show the same things.
 
+## Episode 7: Curio
+
+<a href="https://hermetic.mornati.net/episodes/07-curio/"><img src="episodes/07-curio/card.jpg" alt="A cabinetmaker's study in the evening sun, with green panelling, a gaming table and a chest of drawers" width="100%"></a>
+
+> The last cabinetmaker of the house has left you his study, for one evening. Nothing in it opens with a key.
+
+Solo, in English and French, and to be searched like Vacancy. Every piece of furniture has a front, a back and an underside, and most of them unfold into something else.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.

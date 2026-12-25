@@ -19,7 +19,10 @@
     "use": "Use",
     "stow": "Put away",
     "inHand": "{name}: touch what to use it on.",
-    "hints": { "one": "{n} hint", "other": "{n} hints" }
+    "hints": {
+      "one": "{n} hint",
+      "other": "{n} hints"
+    }
   },
   "mind": {
     "title": "Give the AI a voice",
@@ -153,6 +156,10 @@
       "06-vacancy": {
         "number": "Episode 6",
         "story": "A motel room, a rainy night, a door with no handle. Nobody tells you where to start: you have to search."
+      },
+      "07-curio": {
+        "number": "Episode 7",
+        "story": "A cabinetmaker's study, full of trick furniture. Nothing in it is locked with a key."
       }
     }
   }

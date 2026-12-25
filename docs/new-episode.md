@@ -20,7 +20,7 @@ Vacancy est le modèle : pas d'étapes, pas d'objectif, plusieurs pistes ouverte
 - `rules.js` garde une seule étape (`LAST = 1`, la sortie) et retient ce qui a été trouvé. `lead(état)` rend la clé des indices à donner. Un test joue des gestes au hasard et vérifie qu'on peut toujours finir.
 - `setupHud({ quest: { hint, docs } })` retire l'objectif et les repères, et limite les documents à ceux qui ont été lus.
 - `engine/search.js` fournit le sac (`state.bag`), l'examen d'un objet et son usage. `setupSearch({ items })` reçoit de quoi construire chaque objet, et `thing(objet, poste, nom, fonction)` rend une chose touchable, qui envoie `act('use', [objet, nom])` si le joueur tient quelque chose.
-- Tout ce qui a l'air utilisable répond, et chaque poste se trouve en touchant la pièce : `tests/vacancy-play.js` le vérifie.
+- Tout ce qui a l'air utilisable répond, et chaque poste se trouve en touchant la pièce : `search()`, dans `tests/driver.js`, le vérifie (`reachable`, `visible`).
 
 ## Les matières et les objets
 

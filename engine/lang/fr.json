@@ -19,7 +19,10 @@
     "use": "Utiliser",
     "stow": "Ranger",
     "inHand": "{name} : touche ce sur quoi l'utiliser.",
-    "hints": { "one": "{n} indice", "other": "{n} indices" }
+    "hints": {
+      "one": "{n} indice",
+      "other": "{n} indices"
+    }
   },
   "mind": {
     "title": "Donner une voix à l'IA",
@@ -153,6 +156,10 @@
       "06-vacancy": {
         "number": "Épisode 6",
         "story": "Une chambre de motel, une nuit de pluie, une porte sans poignée. Personne ne te dit par où commencer : il faut fouiller."
+      },
+      "07-curio": {
+        "number": "Épisode 7",
+        "story": "Le cabinet d'un ébéniste, plein de meubles à secrets. Rien n'y est verrouillé avec une clé."
       }
     }
   }
