@@ -5,8 +5,10 @@ import { scene, cam, lens, comp, environment, resize, loop } from '../../engine/
 import { halos, mergeStatic, texturesReady } from '../../engine/build.js';
 import { C, aim, setup, updatePlayer, focus, leave } from '../../engine/player.js';
 import { setupHud, updateSpots, say } from '../../engine/hud.js';
+import { setupMind } from '../../engine/mind/index.js';
 import { sound } from '../../engine/sound.js';
 import { S, W } from './state.js';
+import mind from './mind.js';
 import { t, translate, onLang } from '../../engine/i18n.js';
 import { SONG, pressures } from './rules.js';
 import { M, U } from './materials.js';
@@ -32,6 +34,7 @@ setupHud({
   spots: [['fuse', V(-2.05, 2.12, -.67)], ['valve', V(2.05, 2.12, -.67)], ['sonar', V(0, 1.02, -3.2), .2], ['hatch', V(-1.42, 2.0, 3.8)]],
   plan: stage => plan().replace('DOTS', [[380, 58], [380, 132], [185, 95], [610, 95]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="9" fill="${i < stage ? '#1c8a74' : i === stage ? '#d8431f' : '#9db3ad'}"/>`).join(''))
 });
+setupMind(mind);
 const plan = () => `<svg viewBox="0 0 760 190" role="img" aria-label="${t('plan.title')}"><g fill="none" stroke="#0b2f35" stroke-width="3"><rect x="150" y="45" width="460" height="100" rx="50"/><circle cx="110" cy="95" r="34"/><path d="M144 95h6M610 95h30M640 60h70v70h-70z"/></g>
 <g font-family="Saira" font-size="16" fill="#0b2f35" text-anchor="middle"><text x="110" y="155">${t('plan.window')}</text><text x="675" y="155">${t('plan.hatch')}</text><text x="380" y="34">${t('plan.fuse')}</text><text x="380" y="172">${t('plan.valve')}</text><text x="225" y="101">${t('plan.sonar')}</text></g>
 DOTS</svg>`;

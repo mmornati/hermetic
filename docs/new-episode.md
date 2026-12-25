@@ -16,9 +16,19 @@
 
 La police Saira fournie couvre l'alphabet latin. Pour un autre alphabet, il faut aussi ajouter une police dans `engine/vendor/fonts/`, et la nommer dans `txt()` et `document.fonts.load()`.
 
+## Donner la parole à l'IA
+
+Le joueur peut relier son propre modèle et parler avec l'IA de l'épisode. Un épisode n'écrit que `mind.js`, puis appelle `setupMind(mind)` après `setupHud()`. Le modèle bavarde, le code juge : une réponse ne change jamais la partie.
+
+- `persona` : qui elle est, en anglais. Le moteur ajoute la langue du joueur, les règles communes et les indices déjà donnés.
+- `scene()` : ce qu'elle perçoit maintenant, une phrase par ligne. N'y mets jamais une solution, ni une donnée qui permet de la calculer.
+- `secrets()` : la solution de chaque étape, dans l'ordre. Une réponse qui en contient une est remplacée par une réplique écrite.
+
+La clé vit dans `engine/mind/vault.worker.js`. Aucun message du coffre ne doit la rendre à la page, et le corps d'une erreur n'est jamais lu, car il peut la citer. Un nouveau fournisseur s'ajoute dans `engine/mind/providers.js`. `npm run play:mind` joue une conversation avec un faux fournisseur.
+
 ## Sécurité de la page
 
-Le joueur pourra bientôt confier au jeu sa clé d'API, donc la page ne charge et ne contacte que son propre site. `npm test` vérifie ces règles.
+Le joueur peut confier au jeu sa clé d'API, donc la page ne charge et ne contacte que son propre site. `npm test` vérifie ces règles.
 
 - Pas de script, de `style=` ni de `onclick=` dans le HTML ou dans les textes : utilise un fichier ou une classe. Dans le code, `element.style.x = …` reste permis.
 - Du texte ne devient du HTML que par `engine/html.js`, et seulement s'il vient des fichiers du jeu.

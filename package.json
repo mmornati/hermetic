@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
     "play": "node tests/playthrough.js",
+    "play:mind": "node tests/mind-play.js",
     "vendor": "node tools/vendor.js"
   },
   "devDependencies": {

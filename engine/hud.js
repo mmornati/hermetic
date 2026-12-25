@@ -31,7 +31,7 @@ export function setupHud(o) {
 
 /* Voix : une réplique qui commence par * est une narration, sinon c'est l'IA de l'épisode qui parle. */
 const queue = []; let talking = 0; export function say(k) { speak(t('lines.' + k)); }
-function speak(lines) { queue.push(...lines); if (!talking) next(); }
+export function speak(lines) { queue.push(...lines); if (!talking) next(); }
 function next() { const l = queue.shift(), el = $('say'); if (!l) { el.classList.remove('on'); talking = 0; return; } el.replaceChildren(); if (!l.startsWith('*')) { const b = document.createElement('b'); b.textContent = t('ai') + '  '; el.append(b); } el.append(l.replace(/^\*/, '')); el.classList.add('on'); talking = setTimeout(next, 1900 + l.length * 48); }
 export const hush = () => { queue.length = 0; clearTimeout(talking); talking = 0; };
 export function goal() { const [a, b] = t('goals.' + S.stage) || ['', '']; $('goal').replaceChildren(a); const s = document.createElement('small'); s.textContent = !S.focus ? b : t('tips.' + S.focus); $('goal').append(s); }

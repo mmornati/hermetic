@@ -33,6 +33,7 @@ Four puzzles, solo, in **English and French**.
 - **Adaptive quality.** When frames get slow, the game lowers resolution, then reflections, then shadows.
 - **Rules kept apart from the scene.** Whether a puzzle is solved is decided in one small file with no 3D in it, so tests can prove each solution exists and is unique.
 - **One text file per language.** The game follows the browser's language and can switch mid-game, down to the labels on the machines. Adding a language [takes two files and one line](docs/new-episode.md#ajouter-une-langue), and tests check that a translation keeps every puzzle solvable.
+- **An AI you can talk to, with your own key.** Optional. NEREUS answers through Anthropic, OpenAI or any compatible API that accepts browser calls. The key stays in a separate worker's memory, goes only to the provider and is never saved. The code still judges the puzzles.
 - **No build step.** Plain ES modules, with three.js and the fonts in the repo.
 - **Nothing from elsewhere.** The page only talks to its own site, and a strict content security policy enforces it.
 
@@ -71,7 +72,6 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 
 ## Next
 
-- [ ] NEREUS, the onboard AI, answering freely through an LLM (the code will still judge the puzzles)
 - [ ] Two players: one in the station, one at the surface
 - [ ] Episode 2
 
