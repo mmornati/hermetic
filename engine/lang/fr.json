@@ -77,6 +77,44 @@
       "noPrf": "Cette passkey ne sait pas chiffrer. Choisis plutôt une phrase secrète, et supprime la passkey Hermetic si tu veux."
     }
   },
+  "net": {
+    "choose": "Choisis ta place. Ton coéquipier aura l'autre.",
+    "code": "Ou colle un lien ou un code reçu",
+    "join": "Rejoindre",
+    "invited": "On t'attend pour une partie à deux.",
+    "leave": "Nouvelle partie",
+    "share": "Envoie ce lien à ton coéquipier",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "await": "En attente de l'autre joueur. Pour vous parler : côte à côte, au téléphone, ou avec la radio écrite du jeu.",
+    "you": "Ta place : {role}.",
+    "radio": "Radio",
+    "radioMessage": "Message pour l'autre joueur",
+    "send": "Envoyer",
+    "waiting": {
+      "title": "L'autre joueur n'est plus là.",
+      "text": "La partie est en pause. Il peut revenir avec le même lien."
+    },
+    "lost": {
+      "title": "Connexion perdue.",
+      "text": "La partie est en pause. Nouvelle tentative en cours…"
+    },
+    "refused": {
+      "title": "La partie s'arrête ici."
+    },
+    "errors": {
+      "code": "Ce code n'est pas valide. Il compte huit lettres et chiffres.",
+      "full": "Ce salon a déjà ses deux joueurs.",
+      "gone": "Ce salon n'existe pas, ou il est resté deux heures sans activité.",
+      "taken": "Ce salon existe déjà. Réessaie.",
+      "version": "Le jeu a été mis à jour. Recharge la page.",
+      "episode": "Ce code vient d'un autre épisode.",
+      "moved": "Tu as repris la partie dans un autre onglet.",
+      "bad": "Le relais n'a pas compris ce message. Recharge la page.",
+      "size": "Message trop long. Recharge la page.",
+      "rate": "Trop de messages d'un coup. Recharge la page."
+    }
+  },
   "home": {
     "title": "Hermetic",
     "description": "Une série d'escape games 3D qui se jouent dans le navigateur, sans rien installer.",

@@ -29,10 +29,10 @@ export function setupHud(o) {
   });
 }
 
-/* Voix : une réplique qui commence par * est une narration, sinon c'est l'IA de l'épisode qui parle. */
+/* Voix : une réplique qui commence par * est une narration, sinon c'est l'IA de l'épisode qui parle. { who, text } fait parler quelqu'un d'autre. */
 const queue = []; let talking = 0; export function say(k) { speak(t('lines.' + k)); }
 export function speak(lines) { queue.push(...lines); if (!talking) next(); }
-function next() { const l = queue.shift(), el = $('say'); if (!l) { el.classList.remove('on'); talking = 0; return; } el.replaceChildren(); if (!l.startsWith('*')) { const b = document.createElement('b'); b.textContent = t('ai') + '  '; el.append(b); } el.append(l.replace(/^\*/, '')); el.classList.add('on'); talking = setTimeout(next, 1900 + l.length * 48); }
+function next() { const q = queue.shift(), l = q?.text ?? q, el = $('say'); if (!l) { el.classList.remove('on'); talking = 0; return; } el.replaceChildren(); if (q.who || !l.startsWith('*')) { const b = document.createElement('b'); b.textContent = (q.who || t('ai')) + '  '; el.append(b); } el.append(q.who ? l : l.replace(/^\*/, '')); el.classList.add('on'); talking = setTimeout(next, 1900 + l.length * 48); }
 export const hush = () => { queue.length = 0; clearTimeout(talking); talking = 0; };
 export function goal() { const [a, b] = t('goals.' + S.stage) || ['', '']; $('goal').replaceChildren(a); const s = document.createElement('small'); s.textContent = !S.focus ? b : t('tips.' + S.focus); $('goal').append(s); }
 
@@ -54,7 +54,7 @@ onLang(() => { hush(); $('say').classList.remove('on'); goal(); if (!$('read').h
 function place(b, p, stick) {
   a.copy(p).project(cam); const w = innerWidth, h = innerHeight, bw = b.offsetWidth || 90, front = b2.copy(p).applyMatrix4(cam.matrixWorldInverse).z < 0, inside = front && Math.abs(a.x) < .97 && Math.abs(a.y) < .95;
   if (!inside && !stick) { b.style.visibility = 'hidden'; return; } b.style.visibility = 'visible';
-  let x = (a.x + 1) / 2 * w - bw / 2, y = (1 - a.y) / 2 * h - 22; if (!inside) { x = b2.x < 0 ? 0 : w; y = h * .5; }
+  let x = (a.x + 1) / 2 * w - bw / 2, y = (1 - a.y) / 2 * h - 22; if (!inside) { x = b2.x < 0 ? 0 : w; y = h * .38; } // au bord, au-dessus des repères du pupitre
   b.style.transform = `translate(${clamp(x, 8, w - bw - 8)}px,${clamp(y, 150, h - 130)}px)`;
 }
 export function updateSpots() {

@@ -5,16 +5,18 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { needed, FROM, TO } from '../tools/vendor.js';
+import { RELAY } from '../engine/net/room.js';
 
 const ROOT = new URL('..', import.meta.url).pathname, read = p => readFileSync(join(ROOT, p), 'utf8');
 const list = (d, ext) => readdirSync(join(ROOT, d), { recursive: true }).filter(f => f.endsWith(ext)).map(f => join(d, f));
+// Seule une page à deux peut joindre le relais, et rien d'autre.
 const pages = ['index.html', ...list('episodes', '.html')], own = [...list('engine', '.js'), ...list('episodes', '.js')].filter(f => !f.includes('vendor'));
 
 for (const page of pages) test(`${page} : politique de sécurité`, () => {
   const html = read(page), csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1]; assert.ok(csp, 'CSP absente');
   assert.ok(html.indexOf('Content-Security-Policy') < html.search(/<(link|script|style)/), 'la CSP doit précéder tout chargement');
   const rules = Object.fromEntries(csp.split(';').map(r => { const [k, ...v] = r.trim().split(' '); return [k, v]; }));
-  assert.deepEqual(rules['default-src'], ["'none'"]); assert.deepEqual(rules['connect-src'], ["'self'"]); assert.deepEqual(rules['require-trusted-types-for'], ["'script'"]);
+  assert.deepEqual(rules['default-src'], ["'none'"]); assert.deepEqual(rules['connect-src'], ["'self'", ...(html.includes('data-mode="duo"') ? [RELAY] : [])]); assert.deepEqual(rules['require-trusted-types-for'], ["'script'"]);
   assert.doesNotMatch(csp, /unsafe|https?:|\*/);
   const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
   assert.deepEqual(rules['script-src'], ["'self'", ...inline], 'mettre à jour l\'empreinte de l\'import map');

@@ -27,9 +27,22 @@ Le joueur peut relier son propre modèle et parler avec l'IA de l'épisode. Un �
 
 La clé vit dans `engine/mind/vault.worker.js`. Le joueur peut la garder sur son appareil, chiffrée par `seal.js` avec une phrase ou une passkey, jamais en clair. Aucun message du coffre ne doit la rendre à la page, et le corps d'une erreur n'est jamais lu, car il peut la citer. Un nouveau fournisseur s'ajoute dans `engine/mind/providers.js`. `npm run play:mind` joue une conversation avec un faux fournisseur.
 
+## Jouer à deux
+
+Undersong sert d'exemple : `duo.html` et le dossier `duo/`. La page solo n'est pas touchée, et ne peut toujours joindre que son propre site.
+
+1. Choisis qui décide. Un seul des deux joueurs, la station dans Undersong, juge les énigmes et partage l'état avec `session.room.share(état)`. L'autre affiche cet état et n'envoie que des gestes avec `session.room.send({ k: 'geste' })`.
+2. Répartis les informations : chaque énigme doit avoir besoin des deux. Prends d'autres solutions qu'en solo (`SETS` dans `rules.js`), et prouve-les dans un test comme `tests/duo.test.js`.
+3. Copie `duo.html` : `data-mode="duo"`, `data-lang="lang/ duo/lang/"`, un `#lobby` dans l'écran de titre, et l'adresse du relais dans `connect-src`, à la suite de `'self'`.
+4. Dans `boot.js`, `lobby({ episode, roles })` attend que le joueur ait choisi sa place, puis `scope(rôle)` donne à chacun ses propres textes. Charge ensuite la salle de ce rôle, et seulement celle-là.
+5. Dans chaque salle, `play({ begin, pause, state, msg })` prévient du départ, des coupures et des messages. `setupRadio(autre)` ajoute la radio écrite. Donne `away()` à `loop()` pour figer la salle quand l'autre joueur n'est pas là.
+6. Vérifie tout ce qui arrive du réseau avant de t'en servir, comme `duo/shared.js`, et n'en fais jamais du HTML.
+
+`npm start` fait aussi le relais, donc deux onglets suffisent pour essayer. `npm run play:duo` joue la partie entière dans deux navigateurs. Le relais en ligne est décrit dans [server/README.md](../server/README.md).
+
 ## Sécurité de la page
 
-Le joueur peut confier au jeu sa clé d'API, donc la page ne charge et ne contacte que son propre site. `npm test` vérifie ces règles.
+Le joueur peut confier au jeu sa clé d'API, donc la page ne charge et ne contacte que son propre site. Seule une page à deux joint aussi le relais, qui ne reçoit jamais cette clé. `npm test` vérifie ces règles.
 
 - Pas de script, de `style=` ni de `onclick=` dans le HTML ou dans les textes : utilise un fichier ou une classe. Dans le code, `element.style.x = …` reste permis.
 - Du texte ne devient du HTML que par `engine/html.js`, et seulement s'il vient des fichiers du jeu.

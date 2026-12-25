@@ -7,10 +7,10 @@ import { C, aim, setup, updatePlayer, focus, leave } from '../../engine/player.j
 import { setupHud, updateSpots, say } from '../../engine/hud.js';
 import { setupMind } from '../../engine/mind/index.js';
 import { sound } from '../../engine/sound.js';
-import { S, W } from './state.js';
-import mind from './mind.js';
+import { S, W, duo } from './state.js';
+import soloMind from './mind.js';
 import { t, translate, onLang } from '../../engine/i18n.js';
-import { SONG, pressures } from './rules.js';
+import { DUO, SONG, SEEN, pressures } from './rules.js';
 import { M, U } from './materials.js';
 import { crates, screens, warm, deskHalo } from './room.js';
 import { ST, fuseObj, lever, spark, wheels, gauges, keys, scr, papers, door, dw, marks } from './stations.js';
@@ -34,7 +34,7 @@ setupHud({
   spots: [['fuse', V(-2.05, 2.12, -.67)], ['valve', V(2.05, 2.12, -.67)], ['sonar', V(0, 1.02, -3.2), .2], ['hatch', V(-1.42, 2.0, 3.8)]],
   plan: stage => plan().replace('DOTS', [[380, 58], [380, 132], [185, 95], [610, 95]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="9" fill="${i < stage ? '#1c8a74' : i === stage ? '#d8431f' : '#9db3ad'}"/>`).join(''))
 });
-setupMind(mind);
+const mind = DUO ? (await import('./duo/mind.js')).station : soloMind; setupMind(mind);
 const plan = () => `<svg viewBox="0 0 760 190" role="img" aria-label="${t('plan.title')}"><g fill="none" stroke="#0b2f35" stroke-width="3"><rect x="150" y="45" width="460" height="100" rx="50"/><circle cx="110" cy="95" r="34"/><path d="M144 95h6M610 95h30M640 60h70v70h-70z"/></g>
 <g font-family="Saira" font-size="16" fill="#0b2f35" text-anchor="middle"><text x="110" y="155">${t('plan.window')}</text><text x="675" y="155">${t('plan.hatch')}</text><text x="380" y="34">${t('plan.fuse')}</text><text x="380" y="172">${t('plan.valve')}</text><text x="225" y="101">${t('plan.sonar')}</text></g>
 DOTS</svg>`;
@@ -59,7 +59,7 @@ function step(d) {
   const b = pressures(S.valves); gauges.forEach((g, i) => { const to = on ? b[i] + Math.sin(time.now * 9 + i) * .03 : 0; if (Math.abs(g.v - to) > .02) { g.v = damp(g.v, to, 5, d); g.redraw(g.v); } }); wheels.forEach((w, i) => w.rotation.z = w.a = damp(w.a, -S.valves[i] * PI / 3, 6, d));
   keys.forEach(k => { k.lit = damp(k.lit, 0, 3.5, d); k.material.emissiveIntensity = (on ? .22 : .02) + k.lit * 3; k.position.y = .09 - k.lit * .02; }); if ((frames & 3) === 0) scr.redraw(time.now);
   // créature
-  const li = [0, 0, 0, 0]; W.idle += d; if (st === 2) { if (W.idle > 5) { if (S.played.length && W.idle > 9) S.played = []; const o = Math.floor(W.song / BEAT); W.song += d; if (since > 5 && !S.played.length) { const n = Math.floor(W.song / BEAT), u = W.song / BEAT - n; if (n >= 0 && n < 5) { li[SONG[n]] = Math.sin(PI * Math.min(1, u * 1.25)); if (n !== o) sound.note(SONG[n], .5); } if (n > 7) W.song = -.001; } else W.song = -.4; } else W.song = -.6; }
+  const li = [0, 0, 0, 0]; W.idle += d; if (st === 2) { if (W.idle > 5) { if (S.played.length && W.idle > 9) S.played = []; const o = Math.floor(W.song / BEAT); W.song += d; if (since > 5 && !S.played.length) { const n = Math.floor(W.song / BEAT), u = W.song / BEAT - n; if (n >= 0 && n < SEEN) { li[SONG[n]] = Math.sin(PI * Math.min(1, u * 1.25)); if (n !== o) sound.note(SONG[n], .5); } if (n > 7) W.song = -.001; } else W.song = -.4; } else W.song = -.6; }
   CU.lit.value.fromArray(li);
   let bx = 60; const tz = time.now - W.tease; if (tz >= 0 && tz < 14) bx = -26 + tz * 4; if (st === 2) bx = -32 * Math.exp(-Math.max(0, since) * .75) ; if (st === 3) bx = since * since * 1.6; beast.position.set(bx, 2.1 + Math.sin(time.now * .4) * .25, st === 1 ? -11 : -13.5); beast.visible = Math.abs(bx) < 40;
   // l'œil
@@ -70,7 +70,7 @@ function step(d) {
   papers[3].visible = st >= 3; crates.forEach(c => { c.kick = damp(c.kick || 0, 0, 5, d); c.rotation.x = Math.sin(time.now * 22) * .05 * c.kick; }); updateSpots(); lens.uniforms.hit.value = C.shake; frames++;
 }
 
-function start(d) {
+function start(d) { // d : point de reprise
   S.on = true; $('end').hidden = true; W.eye = W.power = 0; W.tease = -99; S.t = -99; reset(d || {});
   $('title').hidden = true; $('hud').hidden = $('spots').hidden = false; sound.start(); if (!S.stage) say('start');
 }
@@ -80,12 +80,16 @@ let ready = false, loaded = 0; const status = () => { $('load').textContent = re
 onLang(() => { status(); scene.traverse(o => o.redraw?.()); });
 await texturesReady(k => { loaded = k; status(); });
 scene.traverse(o => o.redraw?.()); resize(); step(.016);
-const resume = saved(); if (resume) { $('play').dataset.t = 'ui.resume'; translate(); $('fresh').hidden = false; }
-$('play').onclick = () => start(resume); $('fresh').onclick = $('again').onclick = () => start();
+let away = () => false;
+if (DUO) away = (await import('./duo/station.js')).play(start);
+else {
+  const resume = saved(); if (resume) { $('play').dataset.t = 'ui.resume'; translate(); $('fresh').hidden = false; }
+  $('play').onclick = () => start(resume); $('fresh').onclick = $('again').onclick = () => start();
+}
 $('play').disabled = false; ready = true; status();
 
-if (window.__test) window.G = { S, C, W, step, focus, leave, tapFuse, pull, turn, sing, press, comp, lit: () => Math.max(...CU.lit.value.toArray()) };
+if (window.__test) window.G = { S, C, W, step, focus, leave, tapFuse, pull, turn, sing, press, comp, duo, lit: () => Math.max(...CU.lit.value.toArray()) };
 else loop(step, {
-  paused: () => !$('end').hidden ? 'stop' : !$('docs-all').hidden,
+  paused: () => !$('end').hidden ? 'stop' : !$('docs-all').hidden || away(),
   savings: [() => { W.mirror = false; WU.mir.value = 0; }, () => { torch.castShadow = sea.castShadow = false; }]
 });
