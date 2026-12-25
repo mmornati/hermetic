@@ -33,6 +33,7 @@
     "connect": "Vérifier et connecter",
     "checking": "Vérification…",
     "ready": "Connecté. Tu peux parler au personnage pendant la partie.",
+    "readyOnce": "Connecté, jusqu'à la fermeture ou au rechargement de la page. Pour retrouver la clé la prochaine fois, choisis ci-dessous comment la garder.",
     "forgotten": "La clé est effacée.",
     "model": "Modèle",
     "state": "Connecté à {name}, clé finissant par {tail}.",

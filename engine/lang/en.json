@@ -33,6 +33,7 @@
     "connect": "Check and connect",
     "checking": "Checking…",
     "ready": "Connected. You can talk to the character during the game.",
+    "readyOnce": "Connected, until this page is closed or reloaded. To find the key again next time, choose below how to keep it.",
     "forgotten": "The key has been erased.",
     "model": "Model",
     "state": "Connected to {name}, key ending in {tail}.",

@@ -14,7 +14,7 @@ const unsafe = window.top !== window ? 'mind.framed' : !window.isSecureContext ?
 addHtml(document.body, `
 <dialog id="mind" aria-labelledby="mind-h"><form id="mind-form" autocomplete="off">
   <h2 id="mind-h" data-t="mind.title"></h2><p data-t="mind.intro"></p>
-  <p id="mind-unsafe" hidden></p>
+  <p id="mind-unsafe" hidden></p><p id="mind-msg" role="status"></p>
   <div id="mind-key">
     <label><span data-t="mind.provider"></span><select id="mind-who"></select></label>
     <div id="mind-other" hidden><label><span data-t="mind.url"></span><input id="mind-url" type="url" placeholder="https://…/v1" spellcheck="false"></label>
@@ -28,7 +28,6 @@ addHtml(document.body, `
     <p id="mind-kept" data-t="mind.kept"></p><details id="mind-keep"><summary data-t="mind.keep"></summary><p class="note" data-t="mind.keepHow"></p>
       <button type="button" id="mind-passkey" data-t="mind.passkey"></button><label><span data-t="mind.phraseNew"></span><input id="mind-new-phrase" type="password" autocomplete="off"></label><button type="button" id="mind-by-phrase" data-t="mind.byPhrase"></button></details>
     <button type="button" id="mind-forget" data-t="mind.forget"></button></div>
-  <p id="mind-msg" role="status"></p>
   <p class="note" data-t="mind.privacy"></p>
   <button type="button" id="mind-close" data-t="mind.close"></button>
 </form></dialog>`);
@@ -58,7 +57,7 @@ $('mind-form').onsubmit = async e => {
 };
 async function connected(models, wanted, name, tail) {
   model.replaceChildren(...models.map(m => new Option(m, m))); if (wanted && models.includes(wanted)) model.value = wanted;
-  Object.assign(link, { ready: true, name, tail, tokens: 0 }); await choose(); tell('mind.ready'); show(); changed();
+  Object.assign(link, { ready: true, name, tail, tokens: 0 }); await choose(); $('mind-keep').open = true; tell(kept ? 'mind.ready' : 'mind.readyOnce'); show(); changed();
 }
 
 /* Garder la clé, chiffrée, et la rouvrir */
