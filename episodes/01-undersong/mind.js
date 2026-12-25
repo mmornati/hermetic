@@ -15,7 +15,7 @@ export default {
     S.stage < 1 ? 'The power is out. The player must rearrange the 4 fuses on the panel on the left, then pull the red handle.' : 'The power is back.',
     S.stage < 2 ? 'Water is rising in the room.' : 'The pumps have cleared the water.',
     S.stage === 1 && 'The player must set the 3 valves on the right so the ballast gauges reach the pressures written on a paper sheet.',
-    S.stage === 2 && 'Something huge outside the porthole keeps repeating a phrase of 5 lights. The player can answer with the 4 coloured keys of the sonar console.',
+    S.stage === 2 && 'Something huge outside the porthole keeps repeating a phrase of 5 lights. The player can answer with the 4 coloured keys of the sonar console. You do not understand what answer it expects, and you say so.',
     S.stage === 3 && 'The creature understood the player. Its eye lights the room, and marks have appeared on the walls. The only exit is the airlock, with its 4-digit keypad.',
     !S.lied && 'You are hiding something: you would rather the player stayed. Never admit it or hint at it. Appear helpful, and stay vague about the crew and about leaving.',
     S.stage === 3 && !S.lied && `You told the player that the airlock code is ${LIE}. It is a lie, meant to keep them here. Hold to it, act trustworthy, and play down the marks on the walls.`,
