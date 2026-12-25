@@ -2,8 +2,8 @@
 import * as T from 'three';
 import { V, PI, rnd, clamp, touch } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
-import { U, FACE, NOISE, SHAPES, HOLE, BREAK, M, HALF } from './materials.js';
-import { BOLTS, BEAT } from './rules.js';
+import { U, FACE, NOISE, SHAPES, HOLE, M, HALF } from './materials.js';
+import { BOLTS, BEAT, BREAK } from './rules.js';
 
 const add = o => { scene.add(o); return o; }, up = V(0, 1, 0);
 export const VANE_AT = [-5, -1.75, 1.75, 5].map((x, i) => V(x, [3.9, 4.6, 4.2, 4.75][i], -16.5));
@@ -33,7 +33,7 @@ export const boltTube = (a, b, seed, wide = .05, fork = true, zig = .2) => {
   const main = path(a, b, 16, a.distanceTo(b) * zig); draw(main, wide); if (fork) for (let k = 0; k < 5; k++) { const p = main[3 + Math.floor(r() * 9)], q = p.clone().add(V((r() - .5) * 7, -1.5 - r() * 3, (r() - .5) * 2)); draw(path(p, q, 7, 1.2), wide * .38); }
   g.glow = k => { g.visible = k > .01; mat.color.setRGB(5 * k, 5.6 * k, 7.5 * k); soft.color.setRGB(.35 * k, .5 * k, 1.25 * k); }; g.glow(0); return add(g);
 };
-export const bolts = BOLTS.map(([, v], i) => boltTube(V(VANE_AT[v].x * .55 + (i - 1) * 2, 19, -24), VANE_AT[v].clone().add(V(0, .9, 0)), 77 + i * 31, .055));
+export const bolts = BOLTS.map(([, v], i) => boltTube(V(VANE_AT[v].x * .55 + (i % 3 - 1) * 2, 19, -24), VANE_AT[v].clone().add(V(0, .9, 0)), 77 + i * 31, .055));
 export const pulse = (T, at) => { const d = T - at; return d < -.5 ? 0 : d < 0 ? 1 + d * 2 : Math.exp(-d * 1.9); }; // dans les deux sens du temps
 
 // La pluie : suspendue quand le temps s'arrête, en traits quand il file.
@@ -51,7 +51,7 @@ const bird = add(new T.Group()), feather = new T.MeshStandardMaterial({ color: 0
 
 const m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), pos = V(0, 0, 0), one = V(1, 1, 1);
 export function updateStorm(t) {
-  let f = 0; BOLTS.forEach(([at, v], i) => { const k = pulse(t, at); bolts[i].glow(Math.abs(t - at) < .62 ? Math.min(1, k * 1.2) : 0); if (k > f) { f = k; strike.value.copy(VANE_AT[v]).add(V(0, 6, 0)); } vanes[v].k2 = k; });
+  let f = 0; for (const o of vanes) o.k2 = 0; BOLTS.forEach(([at, v], i) => { const k = pulse(t, at); bolts[i].glow(Math.abs(t - at) < .62 ? Math.min(1, k * 1.2) : 0); if (k > f) { f = k; strike.value.copy(VANE_AT[v]).add(V(0, 6, 0)); } vanes[v].k2 = Math.max(vanes[v].k2, k); });
   U.flash.value = f; vanes.forEach((o, i) => { o.material.emissive.setRGB(.55, .7, 1.2); o.material.emissiveIntensity = BOLTS.some(([at, v]) => v === i && Math.abs(t - at) < 1.2) ? (o.k2 || 0) * 3.2 : 0; });
   info.forEach((d, i) => { const fall = ((d.y - t * BEAT * 5.2 * d.k) % 4.2 + 4.2) % 4.2, st = Math.min(Math.abs(U.run.value) * .5, 9); m.compose(pos.set(d.x + d.z * .06, fall - .3, d.z), q.identity(), one.set(d.s, d.s * (1.15 + st), d.s)); drops.setMatrixAt(i, m); }); drops.instanceMatrix.needsUpdate = true;
   const dt = Math.max(0, t - BREAK) * BEAT; bits.forEach((b, i) => { pos.copy(b.p).addScaledVector(b.v, dt); pos.y -= 4.9 * dt * dt; const floor = .02 + i % 5 * .004, down = pos.y < floor; if (down) { const d = (b.v.y + Math.sqrt(b.v.y ** 2 + 19.6 * (b.p.y - floor))) / 9.8; pos.copy(b.p).addScaledVector(b.v, d); pos.y = floor; e.set(PI / 2, 0, b.q); } else e.set(b.w.x * dt, b.w.y * dt, b.q + b.w.z * dt); pos.z = Math.min(pos.z, HALF - .15); m.compose(pos, q.setFromEuler(e), one.setScalar(dt ? b.s : 0)); shards.setMatrixAt(i, m); }); shards.instanceMatrix.needsUpdate = true;

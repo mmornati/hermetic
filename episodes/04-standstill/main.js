@@ -32,7 +32,7 @@ const down = [boltTube(V(HALF - .28, TOP, .75), V(HALF - .28, .02, .75), 9, .02,
 mergeStatic(M, [...wheels.map(w => w[0].parent).filter(p => p !== scene), ...hands, bell, clapper, pendulum, ...weights, jack, lantern, door, key, ...lock, lid, ...marked, lever, ...links]);
 setup({
   home: HOME, stations: ST,
-  onKey(st, k) { const i = k - 1; if (st === 'key' && k === 'l') act('grab'); else if (st === 'sky' && /^[1-3]$/.test(k)) act('sign', i); else if (st === 'gears' && k === 'l') act('engage'); else if (st === 'wires' && /^[1-3]$/.test(k)) act('wire', i); }
+  onKey(st, k) { const i = k - 1; if (st === 'key' && k === 'l') act('grab'); else if (st === 'sky' && /^[1-3]$/.test(k)) act('sign', i); else if (st === 'gears' && k === 'l') act('engage'); else if (st === 'gears' && /^[1-3]$/.test(k)) act('hold', i); else if (st === 'wires' && /^[1-3]$/.test(k)) act('wire', i); }
 });
 setupHud({ papers, spots: [['key', V(-1.45, 2.35, -1.75)], ['sky', V(.1, 1.3, FACE.z + .5)], ['gears', V(-HALF + .3, 2.5, .55)], ['wires', V(HALF - .3, 2.75, .75)]] });
 setupMind(mind); setupClock();
@@ -42,7 +42,9 @@ const turnTo = (from, st) => { if (S.focus !== from) return; leave(); const p = 
 let warned = false;
 function change(s, prev, ev) {
   show(s); showClock(); W.talk = 1;
-  if (ev === 'beat') { W.talk = 0; if (S.stage < 4) sound.tick(s.t % 2); const [a, b] = [Math.min(prev.t, s.t), Math.max(prev.t, s.t)]; if (rules.BOLTS.some(([at]) => at >= a && at <= b && at !== prev.t)) sound.crack(); if (!warned && s.t >= 28 && s.stage < 3) { warned = true; hush(); say('near'); } }
+  if (ev === 'loose') { hush(); say('loose'); sound.clunk(); }
+  if (ev === 'hold' || ev === 'free') { sound.click(); hush(); say(ev); }
+  if (ev === 'beat' || ev === 'loose') { W.talk = 0; if (S.stage < 4) sound.tick(s.t % 2); const [a, b] = [Math.min(prev.t, s.t), Math.max(prev.t, s.t)]; if (rules.BOLTS.some(([at]) => at >= a && at <= b && at !== prev.t)) sound.crack(); if (!warned && s.t >= 28 && s.stage < 3) { warned = true; hush(); say('near'); } }
   if (ev === 'high' || ev === 'gone') { sound.step(); hush(); say(ev); }
   if (ev === 'key') { sound.chime(3); sound.click(); say('key'); later(1.2, () => turnTo('key', 'sky')); }
   if (ev === 'sign') { const i = s.lock.findIndex((v, i) => v !== prev.lock[i]); lock[i].kick = 1; sound.click(); }

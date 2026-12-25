@@ -53,15 +53,15 @@
     ],
     [
       "Ouvrir le coffre",
-      "Trois éclairs, trois girouettes, dans l'ordre. Le coffre est sous le cadran."
+      "Trois éclairs, trois girouettes. L'étiquette dit lesquels. Le coffre est sous le cadran."
     ],
     [
       "Embrayer les trois roues",
-      "Elles sont à gauche. Trouve l'instant où les trois repères rouges sont en place."
+      "Elles sont à gauche. Mets les trois repères rouges en place au même battement, avec la cale."
     ],
     [
       "Préparer la tour pour minuit",
-      "Relie les trois raccords, à droite, chacun à son heure. Puis pousse le temps jusqu'à minuit."
+      "Relie les trois raccords, à droite, pour qu'ils tiennent tous à minuit. Puis pousse le temps jusque-là."
     ],
     [
       "Minuit",
@@ -70,8 +70,8 @@
   ],
   "tips": {
     "key": "Fais glisser le curseur du temps, puis touche la clé quand elle est à ta portée.",
-    "sky": "Touche un disque pour changer de girouette. Les points donnent l'ordre des éclairs.",
-    "gears": "Fais défiler le temps, puis touche le levier rouge au bon battement.",
+    "sky": "Touche un disque pour changer de girouette. Les points donnent le numéro du disque.",
+    "gears": "Touche une roue pour la caler, encore pour la libérer. Le levier rouge embraye.",
     "wires": "Touche un raccord quand son volet est ouvert. Touche-le encore pour le défaire."
   },
   "lines": {
@@ -94,8 +94,11 @@
       "*Le coffre s'ouvre. Dedans, de la graisse, un chiffon, et la notice des trois roues du mur de gauche.",
       "Les roues, à présent ? Tu sais qu'elles remettront l'horloge en marche."
     ],
-    "wheel": [
-      "*La roue ne tourne pas à la main : elle suit le temps. Seul le levier rouge, en bas à droite, peut les embrayer."
+    "hold": [
+      "*Tu glisses la cale entre les dents. À partir de ce battement, cette roue ne bouge plus."
+    ],
+    "free": [
+      "*Tu retires la cale. La roue suit de nouveau le temps."
     ],
     "slip": [
       "*Ça grince. Les repères ne sont pas tous en place à ce battement."
@@ -112,7 +115,10 @@
       "*Le volet est fermé à ce battement."
     ],
     "spark": [
-      "*Une étincelle te repousse. Le raccord d'en dessous n'est pas encore posé à cet instant."
+      "*Une étincelle te repousse. Le raccord d'en dessous ne tient pas à cet instant."
+    ],
+    "loose": [
+      "*Un raccord se desserre. Il a tenu ce qu'il pouvait."
     ],
     "wired": [
       "*Du ciel à la terre, le câble ne fait plus qu'un.",
@@ -135,28 +141,28 @@
       "Elle passe à portée de main au battement 9. Arrête-toi là, puis touche la clé."
     ],
     [
-      "Regarde par le cadran pendant que tu fais défiler le temps. Trois éclairs frappent les toits.",
-      "Chaque éclair touche une girouette et l'allume. Note laquelle, et à quel moment.",
-      "Les éclairs tombent aux battements 5, 13 et 24.",
-      "Dans l'ordre : la lune, le bateau, le coq."
+      "La foudre tombe six fois. Relis l'étiquette : elle parle de la clé, de la vitre, puis du temps qui sépare deux éclairs.",
+      "La clé tombe après le battement 8. La vitre casse juste après le battement 23.",
+      "Les trois bons éclairs tombent aux battements 6, 24 et 15, dans l'ordre des disques.",
+      "Dans l'ordre des disques : la lune, le coq, l'étoile."
     ],
     [
-      "La notice dit où doit pointer le repère de chaque roue. Les trois en même temps.",
-      "Commence par la grande roue : elle n'est en place qu'aux battements 5, 11, 17, 23 et 29.",
-      "Parmi ces instants, un seul convient à la petite et à la moyenne.",
-      "C'est au battement 17. Arrête-toi là, puis touche le levier rouge."
+      "Les trois repères ne sont jamais en place ensemble tout seuls. La cale retient une roue à partir du battement où tu la poses, et tu peux ensuite avancer.",
+      "Note les battements où chaque roue est en place. Deux d'entre elles ne s'accordent jamais : la cale est pour l'une de ces deux.",
+      "La grande est en place aux battements 3, 9, 15, 21 et 27. Les deux autres s'accordent une seule fois.",
+      "Cale la grande au battement 15, avance au battement 16, puis touche le levier rouge."
     ],
     [
-      "La lettre donne l'ordre : le raccord 1, puis le 2, puis le 3. Chacun à un battement plus tardif que le précédent.",
-      "Fais défiler le temps et note quand chaque volet s'ouvre. Chacun s'ouvre deux fois.",
-      "Ne prends pas l'ouverture tardive du raccord 1 : il ne resterait plus de temps pour les autres.",
-      "Raccord 1 entre 9 et 11, raccord 2 entre 18 et 20, raccord 3 entre 22 et 24. Puis pousse le temps jusqu'à minuit."
+      "Pars de la fin. Pour chaque raccord, compte depuis minuit : quand faut-il le poser, au plus tôt, pour qu'il tienne encore ?",
+      "Le raccord 1 doit être posé à partir du battement 17, le 2 à partir du 22, le 3 à partir du 25.",
+      "Fais défiler ces derniers battements, note quand les volets s'ouvrent, et garde l'ordre : 1, 2, puis 3.",
+      "Raccord 1 entre 17 et 18, raccord 2 entre 23 et 24, raccord 3 entre 26 et 27. Puis pousse le temps jusqu'à minuit."
     ]
   ],
   "docs": [
     "<h3>Mode d'emploi du temps</h3><p>L'horloge bat deux fois par seconde. Le curseur te donne les trente derniers battements avant minuit, dans les deux sens.</p><p>Tout y obéit dans la tour, sauf toi et le Jacquemart.</p><p class=\"gap\">La clé du coffre pendait à un clou, sur la poutre. Elle est tombée. Avant, elle est trop haut. Après, elle est sous la grille. Entre les deux, il y a un battement. <i>Agathe, horlogère</i></p>",
-    "<h3>Le coffre</h3><p>Avant minuit, la foudre tombe trois fois sur les toits d'en face. Chaque fois, elle choisit une girouette.</p><p>Un disque par éclair, <b>du premier au dernier</b>.</p><p class=\"gap\">Personne ne peut retenir cela en un quart de seconde. Sauf si on arrête le quart de seconde. <i>A.</i></p>",
-    "<h3>Embrayage des trois roues</h3><p>Le levier ne prend que si les trois repères rouges sont en place <b>au même battement</b>.</p><table><tr><th>Roue</th><th>Repère</th></tr><tr><td>La petite</td><td>en haut</td></tr><tr><td>La grande</td><td>à droite</td></tr><tr><td>La moyenne</td><td>en bas</td></tr></table><p class=\"gap\">Elles ne tournent ni à la même vitesse, ni toutes dans le même sens. Les traits clairs, autour, marquent les quarts de tour.</p>",
-    "<h3>À qui sera là à minuit</h3><p>À minuit juste, la foudre frappera la tour. Le câble du paratonnerre est coupé en trois endroits. S'il ne tient pas, c'est la cloche qui tombera.</p><p><b>Commence par la terre.</b> Le raccord 1, puis le 2, puis le 3, chacun à un battement plus tardif que le précédent.</p><p>Un volet protège chaque raccord. Il s'ouvre par moments.</p><p class=\"gap\">Ce que tu poses à un battement tient pour tous ceux qui suivent, jamais pour ceux d'avant. Quand les trois tiennent, n'aie pas peur de minuit. <i>Agathe</i></p>"
+    "<h3>Le coffre</h3><p>Avant minuit, la foudre tombe six fois sur les toits d'en face. Trois éclairs seulement ouvrent ce coffre.</p><p><b>Premier disque.</b> Le dernier éclair que la clé a vu depuis son clou.</p><p><b>Deuxième disque.</b> Le premier éclair entré sans passer par la vitre.</p><p><b>Troisième disque.</b> Celui qui tombe exactement à mi-chemin entre ces deux-là.</p><p class=\"gap\">Compte les battements. C'est à cela qu'ils servent. <i>A.</i></p>",
+    "<h3>Embrayage des trois roues</h3><p>Le levier ne prend que si les trois repères rouges sont en place <b>au même battement</b>.</p><table><tr><th>Roue</th><th>Repère</th></tr><tr><td>La petite</td><td>en haut</td></tr><tr><td>La grande</td><td>à droite</td></tr><tr><td>La moyenne</td><td>en bas</td></tr></table><p class=\"gap\">Elles ne tournent ni à la même vitesse, ni toutes dans le même sens, et je ne les ai jamais vues d'accord. J'ai donc taillé une cale. Une seule : elle retient une roue à partir du battement où on la pose, jamais avant.</p>",
+    "<h3>À qui sera là à minuit</h3><p>À minuit juste, au battement 30, la foudre frappera la tour. Le câble du paratonnerre est coupé en trois endroits. S'il ne tient pas, c'est la cloche qui tombera.</p><p><b>Commence par la terre.</b> Le raccord 1, puis le 2, puis le 3, chacun à un battement plus tardif que le précédent, et tant que celui d'en dessous tient. Un volet protège chaque raccord.</p><p>L'orage secoue tout, et les raccords se desserrent :</p><table><tr><th>Raccord</th><th>Tient</th></tr><tr><td>1</td><td>13 battements</td></tr><tr><td>2</td><td>8 battements</td></tr><tr><td>3</td><td>5 battements</td></tr></table><p class=\"gap\">Un raccord posé au battement 3 et qui tient 4 battements tient encore au 7, plus au 8. Quand les trois tiennent jusqu'au bout, n'aie pas peur de minuit. <i>Agathe</i></p>"
   ]
 }

@@ -53,15 +53,15 @@
     ],
     [
       "Open the chest",
-      "Three bolts of lightning, three weathervanes, in order. The chest is under the clock face."
+      "Three bolts, three weathervanes. The label says which. The chest is under the clock face."
     ],
     [
       "Engage the three wheels",
-      "They are on the left. Find the moment when all three red marks are in place."
+      "They are on the left. Get all three red marks in place on the same beat, using the wedge."
     ],
     [
       "Make the tower ready for midnight",
-      "Join the three couplings, on the right, each at its own time. Then push time to midnight."
+      "Join the three couplings, on the right, so that they all hold at midnight. Then push time that far."
     ],
     [
       "Midnight",
@@ -70,8 +70,8 @@
   ],
   "tips": {
     "key": "Drag the time slider, then touch the key when it is within reach.",
-    "sky": "Touch a disc to change the weathervane. The dots give the order of the lightning.",
-    "gears": "Run time back and forth, then touch the red lever on the right beat.",
+    "sky": "Touch a disc to change the weathervane. The dots give the number of the disc.",
+    "gears": "Touch a wheel to wedge it, again to free it. The red lever engages them.",
     "wires": "Touch a coupling while its shutter is open. Touch it again to undo it."
   },
   "lines": {
@@ -94,8 +94,11 @@
       "*The chest opens. Inside: grease, a rag, and the instructions for the three wheels on the left wall.",
       "The wheels, now? You know they will set the clock going again."
     ],
-    "wheel": [
-      "*The wheel will not turn by hand: it follows time. Only the red lever, bottom right, can engage them."
+    "hold": [
+      "*You slide the wedge between the teeth. From this beat on, the wheel stays put."
+    ],
+    "free": [
+      "*You pull the wedge out. The wheel follows time again."
     ],
     "slip": [
       "*It grinds. The marks are not all in place on this beat."
@@ -112,7 +115,10 @@
       "*The shutter is closed on this beat."
     ],
     "spark": [
-      "*A spark pushes you back. The coupling below is not in place yet at this moment."
+      "*A spark pushes you back. The coupling below does not hold at this moment."
+    ],
+    "loose": [
+      "*A coupling works loose. It held for as long as it could."
     ],
     "wired": [
       "*From sky to ground, the cable is whole again.",
@@ -135,28 +141,28 @@
       "It comes within reach on beat 9. Stop there, then touch the key."
     ],
     [
-      "Look through the clock face while you run time. Three bolts strike the rooftops.",
-      "Each bolt hits a weathervane and lights it up. Write down which one, and when.",
-      "The bolts strike on beats 5, 13 and 24.",
-      "In order: the moon, the boat, the rooster."
+      "Lightning strikes six times. Read the label again: it speaks of the key, of the glass, then of the time between two bolts.",
+      "The key falls after beat 8. The glass breaks just after beat 23.",
+      "The three right bolts strike on beats 6, 24 and 15, in the order of the discs.",
+      "In the order of the discs: the moon, the rooster, the star."
     ],
     [
-      "The instructions say where each wheel's mark must point. All three at the same time.",
-      "Start with the large wheel: it is in place only on beats 5, 11, 17, 23 and 29.",
-      "Of those moments, only one suits the small wheel and the medium one.",
-      "It is beat 17. Stop there, then touch the red lever."
+      "The three marks are never in place together on their own. The wedge holds a wheel from the beat you place it, and you can then move on.",
+      "Write down the beats when each wheel is in place. Two of them never agree: the wedge is for one of those two.",
+      "The large one is in place on beats 3, 9, 15, 21 and 27. The other two agree only once.",
+      "Wedge the large one on beat 15, move on to beat 16, then touch the red lever."
     ],
     [
-      "The letter gives the order: coupling 1, then 2, then 3. Each on a later beat than the one before.",
-      "Run time and write down when each shutter opens. Each one opens twice.",
-      "Do not use the late opening of coupling 1: there would be no time left for the others.",
-      "Coupling 1 between 9 and 11, coupling 2 between 18 and 20, coupling 3 between 22 and 24. Then push time to midnight."
+      "Start from the end. For each coupling, count back from midnight: what is the earliest beat from which it would still hold?",
+      "Coupling 1 must be placed from beat 17 on, coupling 2 from 22, coupling 3 from 25.",
+      "Run through those last beats, write down when the shutters open, and keep the order: 1, 2, then 3.",
+      "Coupling 1 between 17 and 18, coupling 2 between 23 and 24, coupling 3 between 26 and 27. Then push time to midnight."
     ]
   ],
   "docs": [
     "<h3>How to use time</h3><p>The clock beats twice a second. The slider gives you the last thirty beats before midnight, both ways.</p><p>Everything in the tower obeys it, except you and Jack.</p><p class=\"gap\">The key to the chest was hanging from a nail on the beam. It fell. Before that, it is too high. After, it is under the grate. In between, there is one beat. <i>Agatha, clockmaker</i></p>",
-    "<h3>The chest</h3><p>Before midnight, lightning strikes the rooftops across the way three times. Each time, it picks a weathervane.</p><p>One disc per bolt, <b>from first to last</b>.</p><p class=\"gap\">No one can memorise that in a quarter of a second. Unless you stop the quarter of a second. <i>A.</i></p>",
-    "<h3>Engaging the three wheels</h3><p>The lever only takes hold if all three red marks are in place <b>on the same beat</b>.</p><table><tr><th>Wheel</th><th>Mark</th></tr><tr><td>The small one</td><td>at the top</td></tr><tr><td>The large one</td><td>on the right</td></tr><tr><td>The medium one</td><td>at the bottom</td></tr></table><p class=\"gap\">They do not turn at the same speed, nor all in the same direction. The pale ticks around them mark the quarter turns.</p>",
-    "<h3>To whoever is here at midnight</h3><p>At midnight exactly, lightning will strike the tower. The lightning rod's cable is cut in three places. If it does not hold, the bell will fall.</p><p><b>Start from the ground.</b> Coupling 1, then 2, then 3, each on a later beat than the one before.</p><p>A shutter protects each coupling. It opens now and then.</p><p class=\"gap\">What you fit on one beat holds for every beat after it, never for those before. When all three hold, do not be afraid of midnight. <i>Agatha</i></p>"
+    "<h3>The chest</h3><p>Before midnight, lightning strikes the rooftops across the way six times. Only three of those bolts open this chest.</p><p><b>First disc.</b> The last bolt the key saw from its nail.</p><p><b>Second disc.</b> The first bolt to come in without going through the glass.</p><p><b>Third disc.</b> The one that strikes exactly halfway between those two.</p><p class=\"gap\">Count the beats. That is what they are for. <i>A.</i></p>",
+    "<h3>Engaging the three wheels</h3><p>The lever only takes hold if all three red marks are in place <b>on the same beat</b>.</p><table><tr><th>Wheel</th><th>Mark</th></tr><tr><td>The small one</td><td>at the top</td></tr><tr><td>The large one</td><td>on the right</td></tr><tr><td>The medium one</td><td>at the bottom</td></tr></table><p class=\"gap\">They do not turn at the same speed, nor all in the same direction, and I have never seen them agree. So I cut a wedge. Just one: it holds a wheel from the beat you place it, never before.</p>",
+    "<h3>To whoever is here at midnight</h3><p>At midnight exactly, on beat 30, lightning will strike the tower. The cable of the lightning rod is cut in three places. If it does not hold, the bell will come down.</p><p><b>Start from the ground.</b> Coupling 1, then 2, then 3, each on a later beat than the one before, and while the one below still holds. A shutter protects each coupling.</p><p>The storm shakes everything, and the couplings work loose:</p><table><tr><th>Coupling</th><th>Holds</th></tr><tr><td>1</td><td>13 beats</td></tr><tr><td>2</td><td>8 beats</td></tr><tr><td>3</td><td>5 beats</td></tr></table><p class=\"gap\">A coupling placed on beat 3 that holds for 4 beats still holds on 7, not on 8. Once all three hold to the end, do not be afraid of midnight. <i>Agatha</i></p>"
   ]
 }
