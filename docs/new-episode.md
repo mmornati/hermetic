@@ -21,6 +21,7 @@ La police Saira fournie couvre l'alphabet latin. Pour un autre alphabet, il faut
 Le joueur peut relier son propre modèle et parler avec l'IA de l'épisode. Un épisode n'écrit que `mind.js`, puis appelle `setupMind(mind)` après `setupHud()`. Le modèle bavarde, le code juge : une réponse ne change jamais la partie.
 
 - `persona` : qui elle est, en anglais. Le moteur ajoute la langue du joueur, les règles communes et les indices déjà donnés.
+- `voice` : des clés de `lines`, données au modèle comme exemples de ton. Elles fixent aussi le tutoiement et le genre dans chaque langue.
 - `scene()` : ce qu'elle perçoit maintenant, une phrase par ligne. N'y mets jamais une solution, ni une donnée qui permet de la calculer.
 - `secrets()` : la solution de chaque étape, dans l'ordre. Une réponse qui en contient une est remplacée par une réplique écrite.
 

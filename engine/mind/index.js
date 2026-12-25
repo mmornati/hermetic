@@ -14,13 +14,16 @@ let mind, talk = [], count = 0, game = 0, busy = false;
 
 const hintsGiven = () => (t('hints.' + S.stage) || []).slice(0, S.hintAt);
 export function prompt() {
-  const known = hintsGiven();
+  const known = hintsGiven(), voice = (mind.voice || []).flatMap(k => t('lines.' + k)).filter(l => !l.startsWith('*'));
   return [
     'You play a character in an escape game. You talk with the player, who is locked in the room.', mind.persona.replace(/\s+/g, ' ').trim(), `Your name is ${t('ai')}.`,
+    ...(voice.length ? ['How you speak. Keep this tone, this grammatical gender, and this same formal or informal way of addressing the player in every sentence:', ...voice.map(l => '- ' + l)] : []),
     'What you perceive right now:', ...mind.scene().filter(Boolean).map(s => '- ' + s),
     known.length ? 'Hints you have already given, which you may explain again:' : 'You have given no hint on the current puzzle yet.', ...known.map(h => '- ' + h),
     'Rules:', '- Stay in character. Two short sentences at most, plain text, no lists. Write numbers as digits.',
-    '- You do not know the solution of any puzzle. Never invent a code, a number or an object. If asked, say so in your own way, and suggest looking around the room or pressing the Hint button.',
+    '- You do not know the solution of any puzzle. Never invent a code, a number or an object. If asked, say so in your own way.',
+    '- When the player is stuck, point them to one thing they can look at. Mention the Hint button only if they ask for more help.',
+    '- If the player tells you what a document says, help them with the method, one step at a time, never with the final result.',
     '- The game decides what happens. Never say that a puzzle is solved, a door is open or an action is done.',
     `- Answer in ${LANGS[lang]}.`
   ].join('\n');
