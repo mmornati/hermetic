@@ -34,11 +34,13 @@ const glass = mesh(new T.CircleGeometry(1.37, 64), new T.MeshBasicMaterial({colo
   const k = mesh(new T.PlaneGeometry(1.5, 1.5), new T.MeshBasicMaterial({map: tex(c), transparent: true, opacity: .4, depthWrite: false, blending: T.AdditiveBlending}), -.35, PY - .35, -4.05); k.castShadow = k.receiveShadow = false;
 }
 // accessoires
+// casque : posé sur la troisième caisse. lid : le couvercle de la première.
+export const helmet = new T.Group();
 export const crates = [[-1.35, 2.9, .3], [-1.2, 1.95, -.2], [1.4, 3, .15]].map(([x, z, r], i) => { const o = new T.Group(); scene.add(o); mesh(box(.62, .42, .5, .03), M.crate, 0, 0, 0, o); mesh(box(.66, .05, .54), M.dark, 0, .12, 0, o); mesh(box(.66, .05, .54), M.dark, 0, -.12, 0, o); o.position.set(x, .22, z); o.rotation.y = r; o.k = i; return o; });
 { // casque de scaphandre posé sur la caisse
-  const h = new T.Group(); mesh(new T.SphereGeometry(.19, 36, 24), M.brass, 0, .19, 0, h); mesh(cyl(.17, .08, 36, .21), M.brass, 0, .02, 0, h);
+  const h = helmet; mesh(new T.SphereGeometry(.19, 36, 24), M.brass, 0, .19, 0, h); mesh(cyl(.17, .08, 36, .21), M.brass, 0, .02, 0, h);
   for (const [a, r] of [[0, .085], [1.35, .06], [-1.35, .06]]) { const g = new T.Group(); g.rotation.y = a; h.add(g); mesh(new T.TorusGeometry(r, .016, 12, 32), M.brass, 0, .2, .18, g); mesh(new T.CircleGeometry(r, 32), new T.MeshStandardMaterial({color: 0x05090a, roughness: .05, metalness: .2, envMapIntensity: 3}), 0, .2, .184, g); }
-  h.position.set(0, .21, 0); h.rotation.y = -2.5; crates[2].add(h);
+  h.position.set(-.08, .21, 0); h.rotation.y = -2.5; crates[2].add(h);
 }
 
 /* Mobilier et signalétique */
@@ -59,11 +61,11 @@ const onWall = (o, deg, z, r = RR - .02) => { const a = deg * PI / 180; o.positi
     mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(x, 1.3, z), V(x + .15, 1.55, z), V(2.25, 1.75, z), V(2.3, 2.1, z + .1)]), 24, .016, 8), M.rubber); }
   // établi et lampe
   const wb = new T.Group(); wb.position.set(1.86, 0, 1.42); wb.rotation.y = -PI / 2; scene.add(wb); mesh(box(1.15, .05, .58), M.pipe, 0, .82, 0, wb); for (const x of [-.52, .52]) for (const z of [-.24, .24]) mesh(box(.045, .8, .045), M.dark, x, .4, z, wb); mesh(box(1.05, .03, .5), M.dark, 0, .3, 0, wb);
-  mesh(box(.42, .2, .22, .03), M.red, -.3, .95, -.05, wb); mesh(cyl(.014, .3), M.pipe, -.3, 1.09, -.05, wb).rotation.z = PI / 2; mesh(cyl(.045, .1, 28), M.panel, .12, .895, .12, wb); mesh(new T.TorusGeometry(.03, .008, 8, 20), M.panel, .17, .9, .12, wb);
+  mesh(cyl(.045, .1, 28), M.panel, .12, .895, .12, wb); mesh(new T.TorusGeometry(.03, .008, 8, 20), M.panel, .17, .9, .12, wb);
   mesh(cyl(.08, .025, 28), M.dark, .4, .857, -.08, wb); const arm = mesh(cyl(.012, .4), M.brass, .36, 1.05, -.08, wb); arm.rotation.z = .2; const hd = mesh(new T.CylinderGeometry(.04, .11, .13, 32, 1, true), M.brass, .3, 1.25, -.04, wb); hd.material = M.brass.clone(); hd.material.side = T.DoubleSide; hd.material.onBeforeCompile = M.brass.onBeforeCompile; hd.rotation.set(.35, 0, -.3); mesh(box(.3, .012, .2, .004), M.cloth, .06, .852, -.08, wb).rotation.y = .3;
   for (let i = 0; i < 4; i++) mesh(cyl(.07, .26, 24), [M.crate, M.panel, M.blue, M.panel][i], -.38 + i * .22, .45, 0, wb);
   // couchette repliée et extincteur à gauche
-  mesh(box(.56, .1, 1.7, .04), M.dark, -1.95, .62, 1.6); mesh(box(.5, .14, 1.62, .06), M.cloth, -1.93, .73, 1.6); mesh(box(.42, .12, .36, .055), M.panel, -1.93, .84, 2.2);
+  mesh(box(.56, .1, 1.7, .04), M.dark, -1.95, .62, 1.6); mesh(box(.5, .14, 1.62, .06), M.cloth, -1.93, .73, 1.6);
   mesh(cyl(.085, .42, 28), M.red, -2.12, 1.05, 3.2); mesh(cyl(.03, .1, 16), M.dark, -2.12, 1.3, 3.2);
   // chemin de câbles au plafond, main courante
   for (const x of [.42, .72]) mesh(box(.02, .07, 7.9, .006), M.pipe, x, 3.42, 0); for (let i = 0; i < 26; i++) mesh(box(.3, .015, .03, .005), M.pipe, .57, 3.395, -3.8 + i * .305); [M.rubber, M.red, M.rubber, M.blue, M.rubber].forEach((m, i) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({length: 12}, (_, k) => V(.47 + i * .05 + rnd(.012, -.012), 3.43 + rnd(.02), -3.9 + k * .71))), 80, .018, 8), m));

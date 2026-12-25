@@ -3,7 +3,7 @@ import * as T from 'three';
 import { V, PI, rnd } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
 import { U, NOISE } from './materials.js';
-import { COL } from './state.js';
+import { COL } from './world.js';
 
 const FOG = 'vec3 fogc(vec3 d){return mix(vec3(.0008,.007,.012),vec3(.005,.055,.078),smoothstep(-.35,.55,d.y));}';
 const sm = (o) => new T.ShaderMaterial({uniforms: {t: U.t, ...o.u}, vertexShader: o.v, fragmentShader: FOG + o.f, side: o.s || T.FrontSide, transparent: !!o.a, depthWrite: !o.a});

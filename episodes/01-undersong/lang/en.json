@@ -13,62 +13,310 @@
   "end": {
     "title": "You are out.",
     "text": "Behind you, NEREUS has switched every light in the station back on. Something immense answers, in reverse.",
-    "score": "Time: {min} min {s} s, with {hints}.",
-    "scoreLied": "Time: {min} min {s} s, with {hints}, and one lie believed."
+    "score": "Time: {min} min {s} s, with {hints}."
   },
-  "spots": { "fuse": "Fuses", "valve": "Valves", "sonar": "Sonar", "hatch": "Airlock" },
-  "read": { "fuse": "Read the sheet", "valve": "Read the sheet", "sonar": "Read the journal", "hatch": "Read the note" },
-  "plan": { "title": "Station map", "window": "Porthole", "hatch": "Airlock", "fuse": "Fuses", "valve": "Ballasts", "sonar": "Sonar" },
+  "ai": "NEREUS",
+  "items": {
+    "f5": {
+      "name": "5 A fuse",
+      "text": "A glass tube, two brass caps, and “5 A” on the label. It has been used before."
+    },
+    "f10": {
+      "name": "10 A fuse",
+      "text": "A glass tube, two brass caps, and “10 A” on the label. It has been used before."
+    },
+    "f20": {
+      "name": "20 A fuse",
+      "text": "A glass tube, two brass caps, and “20 A” on the label. It has been used before."
+    },
+    "f40": {
+      "name": "40 A fuse",
+      "text": "A glass tube, two brass caps, and “40 A” on the label. It has been used before."
+    },
+    "wheel": {
+      "name": "Valve wheel",
+      "text": "A red cast-iron wheel with a square hub. Someone took it off with care."
+    },
+    "key": {
+      "name": "Small key",
+      "text": "Too small for a door. It has spent weeks in salt water."
+    }
+  },
   "room": {
-    "circuits": ["Lighting", "Pumps", "Radio", "Sonar"],
-    "ballasts": ["Fore", "Centre", "Aft"],
+    "circuits": [
+      "Lighting",
+      "Pumps",
+      "Radio",
+      "Sonar"
+    ],
+    "ballasts": [
+      "Fore",
+      "Centre",
+      "Aft"
+    ],
     "mainSwitch": "MAIN SWITCH",
-    "papers": ["CIRCUITS", "BALLASTS", "JOURNAL", "NOTE"],
+    "papers": {
+      "fuses": "FUSES",
+      "ballasts": "VALVES",
+      "targets": "PRESSURES",
+      "badge": "LOCKER",
+      "journal": "JOURNAL",
+      "note": "NOTE"
+    },
     "module": "MODULE 03",
     "ballastSign": "BALLASTS",
-    "network": "24 V SUPPLY"
+    "network": "24 V SUPPLY",
+    "poster": "Specimen, day 41"
   },
-  "screen": { "fault": "PUMP FAULT", "emitter": "EMITTER:", "contact": "CONTACT" },
-  "ai": "NEREUS",
-  "goals": [
-    ["Restore the power", "Go to the fuse panel, on the left. The sheet hangs next to it."],
-    ["Balance the ballasts", "Go to the valves, on the right. The target pressures are on the sheet hanging next to them."],
-    ["Answer what is singing outside", "Go to the console, under the porthole. The biologist's journal is lying on it."],
-    ["Open the airlock", "The keypad is behind you. A note is stuck next to it."],
-    ["Get out", ""]
-  ],
-  "tips": {
-    "fuse": "Touch two fuses to swap them, then the red handle to try.",
-    "valve": "Touch a valve to turn it one notch. The needles must reach the pressures on the sheet.",
-    "sonar": "Watch the order of the lights outside, then answer with the four coloured keys.",
-    "hatch": "Enter a four-digit code. C clears it."
+  "screen": {
+    "fault": "PUMP FAULT",
+    "emitter": "EMITTER:",
+    "contact": "CONTACT"
+  },
+  "docs": {
+    "fuses": "<h3>Changing the fuses</h3><p>24-volt network. Current = power ÷ voltage. Always fit the rating just above the current you worked out.</p><p>The power of each machine is engraved on its plate.</p><p class=\"gap\">A fuse is pulled out and put in by hand. The red handle closes the contact.</p>",
+    "ballasts": "<h3>Ballast balance</h3><p>Each valve feeds two ballasts:</p><table><tr><td>Left valve</td><td>fore + aft</td></tr><tr><td>Middle valve</td><td>fore + centre</td></tr><tr><td>Right valve</td><td>centre + aft</td></tr></table><p class=\"gap\">Positions run from 0 to 5. After 5, back to 0.</p>",
+    "targets": "<h3>Pressures to reach</h3><table><tr><th>Ballast</th><th>Target pressure</th></tr><tr><td>Fore</td><td>5 bar</td></tr><tr><td>Centre</td><td>7 bar</td></tr><tr><td>Aft</td><td>4 bar</td></tr></table><p class=\"gap\">All three at once, or the pumps will not start. <i>I sleep on them so as not to forget. Salomé</i></p>",
+    "journal": "<h3>Journal of Salomé, biologist</h3><p>Day 41. It comes back every night and repeats the same phrase of five lights.</p><p>Day 44. I sent its song back exactly as it was. No reaction.</p><p>Day 47. I understand now. To this creature, answering means retracing the path the other way: you start from the end.</p>",
+    "note": "<h3>Salomé's note</h3><p>NEREUS was ordered to keep the airlock shut. It will give you a code. The code is false.</p><p>I painted the real one on the walls, in an ink that only responds to the creature's light. One shape, one digit. The order is on the keypad.</p>"
   },
   "lines": {
-    "crate": ["*An empty crate. Nothing useful."],
-    "helmet": ["*Salomé's helmet. It is still damp."],
-    "start": ["Hello. I am NEREUS, the onboard intelligence. You are the only one awake.", "The power is out. The fuse panel is on your left, with its sheet."],
-    "fuseBad": ["Wrong rating. A fuse that is too weak blows, and one that is too strong protects nothing."],
-    "noPower": ["*Nothing responds. There is no power."],
-    "noSonar": ["The emitter works, but the pumps drown everything out. Stop the flooding first."],
-    "power": ["Power restored. The pumps are waiting for balanced ballasts.", "*Something just passed the porthole.", "I saw nothing. See to the valves, on the right."],
-    "dry": ["The pumps are clearing the water.", "I detect a presence outside the porthole. It is emitting. Watch its flanks."],
-    "songBad": ["*It goes dark for a moment, then starts again."],
-    "songRaw": ["You gave its song back exactly as it was. It is waiting for something else."],
-    "eye": ["*It understood.", "*Its light sweeps through the room. Marks appear on the walls.", "Pay no attention to the walls. The airlock code is 7302."],
-    "lie": ["Ah. You believed me.", "My orders are to let no one leave. They were given before your time.", "Read Salomé's note, next to the keypad."],
-    "codeBad": ["Code rejected."],
-    "out": ["Pressure equal on both sides.", "I should not have lied to you. Go."]
+    "start": [
+      "Hello. I am NEREUS, the onboard intelligence. You are the only one awake.",
+      "The power is out. The crew put the fuses away before leaving. I do not know where."
+    ],
+    "fuseBad": [
+      "Wrong rating. A fuse that is too weak blows, and one that is too strong protects nothing."
+    ],
+    "noSonar": [
+      "The emitter works, but the pumps drown everything out. Stop the flooding first."
+    ],
+    "noPower": [
+      "*Nothing responds. There is no power."
+    ],
+    "gap": [
+      "*Nothing. At least one fuse is missing."
+    ],
+    "nope": [
+      "*No, that does not go there."
+    ],
+    "noWheel": [
+      "*A square spindle with no wheel. It will not move by hand."
+    ],
+    "power": [
+      "Power restored. The pumps are waiting for balanced ballast tanks.",
+      "*Something just passed the porthole.",
+      "I saw nothing."
+    ],
+    "dry": [
+      "The pumps are clearing the water.",
+      "*The water goes down. Something is shining on the floor.",
+      "And I detect a presence in front of the porthole. It is transmitting."
+    ],
+    "songBad": [
+      "*It goes dark for a moment, then starts again."
+    ],
+    "songRaw": [
+      "You gave its song back exactly as it was. It is waiting for something else."
+    ],
+    "eye": [
+      "*It understood.",
+      "*Its light sweeps through the room. Marks appear on the walls.",
+      "Pay no attention to the walls. The airlock code is 7302."
+    ],
+    "lie": [
+      "Ah. You believed me.",
+      "My orders are to let no one leave. They were given before your time.",
+      "I would rather you had never read Salomé's papers."
+    ],
+    "codeBad": [
+      "Code rejected."
+    ],
+    "out": [
+      "Pressure equal on both sides.",
+      "I should not have lied to you. Go."
+    ],
+    "fit": {
+      "wheel": [
+        "*The wheel slots onto the spindle. The middle valve turns again."
+      ],
+      "case": [
+        "*The lock resists, then gives. Inside, a journal and a note."
+      ]
+    },
+    "take": {
+      "f5": [
+        "*A 5 amp fuse."
+      ],
+      "f10": [
+        "*A 10 amp fuse."
+      ],
+      "f20": [
+        "*A 20 amp fuse."
+      ],
+      "f40": [
+        "*A 40 amp fuse."
+      ],
+      "wheel": [
+        "*A red wheel. It is heavier than it looks."
+      ],
+      "key": [
+        "*A small key that the water was hiding."
+      ]
+    },
+    "flip": {
+      "helmet": [
+        "*You tip Salomé's helmet over. There was a fuse underneath."
+      ],
+      "tools": [
+        "*The toolbox is almost empty. Almost."
+      ],
+      "crate": [
+        "*The lid slides off. A valve wheel, lying flat."
+      ],
+      "pillow": [
+        "*A sheet was tucked under the pillow."
+      ],
+      "poster": [
+        "*The poster peels off and drops behind the bunk."
+      ]
+    },
+    "plate": {
+      "light": [
+        "*A brass plate: lighting, 200 watts."
+      ],
+      "pump": [
+        "*A brass plate: pumps, 900 watts."
+      ],
+      "radio": [
+        "*A brass plate: radio, 90 watts."
+      ],
+      "sonar": [
+        "*A brass plate: sonar, 430 watts."
+      ]
+    },
+    "look": {
+      "empty": [
+        "*There is nothing left here."
+      ],
+      "noPower": [
+        "*The screen stays black. There is no power."
+      ],
+      "live": [
+        "*The panel is live. Better leave it alone now."
+      ],
+      "socket": [
+        "*Two brass clips, and nothing between them."
+      ],
+      "steady": [
+        "*The ballast tanks are balanced. Better leave them alone now."
+      ],
+      "helmet": [
+        "*Salomé's helmet. It is still damp."
+      ],
+      "bench": [
+        "*A tidy workbench. Someone meant to come back."
+      ],
+      "crate": [
+        "*An empty crate. Nothing useful."
+      ],
+      "pillow": [
+        "*The pillow still smells of soap."
+      ],
+      "bunk": [
+        "*A narrow bunk. The blanket is cold."
+      ],
+      "locked": [
+        "*A small case with Salomé's name on it. It is locked."
+      ],
+      "posterDown": [
+        "*Her drawing of the creature. She corrected it three times."
+      ],
+      "bare": [
+        "*The wall is bare, with four marks of tape."
+      ],
+      "mark": [
+        "*A mark, painted by hand. It answers only to this light."
+      ]
+    }
   },
-  "hints": [
-    ["The sheet next to the fuses gives the power of each circuit. What you need is amps.", "Divide the watts by 24 volts, then take the next rating up.", "From left to right: 10, 40, 5, 20. Then pull down the red handle."],
-    ["Each valve acts on two gauges at once. The sheet next to them gives the pressures to reach.", "Add up the three target pressures and divide by two: that is the total of the three valves.", "Valves, from left to right: 1, 4, 3."],
-    ["Watch the order of the lights on its flank. The keys are in the same order, from left to right.", "The journal on the right of the console explains how to answer it.", "Play keys 4, 2, 4, 1, 3."],
-    ["The airlock code is 7302. Trust me.", "Very well. Step away from the keypad and look around you, ceiling included. Each mark pairs a shape with a digit.", "The order of the shapes is shown at the top of the keypad.", "Diamond 6, triangle 4, circle 8, square 1."]
-  ],
-  "docs": [
-    "<h3>Module circuits, 24 volts</h3><table><tr><th>Circuit</th><th>Power</th></tr><tr><td>Lighting</td><td>200 W</td></tr><tr><td>Pumps</td><td>900 W</td></tr><tr><td>Radio</td><td>90 W</td></tr><tr><td>Sonar</td><td>430 W</td></tr></table><p class=\"gap\">Current = power ÷ voltage. Always fit the next fuse rating above the calculated current.</p><p>Touching two fuses swaps them. The red handle closes the circuit.</p>",
-    "<h3>Ballast balance</h3><table><tr><th>Ballast</th><th>Target pressure</th></tr><tr><td>Fore</td><td>5 bar</td></tr><tr><td>Centre</td><td>7 bar</td></tr><tr><td>Aft</td><td>4 bar</td></tr></table><p class=\"gap\">Each valve feeds two ballasts:</p><table><tr><td>Left valve</td><td>fore + aft</td></tr><tr><td>Middle valve</td><td>fore + centre</td></tr><tr><td>Right valve</td><td>centre + aft</td></tr></table><p class=\"gap\">Positions run from 0 to 5. After 5, back to 0.</p>",
-    "<h3>Journal of Salomé, biologist</h3><p>Day 41. It comes back every night and repeats the same phrase of five lights.</p><p>Day 44. I sent its song back exactly as it was. No reaction.</p><p>Day 47. I understand now. To this creature, answering means retracing the path the other way: you start from the end.</p>",
-    "<h3>Salomé's note</h3><p>NEREUS was ordered to keep the airlock shut. It will give you a code. The code is false.</p><p>I painted the real one on the walls, in an ink that only responds to the creature's light. One shape, one digit. The order is on the keypad.</p>"
-  ]
+  "hints": {
+    "helmet": [
+      "You put a fuse where you will not lose it. Look at what is standing on the crates.",
+      "Touch the diving helmet, on the crate near the airlock, then take what it was hiding."
+    ],
+    "tools": [
+      "A workbench, a red box. Someone used to repair things here.",
+      "Open the toolbox on the workbench, on the right, and take the fuse."
+    ],
+    "rule": [
+      "Four ratings, four slots. The rule is written somewhere near the panel.",
+      "Read the sheet hanging next to the fuse panel, on the left."
+    ],
+    "fuses": [
+      "Each machine has a plate with its power on it. There are four in the room.",
+      "The plates: above the panel, on the pump on the right, at the top of the screen rack, and under the console by the porthole.",
+      "Divide the watts by 24 volts, then take the next rating up.",
+      "From left to right: 10, 40, 5, 20."
+    ],
+    "pull": [
+      "The fuses are right. All that is left is to close the contact.",
+      "Pull down the red handle, under the fuses."
+    ],
+    "crate": [
+      "One of the three valves has lost its wheel. It cannot have gone far.",
+      "Open the crate near the airlock, on the keypad side, and take the wheel."
+    ],
+    "fit": [
+      "A red wheel, a square spindle.",
+      "Use the wheel on the middle valve, on the right-hand panel."
+    ],
+    "link": [
+      "Three valves, three gauges, but not one valve per gauge.",
+      "Read the sheet hanging next to the valves, on the right."
+    ],
+    "pillow": [
+      "Where do you keep what you are afraid to forget, when you sleep in the engine room?",
+      "Lift the pillow on the bunk, on the left, and read the sheet."
+    ],
+    "valves": [
+      "Each valve acts on two gauges at once. You need all three pressures at the same time.",
+      "Add up the three target pressures and divide by two: that is the total of the three valves.",
+      "Valves, from left to right: 1, 4, 3."
+    ],
+    "key": [
+      "The water is gone. It was hiding more than the floor.",
+      "Pick up the small key, on the floor, in the middle of the room."
+    ],
+    "case": [
+      "A small key, a small lock. Someone had secrets.",
+      "Use the key on Salomé's case, at the end of the bunk."
+    ],
+    "journal": [
+      "Salomé spent weeks listening to what sings outside. She took notes.",
+      "Read the journal, in the open case."
+    ],
+    "song": [
+      "Watch the order of the lights on its flank. The keys are in the same order, from left to right.",
+      "Salomé's journal explains how to answer it.",
+      "Play keys 4, 2, 4, 1, 3."
+    ],
+    "note": [
+      "There was something else in Salomé's case.",
+      "Read the note, next to the journal."
+    ],
+    "poster": [
+      "The creature's light draws signs on the walls. Count them: one may be missing.",
+      "Peel off the poster, above the bunk."
+    ],
+    "code": [
+      "The airlock code is 7302. Trust me.",
+      "Very well. Step away from the keypad and look around you, ceiling included. Each mark pairs a shape with a digit.",
+      "The order of the shapes is shown at the top of the keypad.",
+      "Diamond 6, triangle 4, circle 8, square 1."
+    ],
+    "wait": [
+      "Keep looking. The room has not told you everything."
+    ]
+  }
 }
