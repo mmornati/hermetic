@@ -13,7 +13,7 @@ export const M = {
   brass: std({ ...pbr('steel', .8), color: 0xf0b050, envMapIntensity: 1.7 }), copper: std({ ...pbr('steel', .7), color: 0xe07a48, envMapIntensity: 1.7 }), iron: std({ ...pbr('steel', .8), color: 0x80838c, envMapIntensity: 1.5 }), dark: std({ ...pbr('hull', .7), color: 0x7a7f8a }), bronze: std({ ...pbr('steel', .6), color: 0xd2a35e, envMapIntensity: 2 }),
   black: std({ color: 0x0c0d10, roughness: .6 }), red: std({ color: 0xd42a1c, roughness: .4, emissive: 0xff2a10, emissiveIntensity: .35 }), ivory: std({ color: 0xe8dfc6, roughness: .5 }), paper: std({ color: 0xe9e2cc, roughness: .8, side: T.DoubleSide })
 };
-export const HOLE = V(-.86, 2.05, FACE.z), BREAK = 23.1; // le trou dans le verre, et l'instant où il s'est fait
+export const HOLE = V(-.86, 2.05, FACE.z); // le trou dans le verre
 
 // Silhouettes des girouettes, en polygones : elles servent au toit d'en face et au coffre.
 export const SHAPES = [

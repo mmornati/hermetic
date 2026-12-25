@@ -3,8 +3,8 @@ import * as T from 'three';
 import { V, PI, rnd } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
 import { mesh, box, cyl, tex, canvas } from '../../engine/build.js';
-import { M, U, FACE, HALF, TOP, HOLE, NOISE, BREAK } from './materials.js';
-import { MIDNIGHT } from './rules.js';
+import { M, U, FACE, HALF, TOP, HOLE, NOISE } from './materials.js';
+import { MIDNIGHT, BREAK } from './rules.js';
 
 export const group = (x = 0, y = 0, z = 0, ry = 0, p = scene) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; p.add(g); return g; };
 const lathe = (pts, n = 40) => new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), n);

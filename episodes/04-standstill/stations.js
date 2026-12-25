@@ -4,8 +4,7 @@ import { V, PI, damp, clamp } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
 import { mesh, box, cyl, label, txt, act as touchable } from '../../engine/build.js';
 import { paper, hot } from '../../engine/props.js';
-import { read, say, hush } from '../../engine/hud.js';
-import { sound } from '../../engine/sound.js';
+import { read } from '../../engine/hud.js';
 import { act, game } from '../../engine/game.js';
 import { t, lang } from '../../engine/i18n.js';
 import { M, FACE, HALF, TOP, sign } from './materials.js';
@@ -31,10 +30,10 @@ const C = group(.1, 0, FACE.z + .42); mesh(box(1.35, .3, .55), M.stone, 0, .15, 
 export const lock = [0, 1, 2].map(i => { const x = -.29 + i * .29, g = group(x, .72, .235, 0, C); mesh(cyl(.125, .05, 44), M.brass, 0, 0, 0, g).rotation.x = PI / 2; const l = label(.21, .21, 800, (c, w, h) => { c.fillStyle = '#ece3c8'; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, 7); c.fill(); sign(c, game.state?.lock[i] ?? 0, w / 2, h / 2, w * .6, '#1a2030'); }, .12); l.material.transparent = true; l.position.z = .027; g.add(l); g.show = () => l.redraw(); g.kick = 0; hot(.28, .34, .16, 0, 0, .06, g, 'sky', () => act('sign', i)); for (let k = 0; k <= i; k++) mesh(new T.SphereGeometry(.012, 10, 8), M.brass, (k - i / 2) * .04, -.165, .005, g); return g; });
 sheet(1, C, .86, .74, .12, -.2); mesh(cyl(.016, .72), M.iron, .87, .36, .09, C);
 
-// 3. les trois roues et l'embrayage
-const G = group(-HALF + .12, 1.62, .55, PI / 2); touchable(mesh(box(2.3, 1.36, .1, .02), M.dark, 0, 0, 0, G), 'gears'); for (const y of [-.66, .66]) mesh(box(2.36, .06, .16, .01), M.brass, 0, y, .02, G); for (const x of [-1.14, 1.14]) mesh(box(.06, 1.36, .16, .01), M.brass, x, 0, .02, G);
-const SIZE = [.26, .44, .34], AT = [[-.8, .28], [-.2, -.14], [.47, .25]]; export const marked = GEARS.map((_, i) => { const r = SIZE[i], g = group(AT[i][0], AT[i][1], .13, 0, G), w = gear(r, Math.round(r * 62), .05, 4 + i % 2, i === 1 ? M.copper : M.brass); g.add(w); const m = mesh(cyl(r * .13, .03, 24), M.red, 0, r * .79, .035, w); m.rotation.x = PI / 2; const p = mesh(new T.ConeGeometry(r * .1, r * .22, 3), M.red, 0, r * .55, .035, w); p.scale.z = .3; for (let k = 0; k < 4; k++) mesh(box(.02, .055, .02, .004), M.ivory, Math.sin(k * PI / 2) * (r + .05), Math.cos(k * PI / 2) * (r + .05), -.05, g).rotation.z = -k * PI / 2; w.kick = 0; hot(r * 2, r * 2, .1, 0, 0, 0, g, 'gears', () => { if (game.state.stage !== 2) return; w.kick = 1; sound.click(); hush(); say('wheel'); }); return w; });
+// 3. les trois roues, la cale et l'embrayage
 const glow = M.red.clone(); glow.emissive.setHex(0xff3a10);
+const G = group(-HALF + .12, 1.62, .55, PI / 2); touchable(mesh(box(2.3, 1.36, .1, .02), M.dark, 0, 0, 0, G), 'gears'); for (const y of [-.66, .66]) mesh(box(2.36, .06, .16, .01), M.brass, 0, y, .02, G); for (const x of [-1.14, 1.14]) mesh(box(.06, 1.36, .16, .01), M.brass, x, 0, .02, G);
+const SIZE = [.26, .44, .34], AT = [[-.8, .28], [-.2, -.14], [.47, .25]]; export const marked = GEARS.map((_, i) => { const r = SIZE[i], g = group(AT[i][0], AT[i][1], .13, 0, G), w = gear(r, Math.round(r * 62), .05, 4 + i % 2, i === 1 ? M.copper : M.brass); g.add(w); const m = mesh(cyl(r * .13, .03, 24), M.red, 0, r * .79, .035, w); m.rotation.x = PI / 2; const p = mesh(new T.ConeGeometry(r * .1, r * .22, 3), M.red, 0, r * .55, .035, w); p.scale.z = .3; for (let k = 0; k < 4; k++) mesh(box(.02, .055, .02, .004), M.ivory, Math.sin(k * PI / 2) * (r + .05), Math.cos(k * PI / 2) * (r + .05), -.05, g).rotation.z = -k * PI / 2; w.kick = 0; hot(r * 2, r * 2, .1, 0, 0, 0, g, 'gears', () => { w.kick = 1; act('hold', i); }); const side = i ? 1 : -1, pin = w.pin = group(side * r * .74, -r * .74, .07, 0, g); mesh(box(r * .5, .07, .05, .008), M.ivory, 0, 0, 0, pin).rotation.z = -side * PI / 4; mesh(cyl(.02, .06, 14), glow, 0, 0, .02, pin).rotation.x = PI / 2; pin.visible = false; return w; });
 const E = group(.85, -.42, .1, 0, G); mesh(box(.42, .22, .06, .02), M.iron, 0, 0, 0, E); mesh(box(.3, .03, .02, .005), M.black, 0, 0, .03, E); export const lever = group(0, 0, .03, 0, E); mesh(cyl(.018, .3, 14), M.iron, 0, .13, .04, lever).rotation.x = .25; mesh(new T.SphereGeometry(.055, 20, 14), glow, 0, .28, .08, lever); hot(.5, .5, .24, 0, .08, .1, E, 'gears', () => act('engage')); { const l = label(.42, .07, 800, (g, w, h) => txt(g, caps('room.engage'), w / 2, h / 2 + 2, 42, '#f0dfb4'), .5); l.material.transparent = true; l.position.set(0, -.15, .02); E.add(l); }
 sheet(2, G, -.86, -.37, .1, 0, .27, .36);
 
@@ -56,6 +55,6 @@ export function show(s, now) { lock.forEach(g => g.show()); count.redraw(); pape
 let pulse = 0;
 export function updateStations(d, T, s) {
   const y = keyY(T), u = Math.max(0, (T - KEY.from) * BEAT); key.position.y = y; key.rotation.set(u * 2.2, .4 + u * 1.2, .5 + u * 5);
-  marked.forEach((w, i) => { w.kick = damp(w.kick, 0, 5, d); w.rotation.z = -markAt(i, T) * 2 * PI + Math.sin(w.kick * 12) * w.kick * .05; }); pulse += d; glow.emissiveIntensity = s.stage === 2 ? .7 + Math.sin(pulse * 4) * .6 : .1; lid.rotation.x = damp(lid.rotation.x, s.stage > 1 ? -1.1 : 0, 3, d); lever.rotation.x = damp(lever.rotation.x, s.stage > 2 ? 1.1 : -.35, 5, d); lock.forEach(g => { g.kick = damp(g.kick, 0, 8, d); g.scale.setScalar(1 - g.kick * .08); });
+  marked.forEach((w, i) => { w.kick = damp(w.kick, 0, 5, d); w.rotation.z = -markAt(i, T, s.held) * 2 * PI + Math.sin(w.kick * 12) * w.kick * .05; w.pin.visible = !!s.held && s.held[0] === i && T >= s.held[1] - .01; }); pulse += d; glow.emissiveIntensity = s.stage === 2 ? .7 + Math.sin(pulse * 4) * .6 : .1; lid.rotation.x = damp(lid.rotation.x, s.stage > 1 ? -1.1 : 0, 3, d); lever.rotation.x = damp(lever.rotation.x, s.stage > 2 ? 1.1 : -.35, 5, d); lock.forEach(g => { g.kick = damp(g.kick, 0, 8, d); g.scale.setScalar(1 - g.kick * .08); });
   links.forEach((g, k) => { g.plate.position.x = cover(k, T) * (s.stage > 2 ? .5 : 0); const on = set(s.wires, k, s.t); g.bar.rotation.z = damp(g.bar.rotation.z, on ? 0 : -1.25, 9, d); g.on = on; });
 }
