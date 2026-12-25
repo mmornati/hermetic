@@ -5,7 +5,7 @@ export const EPISODES = [
   { id: '02-afterglow', name: 'Afterglow', modes: ['solo'], info: 'home.infoSearch' },
   { id: '03-tain', name: 'Tain', modes: ['duo'] },
   { id: '04-standstill', name: 'Standstill', modes: ['solo'] },
-  { id: '05-sleeper', name: 'Sleeper', modes: ['solo', 'duo'] },
+  { id: '05-sleeper', name: 'Sleeper', modes: ['solo', 'duo'], info: 'home.infoSearch' },
   { id: '06-vacancy', name: 'Vacancy', modes: ['solo'], info: 'home.infoSearch' },
   { id: '07-curio', name: 'Curio', modes: ['solo'], info: 'home.infoSearch' },
   { id: '08-nightwatch', name: 'Nightwatch', modes: ['solo', 'duo'], info: 'home.infoSearch' },

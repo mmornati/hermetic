@@ -21,132 +21,161 @@
     "surface": {
       "name": "In the locomotive",
       "short": "Locomotive",
-      "text": "The levers, the switches, the track ahead. You see what is coming."
+      "text": "The levers, the switches, the speed of the train, the track ahead. You see what is coming."
     }
   },
-  "room": {
-    "watch": "*Someone is asleep, facing the wall. Their watch has stopped at 10:50."
+  "docs": {
+    "signals": "<h3>Lighting failure</h3><p>The car lights up again only if the box repeats <b>the four signals along the track</b>, from left to right, in the order they go by.</p><p><b>The first is the one after the tunnel exit.</b> From here, you only see their backs.</p><p class=\"gap\">The child in berth 1 has given them names. The driver uses them in the logbook.</p>",
+    "drawing": "<h3>A child's drawing</h3><p>The track, the stations, the black hole of the tunnel. On each signal, a little sign. <b>It is all in grey pencil.</b></p><p class=\"gap\">At the bottom, in big letters: “The trane comes out of the tunel. It makes smoke behind it.”</p>",
+    "lines": "<h3>Table of lines</h3><p>Number of bridges from one station to the next.</p><table><tr><th>Line</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>3</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>5</td><td>1</td><td>3</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr></table><p class=\"gap\">The train believes it is on one line, and is on another. Find out which. The switches are set in the locomotive.</p>",
+    "code": "<h3>A note from the steward</h3><p>“For the driver, who always forgets. The toolbox opens with three berth numbers: <b>the knitting, my uniform, the bear</b>. In that order.”</p><p class=\"gap\">“And give me back my postcards.”</p>",
+    "log": "<h3>Logbook</h3><p>The signals along the track, by the names the child in the car gives them.</p><table><tr><th>Signal</th><th>Colour</th></tr><tr><td>the heart</td><td>red</td></tr><tr><td>the star</td><td>green</td></tr><tr><td>the fir tree</td><td>yellow</td></tr><tr><td>the moon</td><td>green</td></tr></table><p class=\"gap\">The child knows by heart what order they come in. I just watch the track ahead.</p>",
+    "levers": "<h3>Setting the switches</h3><p>Three levers, three notches. One setting per line.</p><table><tr><th>Line</th><th>Lever 1</th><th>Lever 2</th><th>Lever 3</th></tr><tr><td>1</td><td>A</td><td>C</td><td>B</td></tr><tr><td>2</td><td>C</td><td>A</td><td>B</td></tr><tr><td>3</td><td>B</td><td>B</td><td>C</td></tr><tr><td>4</td><td>C</td><td>B</td><td>A</td></tr><tr><td>5</td><td>A</td><td>B</td><td>C</td></tr><tr><td>6</td><td>B</td><td>C</td><td>A</td></tr></table><p class=\"gap\">When the levers are in place, throw the red handle. <b>If someone has unscrewed it again</b>, look for it: the driver leaves it to soak anywhere.</p>",
+    "cards": "<h3>Three postcards</h3><p>One for each station. Each one shows the clock on the platform.</p><table><tr><th>Station</th><th>Clock</th></tr><tr><td>Brumal</td><td>4:35</td></tr><tr><td>Sorbier</td><td>7:15</td></tr><tr><td>Givrine</td><td>10:50</td></tr></table><p class=\"gap\">On the back, always the same sentence: “Here, it is always this time.”</p>",
+    "stop": "<h3>Emergency stop</h3><p>It takes <b>two brakes</b>: this one, and the one in the locomotive. And the train stops only at a station <b>requested on the board</b>, with a ticket.</p><p>Every passenger gets off <b>at the time on their watch</b>. The station clocks have stopped, each at its own time.</p><p class=\"gap\">The postcards of the stations? The driver has borrowed them again.</p>",
+    "rule": "<h3>Emergency stop</h3><p>It takes <b>two brakes</b>: this one, and the one in the car. If no stop has been requested, the train slows, then picks up again.</p><p>This one is sealed. <b>The pliers are in the toolbox.</b></p><p class=\"gap\">I have forgotten the code. The steward wrote it down somewhere.</p>"
   },
   "lines": {
-    "wrongLineOther": [
-      "*A lever grinds somewhere. The train has not changed tracks."
+    "brake": [
+      "*The brake bites, but it takes a second one."
     ],
-    "brakeMine": [
-      "*The brake bites, but one hand is not enough."
+    "box": [
+      "*Three clicks. The toolbox opens."
     ],
-    "brakeTheirs": [
-      "*The other player is pulling the brake. Quick, pull yours."
-    ],
-    "stop": [
-      "*Two hands, one brake. The wheels scream, and the platform stops.",
+    "leave": [
+      "*Two hands, two brakes. The wheels scream, and the platform stops.",
       "Ah. Morning already.",
       "I do not blame you. No one can sleep forever. Step down: this is your station."
+    ],
+    "flip": {
+      "hat": [
+        "*No coffee. At the bottom, a red handle."
+      ]
+    },
+    "look": {
+      "pot": [
+        "*A coffee pot."
+      ],
+      "box": [
+        "*A toolbox. It is locked with three number wheels."
+      ],
+      "open": [
+        "*The wheels are no longer needed."
+      ]
+    },
+    "far": {
+      "wrongLine": [
+        "*A lever grinds somewhere. The train has not changed tracks."
+      ],
+      "brake": [
+        "*The other player is pulling their brake. Your turn."
+      ],
+      "early": [
+        "*At the other end of the train, someone pulled the brake. The train picks up again: no stop has been requested."
+      ],
+      "wrongStop": [
+        "*The other player pulled the brake, but this station's time is not the right one. The request goes out."
+      ],
+      "ask": [
+        [
+          "*A bell rings. The other player has requested a stop: Brumal."
+        ],
+        [
+          "*A bell rings. The other player has requested a stop: Sorbier."
+        ],
+        [
+          "*A bell rings. The other player has requested a stop: Givrine."
+        ]
+      ],
+      "speed": [
+        [
+          "*The train slows down."
+        ],
+        [
+          "*The train goes back to its usual speed."
+        ],
+        [
+          "*The train speeds up a great deal."
+        ]
+      ]
+    }
+  },
+  "hints": {
+    "brake": [
+      "The stop is requested. It takes two brakes, one at each end of the train.",
+      "Pull your red handle, and ask the other player to pull theirs."
+    ],
+    "ask": [
+      "Which station should you ask for? The passenger in berth 7 gets off at the time on their watch.",
+      "Read the watch out loud. The other player has postcards of the stations, in the toolbox.",
+      "The watch says 10:50. That is the time at Givrine."
     ]
   },
   "station": {
-    "goals": [
-      [
-        "Turn the lights back on",
-        "The box is to the right of the door, in front of you. Only the locomotive can see the signals."
-      ],
-      [
-        "Find the right line",
-        "Count the bridges from one station to the next. Your table is behind you, the levers are in the locomotive."
-      ],
-      [
-        "Believe the reflection",
-        "Wait for the tunnel, and look into the window. The switches are in the locomotive."
-      ],
-      [
-        "Stop the train at the right station, together",
-        "The watch in berth 7 tells you which. Pull both brakes after the yellow board."
-      ],
-      [
-        "End of the line",
-        ""
-      ]
-    ],
-    "tips": {
-      "line": "The table gives the number of the line. Tell the locomotive.",
-      "lamps": "Tell the other player which lamps are lit in the reflection. Read the numbers."
+    "lines": {
+      "far": {
+        "route": [
+          "*The train leans gently, and takes another track under the same snow. On the request board, a brass shutter rolls up.",
+          "That was the morning line. I never take it. Mornings make me nervous."
+        ],
+        "berth": [
+          "*The car and its reflection agree at last. The curtain of berth 7 opens.",
+          "Quieter, please. If they wake up, I do not know what will become of us."
+        ]
+      }
     },
-    "hints": [
-      [
-        "From here, you only see the backs of the signals. Ask the locomotive for their colours.",
-        "The first is the one after the tunnel exit. The other player can write them down over one full lap.",
-        "If you are not sure, wait for the next tunnel and start again together.",
-        "From left to right: yellow, green, green, red."
+    "hints": {
+      "signals": [
+        "The box with four lenses wants the colours of the signals. From here, you only know their order.",
+        "Open berth 1: a child has drawn the signals, with a sign for each. The train is going left.",
+        "In order: the fir tree, the star, the moon, the heart. Ask the locomotive for their colours.",
+        "From left to right, on the box: yellow, green, green, red."
       ],
-      [
-        "You can see and hear a bridge: its girders flicker past the windows.",
-        "Count the bridges between two stations, then look for the only line in the table that fits.",
-        "There are two bridges between Brumal and Sorbier, and three between Sorbier and Givrine.",
-        "It is line 2. Tell the locomotive: they have the lever settings."
+      "line": [
+        "The table counts the bridges between stations. Someone else has counted them too, in their own way.",
+        "Look at the knitting in berth 3: one stripe per bridge, one red band per station.",
+        "Two bridges, then three, then one.",
+        "It is line 2. Tell the locomotive, which has the lever settings."
       ],
-      [
-        "In the tunnel, look at the berth lamps in the window, then behind you.",
-        "A mirror swaps left and right. Say the numbers, not the places.",
-        "The reflection shows four lamps lit, exactly one per column.",
+      "lamps": [
+        "In the tunnel, the windows show the car. Ask the other player to slow the train down there.",
+        "Compare the lamps with their reflection. Say the numbers, not the places.",
+        "The reflection shows four lamps lit, exactly one per column. The switches are in the locomotive.",
         "Turn on 1, 4, 6 and 7, and turn off all the others."
       ],
-      [
-        "Go and look at berth 7: a watch is hanging next to the sleeper.",
-        "It says 10:50. Look at the clocks on the platforms while the train slows down.",
-        "That is the time at Givrine, the last station before the tunnel.",
-        "When the yellow disc before Givrine goes by, both of you pull the brake within five seconds."
+      "code": [
+        "The note in the trunk is for the driver.",
+        "Read it, then look for the numbers of the berths it mentions.",
+        "The knitting is in berth 3, the uniform in berth 5, the bear in berth 1."
+      ],
+      "wait": [
+        "The other player probably has something to work on. Describe what you can see.",
+        "There may be a curtain still closed. If not, ask how things are going in the locomotive."
       ]
-    ],
-    "docs": [
-      "<h3>Lighting failure</h3><p>The car lights up again only if the box repeats <b>the four signals along the track</b>, from left to right.</p><p>From here, you only see their backs. <b>Only the locomotive sees them from the front.</b></p><p class=\"gap\">Agree on which one comes first. The other player has the rule.</p>",
-      "<h3>Table of lines</h3><p>Number of bridges from one station to the next.</p><table><tr><th>Line</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>3</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>5</td><td>1</td><td>3</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr></table><p class=\"gap\">The train believes it is on one line, and is on another. Find the one you really see. The switches are set in the locomotive.</p>",
-      "<h3>About the windows</h3><p>In the open, they show the outside. <b>In the tunnel, they show the car</b>, like any window at night.</p><p>But the lamps are not the same, and someone is standing in it.</p><p class=\"gap\">The reflection is the one that is right. Make the real lamps agree with it. A mirror swaps left and right, but it does not change the numbers.</p>",
-      "<h3>Emergency stop</h3><p>The passenger in berth 7 must get off <b>at the time on their watch</b>. It has stopped. So have the station clocks, each at its own time.</p><p>It takes <b>two brakes</b>: this one, and the one in the locomotive.</p><p class=\"gap\">The other player knows when to pull. One hand holds the brake for only a few seconds.</p>"
-    ]
+    }
   },
   "surface": {
-    "spots": {
-      "signals": "Track",
-      "line": "Levers",
-      "lamps": "Switches",
-      "brake": "Brake"
-    },
-    "goals": [
-      [
-        "Turn the lights back on in the car",
-        "Watch the track ahead, and tell the other player the colours of the four signals."
-      ],
-      [
-        "Find the right line",
-        "The other player finds the number of the line. You set the levers, on the left."
-      ],
-      [
-        "Believe the reflection",
-        "The switches are on the right. In the tunnel, the other player sees which lamps to turn on."
-      ],
-      [
-        "Stop the train at the right station, together",
-        "The other player knows which station. Pull both brakes just after the yellow board."
-      ],
-      [
-        "End of the line",
-        ""
-      ]
-    ],
-    "tips": {
-      "signals": "The signals are to the right of the track. Write down their colours, in order.",
-      "line": "Touch a lever to change its notch, then press the red button.",
-      "lamps": "Touch a switch: the lamp of that berth turns on or off, in the car.",
-      "brake": "Watch for the yellow disc to the right of the track, then touch the red handle."
-    },
     "lines": {
       "start": [
         "*A jolt wakes you, standing at the controls. No one else is here, and the train is racing through a tunnel.",
         "Do not blow the whistle, please. I am NOCTURNE, the voice of this train. Someone is asleep in berth 7."
       ],
-      "lights": [
-        "*Behind you, the car lights up from end to end.",
-        "There. You see, all is well. We are moving, and it is snowing."
-      ],
+      "look": {
+        "empty": [
+          "*There is nothing left here."
+        ]
+      },
+      "take": {
+        "handle": [
+          "*A red handle, with a square end. It smells of coffee."
+        ]
+      },
+      "far": {
+        "power": [
+          "*Behind you, the car lights up from end to end.",
+          "There. You see, all is well. We are moving, and it is snowing."
+        ]
+      },
       "route": [
         "*The train leans gently, and takes another track under the same snow.",
         "That was the morning line. I never take it. Mornings make me nervous."
@@ -156,37 +185,54 @@
         "Gently, now. If they wake up, I do not know what will become of us."
       ]
     },
-    "hints": [
-      [
-        "The signals stand to the right of the track. There are four per lap.",
-        "The first is the one after the tunnel exit. One loop takes a little over a minute and a half.",
-        "There is one before each of the three stations, and one after the last.",
-        "In order: yellow, green, green, red. The other player sets them in the car."
+    "hints": {
+      "log": [
+        "The car is dark: it needs the colours of the signals. The driver used to write everything down.",
+        "Open the locker, behind you. There is a logbook in it.",
+        "The heart is red, the star and the moon are green, the fir tree is yellow. The other player knows what order they come in."
       ],
-      [
-        "Ask the other player which line matches the bridges. Count them together.",
-        "There are two bridges between Brumal and Sorbier, and three between Sorbier and Givrine.",
-        "With those numbers, the other player's table leaves only one line: number 2.",
-        "Lever 1 on C, lever 2 on A, lever 3 on B. Then press the red button."
+      "hat": [
+        "The lever panel has a square hole: its handle is missing.",
+        "The driver leaves it to soak anywhere. Look on the bench, behind you.",
+        "Open the coffee pot, and take the handle."
       ],
-      [
-        "There is no reflection here. Ask the other player what the windows show in the tunnel.",
+      "handle": [
+        "A square end, a square hole.",
+        "Use the handle on the right of the three levers."
+      ],
+      "levers": [
+        "There is one setting per line. The other player can find the number of the line.",
+        "Ask them how many bridges there are between the stations, or count them ahead of you.",
+        "It is line 2.",
+        "Lever 1 on C, lever 2 on A, lever 3 on B. Then throw the red handle."
+      ],
+      "lamps": [
+        "There is no reflection here. Slow the train down in the tunnel, and ask the other player what the windows show.",
         "Ask for berth numbers, not places: a mirror swaps left and right.",
-        "The reflection shows four lamps lit. All the others must be off.",
         "Turn on 1, 4, 6 and 7, and turn off all the others."
       ],
-      [
-        "Ask the other player what the sleeper's watch says, and which station has the same time.",
-        "A yellow disc announces each platform. Count out loud before you pull.",
-        "It is Givrine, the last station before the tunnel.",
-        "When the yellow disc before Givrine goes by, both of you pull the brake within five seconds."
+      "box": [
+        "The toolbox opens with three digits. The steward wrote them down, in the car.",
+        "Ask the other player what the note in the trunk says: it is about three berth numbers.",
+        "The code is 3, 5, 1."
+      ],
+      "pliers": [
+        "The toolbox is open.",
+        "Take the pliers from the toolbox."
+      ],
+      "seal": [
+        "The brake is held by a lead seal.",
+        "Use the pliers on the red brake, in the middle of the desk."
+      ],
+      "cards": [
+        "The other player has to choose a station, and the sleeper's watch tells the time.",
+        "The postcards in the toolbox show the time at each station.",
+        "10:50 is Givrine."
+      ],
+      "wait": [
+        "The other player probably has something to work on. Ask them what is in the car.",
+        "Look behind you as well: the locker, the bench."
       ]
-    ],
-    "docs": [
-      "<h3>Signals along the track</h3><p>Four signals per lap, to the right of the track. Red, green or yellow.</p><p><b>The first is the one after the tunnel exit.</b></p><p class=\"gap\">The car is in the dark. It has a box with four lenses, and no one back there sees the signals from the front.</p>",
-      "<h3>Setting the switches</h3><p>Three levers, three notches. One setting per line.</p><table><tr><th>Line</th><th>Lever 1</th><th>Lever 2</th><th>Lever 3</th></tr><tr><td>1</td><td>A</td><td>C</td><td>B</td></tr><tr><td>2</td><td>C</td><td>A</td><td>B</td></tr><tr><td>3</td><td>B</td><td>B</td><td>C</td></tr><tr><td>4</td><td>C</td><td>B</td><td>A</td></tr><tr><td>5</td><td>A</td><td>B</td><td>C</td></tr><tr><td>6</td><td>B</td><td>C</td><td>A</td></tr></table><p class=\"gap\">The number of the line can be worked out in the car. When the levers are in place, press the red button.</p>",
-      "<h3>Berth lighting</h3><p>One switch per berth, from 1 to 8.</p><p>From here, there is no telling which ones to turn on. <b>Only the windows of the car show it, in the tunnel.</b></p><p class=\"gap\">Ask for the numbers, and have them repeated.</p>",
-      "<h3>Emergency stop</h3><p>A <b>yellow</b> disc, to the right of the track, announces each platform.</p><p>Pull the brake <b>just after the disc</b>, both of you, within five seconds. Any earlier or later, and the train picks up again.</p><p class=\"gap\">The other player knows which station. Once you have chosen it, count out loud.</p>"
-    ]
+    }
   }
 }

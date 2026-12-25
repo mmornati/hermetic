@@ -6,6 +6,7 @@ import { HX, HZ, TOP, WIN, vault, makeMaterials } from './materials.js';
 import { BERTHS, lamp } from './rules.js';
 
 export const group = (p, x = 0, y = 0, z = 0, ry = 0) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; p.add(g); return g; };
+export const HOOK = { x: -.665, y: 1.75, z: -1.575 };
 export const COLS = [2.36, .79, -.79, -2.36], FRONT = -.74, berthAt = i => ({ z: COLS[i >> 1], y: i % 2 ? 1.36 : .4 }); // couchette 1 à l'arrière, 7 et 8 à l'avant
 const glowT = tex(canvas(64, 64, g => { const q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#fff'); q.addColorStop(.25, '#fff6'); q.addColorStop(1, '#fff0'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }));
 export const glow = (p, color, s, x, y, z) => { const o = new T.Sprite(new T.SpriteMaterial({ map: glowT, color, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending })); o.scale.setScalar(s); o.position.set(x, y, z); p.add(o); return o; };
@@ -13,7 +14,7 @@ export const glow = (p, color, s, x, y, z) => { const o = new T.Sprite(new T.Spr
 export function drape(p, w, h, m, x, y, z, ry = 0, folds = 9) { const g = new T.PlaneGeometry(1, h, folds * 8, 6), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const u = a.getX(i) + .5, v = .5 - a.getY(i) / h; a.setZ(i, Math.sin(u * folds * 2 * PI) * (.018 + .012 * v) + Math.sin(u * 7) * .008); } g.computeVertexNormals(); const o = mesh(g, m, x, y, z, p); o.rotation.y = ry; o.scale.x = w; return o; }
 
 export function makeCarriage(mirror = false) {
-  const root = new T.Group(), M = makeMaterials(), R = { root, M, lamps: [], power: 0, moving: [] }, B = (w, h, d, m, x, y, z, p = root, r = .012) => mesh(box(w, h, d, r), m, x, y, z, p);
+  const root = new T.Group(), M = makeMaterials(), R = { root, M, lamps: [], power: 0, moving: [], veil: [] }, B = (w, h, d, m, x, y, z, p = root, r = .012) => mesh(box(w, h, d, r), m, x, y, z, p);
   const flat = (w, h, m, x, y, z, ry = 0, rx = 0, p = root) => { const g = new T.PlaneGeometry(w, h), u = g.attributes.uv; if (m !== M.carpet) for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * w + x + z, u.getY(i) * h + y); const o = mesh(g, m, x, y, z, p); o.rotation.set(rx, ry, 0); return o; };
   flat(2 * HX, 2 * HZ, M.carpet, 0, 0, 0, 0, -PI / 2);
   // le plafond voûté, ses nervures et ses trois lampes
@@ -38,7 +39,7 @@ export function makeCarriage(mirror = false) {
   B(.72, .4, 2 * HZ, M.dark, -HX + .35, .2, 0); B(.02, .02, 2 * HZ, M.brass, FRONT + .02, .4, 0); for (let i = 0; i < 4; i++) { B(1.3, .24, .02, M.wood, FRONT + .01, .2, COLS[i], root).rotation.y = PI / 2; }
   for (let i = 0; i < BERTHS; i++) {
     const { z, y } = berthAt(i), g = group(root, 0, y, z); B(.7, .1, 1.5, M.sheet, -HX + .36, .06, 0, g, .04); B(.05, .17, 1.5, M.dark, FRONT, .02, 0, g); B(.72, .03, 1.5, M.wood, -HX + .36, .94, 0, g); B(.05, .13, 1.52, M.dark, FRONT, .9, 0, g); B(.02, .015, 1.5, M.brass, FRONT + .028, .84, 0, g);
-    if (i === 6) R.veil = [-1, 1].map(s => { const c = drape(g, .74, .74, M.velvet, FRONT + .005, .46, s * .37, PI / 2, 8); c.side = s; return c; }); else { const gap = [.06, .3, .1, 0, .42, .05, 0, .2][i], w = 1.48 - gap; drape(g, w, .74, M.velvet, FRONT + .005, .46, (i % 3 - 1) * gap / 2, PI / 2, 15); }
+    if (!mirror || i === 6) R.veil.push(...[-1, 1].map(s => { const c = drape(g, .74, .74, M.velvet, FRONT + .005, .46, s * .37, PI / 2, 8); Object.assign(c, { side: s, berth: i, w: .74 }); return c; })); else { const gap = [.06, .3, .1, 0, .42, .05, 0, .2][i], w = 1.48 - gap; drape(g, w, .74, M.velvet, FRONT + .005, .46, (i % 3 - 1) * gap / 2, PI / 2, 15); }
     // la lampe et sa plaque, sous la planche du haut
     const m = new T.MeshStandardMaterial({ color: 0xfff0d2, emissive: 0xffa94e, emissiveIntensity: 0, roughness: .4 }), L = group(g, FRONT + .1, .83, -.02); mesh(cyl(.012, .1, 10), M.brass, -.03, .03, 0, L).rotation.z = PI / 2.4; mesh(cyl(.03, .02, 20), M.brass, 0, .03, 0, L); const s = mesh(new T.CylinderGeometry(.03, .062, .09, 24, 1, true), m, 0, -.02, 0, L); m.side = T.DoubleSide; s.castShadow = false; R.lamps.push({ m, v: 0, halo: glow(g, 0xffa040, .62, FRONT + .13, .79, -.02), z });
     const n = label(.17, .13, 560, (c, w, h) => { c.fillStyle = '#f3ead0'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8c6a2c'; c.lineWidth = 7; c.strokeRect(4, 4, w - 8, h - 8); txt(c, i + 1, w / 2, h / 2 + 4, 62, '#20303c'); }, .25); n.position.set(FRONT + .032, .9, .36); n.rotation.y = PI / 2; g.add(n);
@@ -46,15 +47,18 @@ export function makeCarriage(mirror = false) {
   // couchette 7 : quelqu'un dort
   { const { z, y } = berthAt(6), g = group(root, -HX + .38, y + .1, z), S = R.sleeper = group(g); mesh(box(.4, .12, .36, .05), M.sheet, 0, .06, .52, g); const b = mesh(new T.SphereGeometry(1, 32, 20), M.wool, .02, .05, -.12, S); b.scale.set(.27, .17, .62); const sh = mesh(new T.SphereGeometry(1, 28, 18), M.wool, .02, .08, .22, S); sh.scale.set(.24, .17, .24); const f = mesh(box(.5, .02, .16, .01), M.sheet, .02, .2, .3, S); f.rotation.x = .5; const h = mesh(new T.SphereGeometry(.1, 26, 20), M.skin, 0, .17, .5, S); h.scale.set(1.05, .95, 1.15); const a = mesh(new T.SphereGeometry(.112, 26, 18), M.hair, -.025, .185, .535, S); a.scale.set(1, .98, 1.1); R.breath = b;
     // sa montre, pendue à la planche
-    const W = R.watch = group(root, FRONT + .1, y + .56, z - .45, PI / 2); mesh(cyl(.13, .03, 40), M.brass, 0, 0, 0, W).rotation.x = PI / 2; mesh(new T.TorusGeometry(.03, .007, 8, 20), M.brass, 0, .155, 0, W); mesh(cyl(.004, .1, 6), M.brass, 0, .22, 0, W); W.dial = label(.235, .235, 1100, (c, w) => { const [h, m] = R.time || [0, 0]; c.fillStyle = '#fbf4de'; c.beginPath(); c.arc(w / 2, w / 2, w / 2, 0, 7); c.fill(); for (let k = 0; k < 12; k++) { const q = k * PI / 6; c.save(); c.translate(w / 2, w / 2); c.rotate(q); c.fillStyle = '#1b2430'; c.fillRect(-3, -w / 2 + 8, 6, k % 3 ? 12 : 22); c.restore(); } for (const [q, l, e] of [[(h + m / 60) / 12, .26, 11], [m / 60, .38, 6]]) { c.fillStyle = '#1b2430'; c.save(); c.translate(w / 2, w / 2); c.rotate(q * 2 * PI); c.fillRect(-e / 2, -l * w, e, l * w + 14); c.restore(); } }, .35); W.dial.material.transparent = true; W.dial.position.z = .017; W.add(W.dial); W.visible = false; }
+    const W = R.watch = group(root, FRONT + .1, y + .56, z - .45, PI / 2); W.scale.setScalar(1.1); mesh(cyl(.13, .03, 40), M.brass, 0, 0, 0, W).rotation.x = PI / 2; mesh(new T.TorusGeometry(.03, .007, 8, 20), M.brass, 0, .155, 0, W); mesh(cyl(.004, .1, 6), M.brass, 0, .22, 0, W); W.dial = label(.235, .235, 1100, (c, w) => { const [h, m] = R.time || [0, 0]; c.fillStyle = '#fbf4de'; c.beginPath(); c.arc(w / 2, w / 2, w / 2, 0, 7); c.fill(); for (let k = 0; k < 12; k++) { const q = k * PI / 6; c.save(); c.translate(w / 2, w / 2); c.rotate(q); c.fillStyle = '#1b2430'; c.fillRect(-3, -w / 2 + 8, 6, k % 3 ? 12 : 22); c.restore(); } for (const [q, l, e] of [[(h + m / 60) / 12, .26, 11], [m / 60, .38, 6]]) { c.fillStyle = '#1b2430'; c.save(); c.translate(w / 2, w / 2); c.rotate(q * 2 * PI); c.fillRect(-e / 2, -l * w, e, l * w + 14); c.restore(); } }, .35); W.dial.material.transparent = true; W.dial.position.z = .017; W.add(W.dial); W.visible = false; }
+  // la patère entre les couchettes 5 et 7. Dans la voiture, une casquette y pend ; dans le reflet, on voit ce qu'elle cache.
+  B(.02, .16, .1, M.dark, FRONT + .02, 1.72, HOOK.z); mesh(cyl(.009, .07, 12), M.brass, FRONT + .06, 1.75, HOOK.z, root).rotation.z = PI / 2; mesh(new T.SphereGeometry(.014, 12, 10), M.brass, FRONT + .095, 1.753, HOOK.z, root);
   mergeInto(root, [...R.veil, R.watch, R.sleeper, ...(R.door ? [R.door] : [])]);
 
   // lumières : une par rangée de couchettes, une au plafond
   R.lights = COLS.map(z => { const l = new T.PointLight(0xff9c48, 0, 3.6, 1.5); l.position.set(-.35, 1.35, z); root.add(l); return l; }); R.top = new T.PointLight(0xffc890, 0, 7, 1.3); R.top.position.set(.3, 2.2, 0); root.add(R.top);
-  R.step = (d, now, bits, on, open) => {
+  R.step = (d, now, bits, on, veils) => {
+    const open = veils[6];
     R.power = damp(R.power, on, on ? 1.4 : 5, d); const p = R.power * (on && R.power < .8 ? .55 + .45 * Math.sign(Math.sin(now * 31)) : 1), f = 1 + .02 * Math.sin(now * 13); R.ceil.emissiveIntensity = .08 + p * 1.5; R.roof.forEach(o => { o.material.opacity = p * .32; }); R.top.intensity = p * 5; const sum = [0, 0, 0, 0];
     R.lamps.forEach((l, i) => { l.v = damp(l.v, lamp(bits, i) ? p : 0, 14, d); l.m.emissiveIntensity = .03 + l.v * 3.2 * f; l.m.color.setScalar(.35 + .65 * l.v); l.halo.material.opacity = l.v * .6; sum[i >> 1] += l.v; }); R.lights.forEach((l, i) => { l.intensity = sum[i] * 1.5 * f; });
-    R.veil.forEach(c => { c.scale.x = damp(c.scale.x, open ? .17 : .74, 2, d); c.position.z = c.side * (.74 - c.scale.x / 2); }); R.watch.visible = !!open; R.watch.rotation.z = Math.sin(now * 2.1) * .05; R.breath.scale.y = .17 + Math.sin(now * 1.1) * .007;
+    R.veil.forEach(c => { c.scale.x = damp(c.scale.x, veils[c.berth] ? .13 : .74, 3.5, d); c.position.z = c.side * (.74 - c.scale.x / 2); }); R.watch.visible = !!open; R.watch.rotation.z = Math.sin(now * 2.1) * .05; R.breath.scale.y = .17 + Math.sin(now * 1.1) * .007;
   };
   return R;
 }

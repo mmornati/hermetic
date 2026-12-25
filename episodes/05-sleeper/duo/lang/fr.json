@@ -21,132 +21,161 @@
     "surface": {
       "name": "Dans la locomotive",
       "short": "Locomotive",
-      "text": "Les leviers, les interrupteurs, la voie devant toi. Tu vois ce qui arrive."
+      "text": "Les leviers, les interrupteurs, l'allure du train, la voie devant toi. Tu vois ce qui arrive."
     }
   },
-  "room": {
-    "watch": "*Quelqu'un dort, tourné vers la cloison. Sa montre est arrêtée à 10 h 50."
+  "docs": {
+    "signals": "<h3>Panne d'éclairage</h3><p>La voiture ne se rallume que si le boîtier répète <b>les quatre signaux de la voie</b>, de gauche à droite, dans l'ordre où ils passent.</p><p><b>Le premier est celui qui suit la sortie du tunnel.</b> D'ici, on ne voit que leur dos.</p><p class=\"gap\">Le petit de la 1 leur a donné des noms. Le mécanicien les a repris dans son carnet.</p>",
+    "drawing": "<h3>Un dessin d'enfant</h3><p>La voie, les gares, le trou noir du tunnel. Sur chaque signal, un petit signe. <b>Tout est au crayon gris.</b></p><p class=\"gap\">En bas, en grosses lettres : « Le train sort du tunel. Il fait de la fumé derière lui. »</p>",
+    "lines": "<h3>Tableau des lignes</h3><p>Nombre de ponts d'une gare à la suivante.</p><table><tr><th>Ligne</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>3</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>5</td><td>1</td><td>3</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr></table><p class=\"gap\">Le train croit suivre une ligne, et en suit une autre. Trouve laquelle. Les aiguillages se règlent dans la locomotive.</p>",
+    "code": "<h3>Un mot du steward</h3><p>« Pour le mécanicien, qui oublie toujours. La caisse à outils s'ouvre avec trois numéros de couchettes : <b>le tricot, mon uniforme, l'ours</b>. Dans cet ordre. »</p><p class=\"gap\">« Et rendez-moi mes cartes postales. »</p>",
+    "log": "<h3>Carnet de bord</h3><p>Les signaux de la voie, comme le petit de la voiture les appelle.</p><table><tr><th>Signal</th><th>Couleur</th></tr><tr><td>le cœur</td><td>rouge</td></tr><tr><td>l'étoile</td><td>vert</td></tr><tr><td>le sapin</td><td>jaune</td></tr><tr><td>la lune</td><td>vert</td></tr></table><p class=\"gap\">Dans quel ordre ils viennent, lui le sait par cœur. Moi, je regarde devant.</p>",
+    "levers": "<h3>Réglage des aiguillages</h3><p>Trois leviers, trois crans. Un réglage par ligne.</p><table><tr><th>Ligne</th><th>Levier 1</th><th>Levier 2</th><th>Levier 3</th></tr><tr><td>1</td><td>A</td><td>C</td><td>B</td></tr><tr><td>2</td><td>C</td><td>A</td><td>B</td></tr><tr><td>3</td><td>B</td><td>B</td><td>C</td></tr><tr><td>4</td><td>C</td><td>B</td><td>A</td></tr><tr><td>5</td><td>A</td><td>B</td><td>C</td></tr><tr><td>6</td><td>B</td><td>C</td><td>A</td></tr></table><p class=\"gap\">Quand les leviers sont en place, bascule la poignée rouge. <b>Si quelqu'un l'a encore dévissée</b>, cherche-la : le mécanicien la trempe n'importe où.</p>",
+    "cards": "<h3>Trois cartes postales</h3><p>Une par gare. Sur chacune, on voit l'horloge du quai.</p><table><tr><th>Gare</th><th>Horloge</th></tr><tr><td>Brumal</td><td>4 h 35</td></tr><tr><td>Sorbier</td><td>7 h 15</td></tr><tr><td>Givrine</td><td>10 h 50</td></tr></table><p class=\"gap\">Au dos, toujours la même phrase : « Ici, il est toujours cette heure-là. »</p>",
+    "stop": "<h3>Arrêt d'urgence</h3><p>Il faut <b>deux freins</b> : celui-ci, et celui de la locomotive. Et le train ne s'arrête qu'à une gare <b>demandée au tableau</b>, avec un billet.</p><p>Chaque voyageur descend <b>à l'heure de sa montre</b>. Les horloges des gares sont arrêtées, chacune à son heure.</p><p class=\"gap\">Les cartes postales des gares ? Le mécanicien me les a encore empruntées.</p>",
+    "rule": "<h3>Arrêt d'urgence</h3><p>Il faut <b>deux freins</b> : celui-ci, et celui de la voiture. Sans arrêt demandé, le train ralentit, puis repart.</p><p>Celui-ci est plombé. <b>La pince est dans la caisse à outils.</b></p><p class=\"gap\">J'ai oublié le code. Le steward l'a noté quelque part.</p>"
   },
   "lines": {
-    "wrongLineOther": [
-      "*Un levier grince quelque part. Le train n'a pas changé de voie."
+    "brake": [
+      "*Le frein mord, mais il en faut un deuxième."
     ],
-    "brakeMine": [
-      "*Le frein mord, mais une seule main ne suffit pas."
+    "box": [
+      "*Trois déclics. La caisse à outils s'ouvre."
     ],
-    "brakeTheirs": [
-      "*L'autre tire le frein. Vite, tire le tien."
-    ],
-    "stop": [
-      "*Deux mains, un seul frein. Les roues crient, et le quai s'arrête.",
+    "leave": [
+      "*Deux mains, deux freins. Les roues crient, et le quai s'arrête.",
       "Ah. Déjà le matin.",
       "Je ne vous en veux pas. On ne peut pas dormir toujours. Descendez : c'est votre gare."
+    ],
+    "flip": {
+      "hat": [
+        "*Pas de café. Au fond, une poignée rouge."
+      ]
+    },
+    "look": {
+      "pot": [
+        "*Une cafetière."
+      ],
+      "box": [
+        "*Une caisse à outils. Elle est fermée par trois molettes."
+      ],
+      "open": [
+        "*Les molettes ne servent plus à rien."
+      ]
+    },
+    "far": {
+      "wrongLine": [
+        "*Un levier grince quelque part. Le train n'a pas changé de voie."
+      ],
+      "brake": [
+        "*L'autre tire son frein. À toi."
+      ],
+      "early": [
+        "*À l'autre bout du train, quelqu'un a tiré le frein. Le train repart : aucun arrêt n'est demandé."
+      ],
+      "wrongStop": [
+        "*L'autre a tiré le frein, mais l'heure de cette gare n'est pas la bonne. La demande s'éteint."
+      ],
+      "ask": [
+        [
+          "*Une cloche sonne. L'autre demande un arrêt : Brumal."
+        ],
+        [
+          "*Une cloche sonne. L'autre demande un arrêt : Sorbier."
+        ],
+        [
+          "*Une cloche sonne. L'autre demande un arrêt : Givrine."
+        ]
+      ],
+      "speed": [
+        [
+          "*Le train ralentit."
+        ],
+        [
+          "*Le train reprend son allure."
+        ],
+        [
+          "*Le train accélère franchement."
+        ]
+      ]
+    }
+  },
+  "hints": {
+    "brake": [
+      "L'arrêt est demandé. Il faut deux freins, un à chaque bout du train.",
+      "Tire ta poignée rouge, et demande à l'autre de tirer la sienne."
+    ],
+    "ask": [
+      "Quelle gare demander ? Le voyageur de la 7 descend à l'heure de sa montre.",
+      "Lis la montre à voix haute. L'autre a des cartes postales des gares, dans la caisse à outils.",
+      "La montre dit 10 h 50. C'est l'heure de Givrine."
     ]
   },
   "station": {
-    "goals": [
-      [
-        "Rallumer la voiture",
-        "Le boîtier est à droite de la porte, devant toi. Seule la locomotive voit les signaux."
-      ],
-      [
-        "Retrouver la bonne ligne",
-        "Compte les ponts d'une gare à la suivante. Ton tableau est derrière toi, les leviers sont dans la locomotive."
-      ],
-      [
-        "Croire le reflet",
-        "Attends le tunnel, et regarde dans la vitre. Les interrupteurs sont dans la locomotive."
-      ],
-      [
-        "Arrêter le train à la bonne gare, ensemble",
-        "La montre de la couchette 7 dit laquelle. Tirez les deux freins après le panneau jaune."
-      ],
-      [
-        "Terminus",
-        ""
-      ]
-    ],
-    "tips": {
-      "line": "Le tableau donne le numéro de la ligne. Dis-le à la locomotive.",
-      "lamps": "Dis à l'autre quelles lampes le reflet allume. Lis les numéros."
+    "lines": {
+      "far": {
+        "route": [
+          "*Le train penche doucement, et prend une autre voie sous la même neige. Sur le tableau des arrêts, un volet de laiton remonte.",
+          "C'était la ligne du matin. Je ne la prends jamais. Le matin me rend nerveux."
+        ],
+        "berth": [
+          "*La voiture et son reflet sont enfin d'accord. Le rideau de la couchette 7 s'ouvre.",
+          "Moins fort, s'il vous plaît. S'il se réveille, je ne sais pas ce que nous deviendrons."
+        ]
+      }
     },
-    "hints": [
-      [
-        "D'ici, tu ne vois que le dos des signaux. Demande leurs couleurs à la locomotive.",
-        "Le premier est celui qui suit la sortie du tunnel. L'autre peut les noter sur un tour complet.",
-        "Si vous hésitez, attendez le tunnel suivant, et recommencez ensemble.",
-        "De gauche à droite : jaune, vert, vert, rouge."
+    "hints": {
+      "signals": [
+        "Le boîtier à quatre lentilles attend les couleurs des signaux. D'ici, tu ne connais que leur ordre.",
+        "Ouvre la couchette 1 : un enfant a dessiné les signaux, avec un signe pour chacun. Le train va vers la gauche.",
+        "Dans l'ordre : le sapin, l'étoile, la lune, le cœur. Demande leurs couleurs à la locomotive.",
+        "De gauche à droite, sur le boîtier : jaune, vert, vert, rouge."
       ],
-      [
-        "Un pont se voit et s'entend : ses poutres claquent devant les vitres.",
-        "Compte les ponts entre deux gares, puis cherche la seule ligne du tableau qui convient.",
-        "Il y a deux ponts entre Brumal et Sorbier, et trois entre Sorbier et Givrine.",
+      "line": [
+        "Le tableau compte les ponts entre les gares. Quelqu'un les a comptés aussi, à sa façon.",
+        "Regarde le tricot de la couchette 3 : une rayure par pont, un bord rouge par gare.",
+        "Deux ponts, puis trois, puis un.",
         "C'est la ligne 2. Dis-le à la locomotive : elle a le réglage des leviers."
       ],
-      [
-        "Dans le tunnel, regarde les lampes des couchettes dans la vitre, puis derrière toi.",
-        "Un miroir échange la gauche et la droite. Dis les numéros, pas les places.",
-        "Le reflet montre quatre lampes allumées, une seule par colonne.",
+      "lamps": [
+        "Dans le tunnel, les vitres montrent la voiture. Demande à l'autre d'y mettre le train au pas.",
+        "Compare les lampes et leur reflet. Dis les numéros, pas les places.",
+        "Le reflet montre quatre lampes allumées, une seule par colonne. Les interrupteurs sont dans la locomotive.",
         "Il faut allumer 1, 4, 6 et 7, et éteindre toutes les autres."
       ],
-      [
-        "Va voir la couchette 7 : une montre pend à côté du dormeur.",
-        "Elle dit 10 h 50. Regarde les horloges sur les quais pendant que le train ralentit.",
-        "C'est l'heure de Givrine, la dernière gare avant le tunnel.",
-        "Quand le disque jaune qui précède Givrine passe, tirez tous les deux le frein dans les cinq secondes."
+      "code": [
+        "Le mot de la malle est pour le mécanicien.",
+        "Lis-le, puis cherche les numéros des couchettes dont il parle.",
+        "Le tricot est dans la 3, l'uniforme dans la 5, l'ours dans la 1."
+      ],
+      "wait": [
+        "L'autre a sans doute de quoi avancer. Décris-lui ce que tu vois.",
+        "Il reste peut-être un rideau fermé. Sinon, demande où en est la locomotive."
       ]
-    ],
-    "docs": [
-      "<h3>Panne d'éclairage</h3><p>La voiture ne se rallume que si le boîtier répète <b>les quatre signaux de la voie</b>, de gauche à droite.</p><p>D'ici, on ne voit que leur dos. <b>Seule la locomotive les voit de face.</b></p><p class=\"gap\">Mettez-vous d'accord sur le premier. L'autre a la règle.</p>",
-      "<h3>Tableau des lignes</h3><p>Nombre de ponts d'une gare à la suivante.</p><table><tr><th>Ligne</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>3</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>3</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>5</td><td>1</td><td>3</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr></table><p class=\"gap\">Le train croit suivre une ligne, et en suit une autre. Trouve laquelle tu vois vraiment. Les aiguillages se règlent dans la locomotive.</p>",
-      "<h3>À propos des vitres</h3><p>En plein air, elles montrent le dehors. <b>Dans le tunnel, elles montrent la voiture</b>, comme n'importe quelle vitre la nuit.</p><p>Mais les lampes n'y sont pas les mêmes, et quelqu'un s'y tient debout.</p><p class=\"gap\">C'est le reflet qui a raison. Mettez les vraies lampes d'accord avec lui. Un miroir échange la gauche et la droite, mais il ne change pas les numéros.</p>",
-      "<h3>Arrêt d'urgence</h3><p>Le voyageur de la couchette 7 doit descendre <b>à l'heure de sa montre</b>. Elle est arrêtée. Les horloges des gares aussi, chacune à son heure.</p><p>Il faut <b>deux freins</b> : celui-ci, et celui de la locomotive.</p><p class=\"gap\">Le moment, c'est l'autre qui le connaît. Une main ne tient le frein que quelques secondes.</p>"
-    ]
+    }
   },
   "surface": {
-    "spots": {
-      "signals": "Voie",
-      "line": "Leviers",
-      "lamps": "Interrupteurs",
-      "brake": "Frein"
-    },
-    "goals": [
-      [
-        "Rallumer la voiture",
-        "Regarde la voie devant toi, et dis à l'autre la couleur des quatre signaux."
-      ],
-      [
-        "Retrouver la bonne ligne",
-        "L'autre trouve le numéro de la ligne. Tu règles les leviers, à gauche."
-      ],
-      [
-        "Croire le reflet",
-        "Les interrupteurs sont à droite. L'autre voit, dans le tunnel, quelles lampes allumer."
-      ],
-      [
-        "Arrêter le train à la bonne gare, ensemble",
-        "L'autre sait à quelle gare. Tirez les deux freins juste après le panneau jaune."
-      ],
-      [
-        "Terminus",
-        ""
-      ]
-    ],
-    "tips": {
-      "signals": "Les signaux sont à droite de la voie. Note leurs couleurs, dans l'ordre.",
-      "line": "Touche un levier pour changer son cran, puis appuie sur le bouton rouge.",
-      "lamps": "Touche un interrupteur : la lampe de cette couchette s'allume ou s'éteint, dans la voiture.",
-      "brake": "Guette le disque jaune à droite de la voie, puis touche la poignée rouge."
-    },
     "lines": {
       "start": [
         "*Une secousse te réveille, debout aux commandes. Personne d'autre ici, et le train file dans un tunnel.",
         "Ne sifflez pas, je vous prie. Je suis NOCTURNE, la voix de ce train. Quelqu'un dort, couchette 7."
       ],
-      "lights": [
-        "*Derrière toi, la voiture s'illumine d'un bout à l'autre.",
-        "Voilà. Vous voyez, tout va bien. Nous roulons, et il neige."
-      ],
+      "look": {
+        "empty": [
+          "*Il n'y a plus rien ici."
+        ]
+      },
+      "take": {
+        "handle": [
+          "*Une poignée rouge, avec un bout carré. Elle sent le café."
+        ]
+      },
+      "far": {
+        "power": [
+          "*Derrière toi, la voiture s'illumine d'un bout à l'autre.",
+          "Voilà. Vous voyez, tout va bien. Nous roulons, et il neige."
+        ]
+      },
       "route": [
         "*Le train penche doucement, et prend une autre voie sous la même neige.",
         "C'était la ligne du matin. Je ne la prends jamais. Le matin me rend nerveux."
@@ -156,37 +185,54 @@
         "Doucement, à présent. S'il se réveille, je ne sais pas ce que nous deviendrons."
       ]
     },
-    "hints": [
-      [
-        "Les signaux se dressent à droite de la voie. Il y en a quatre par tour.",
-        "Le premier est celui qui suit la sortie du tunnel. La boucle dure un peu plus d'une minute et demie.",
-        "Il y en a un avant chacune des trois gares, et un après la dernière.",
-        "Dans l'ordre : jaune, vert, vert, rouge. L'autre les règle dans la voiture."
+    "hints": {
+      "log": [
+        "La voiture est dans le noir : elle a besoin des couleurs des signaux. Le mécanicien notait tout.",
+        "Ouvre l'armoire, derrière toi. Il y a un carnet de bord.",
+        "Le cœur est rouge, l'étoile et la lune sont vertes, le sapin est jaune. L'autre sait dans quel ordre ils viennent."
       ],
-      [
-        "Demande à l'autre quelle ligne correspond aux ponts. Compte-les avec lui.",
-        "Il y a deux ponts entre Brumal et Sorbier, et trois entre Sorbier et Givrine.",
-        "Avec ces nombres, le tableau de l'autre ne laisse qu'une ligne : la 2.",
-        "Levier 1 sur C, levier 2 sur A, levier 3 sur B. Puis appuie sur le bouton rouge."
+      "hat": [
+        "Le panneau des leviers a un trou carré : il lui manque une poignée.",
+        "Le mécanicien la trempe n'importe où. Regarde sur le banc, derrière toi.",
+        "Ouvre la cafetière, et prends la poignée."
       ],
-      [
-        "Ici, il n'y a pas de reflet. Demande à l'autre ce que montrent les vitres dans le tunnel.",
+      "handle": [
+        "Un bout carré, un trou carré.",
+        "Utilise la poignée à droite des trois leviers."
+      ],
+      "levers": [
+        "Il y a un réglage par ligne. L'autre peut trouver le numéro de la ligne.",
+        "Demande-lui combien de ponts séparent les gares, ou compte-les devant toi.",
+        "C'est la ligne 2.",
+        "Levier 1 sur C, levier 2 sur A, levier 3 sur B. Puis bascule la poignée rouge."
+      ],
+      "lamps": [
+        "Ici, il n'y a pas de reflet. Mets le train au pas dans le tunnel, et demande à l'autre ce que montrent les vitres.",
         "Demande des numéros de couchettes, pas des places : un miroir échange la gauche et la droite.",
-        "Le reflet montre quatre lampes allumées. Toutes les autres doivent être éteintes.",
         "Il faut allumer 1, 4, 6 et 7, et éteindre toutes les autres."
       ],
-      [
-        "Demande à l'autre ce que dit la montre du dormeur, et quelle gare a la même heure.",
-        "Un disque jaune annonce chaque quai. Compte à voix haute avant de tirer.",
-        "C'est Givrine, la dernière gare avant le tunnel.",
-        "Quand le disque jaune qui précède Givrine passe, tirez tous les deux le frein dans les cinq secondes."
+      "box": [
+        "La caisse à outils s'ouvre avec trois chiffres. Le steward les a écrits, dans la voiture.",
+        "Demande à l'autre ce que dit le mot de la malle : ce sont trois numéros de couchettes.",
+        "Le code est 3, 5, 1."
+      ],
+      "pliers": [
+        "La caisse est ouverte.",
+        "Prends la pince dans la caisse à outils."
+      ],
+      "seal": [
+        "Le frein est retenu par un plomb.",
+        "Utilise la pince sur le frein rouge, au milieu du pupitre."
+      ],
+      "cards": [
+        "L'autre doit choisir une gare, et la montre du dormeur dit l'heure.",
+        "Les cartes postales de la caisse à outils montrent l'heure de chaque gare.",
+        "10 h 50, c'est Givrine."
+      ],
+      "wait": [
+        "L'autre a sans doute de quoi avancer. Demande-lui ce qu'il y a dans la voiture.",
+        "Regarde aussi derrière toi : l'armoire, le banc."
       ]
-    ],
-    "docs": [
-      "<h3>Signaux de la voie</h3><p>Quatre signaux par tour, à droite de la voie. Rouge, vert ou jaune.</p><p><b>Le premier est celui qui suit la sortie du tunnel.</b></p><p class=\"gap\">La voiture est dans le noir. Elle a un boîtier à quatre lentilles, et personne là-bas ne voit les signaux de face.</p>",
-      "<h3>Réglage des aiguillages</h3><p>Trois leviers, trois crans. Un réglage par ligne.</p><table><tr><th>Ligne</th><th>Levier 1</th><th>Levier 2</th><th>Levier 3</th></tr><tr><td>1</td><td>A</td><td>C</td><td>B</td></tr><tr><td>2</td><td>C</td><td>A</td><td>B</td></tr><tr><td>3</td><td>B</td><td>B</td><td>C</td></tr><tr><td>4</td><td>C</td><td>B</td><td>A</td></tr><tr><td>5</td><td>A</td><td>B</td><td>C</td></tr><tr><td>6</td><td>B</td><td>C</td><td>A</td></tr></table><p class=\"gap\">Le numéro de la ligne se lit dans la voiture. Quand les leviers sont en place, appuie sur le bouton rouge.</p>",
-      "<h3>Éclairage des couchettes</h3><p>Un interrupteur par couchette, de 1 à 8.</p><p>D'ici, on ne sait pas lesquels il faut allumer. <b>Seules les vitres de la voiture le montrent, dans le tunnel.</b></p><p class=\"gap\">Demande les numéros, et fais répéter.</p>",
-      "<h3>Arrêt d'urgence</h3><p>Un disque <b>jaune</b>, à droite de la voie, annonce chaque quai.</p><p>Tirez le frein <b>juste après le disque</b>, tous les deux, dans les cinq secondes. Plus tôt ou plus tard, le train repart.</p><p class=\"gap\">La gare, c'est l'autre qui la connaît. Quand vous l'aurez choisie, compte à voix haute.</p>"
-    ]
+    }
   }
 }

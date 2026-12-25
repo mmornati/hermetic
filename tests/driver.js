@@ -17,7 +17,7 @@ export async function open(port, relay) {
 
   // Un joueur dans son propre navigateur. T : ses textes, avec ceux de son rôle.
   async function player(name, episode, lang, { viewport = PC, duo = false, role } = {}) {
-    const context = await browser.newContext({ viewport, locale: lang }), page = await context.newPage(); page.setDefaultTimeout(90000);
+    const context = await browser.newContext({ viewport, locale: lang }), page = await context.newPage(); page.setDefaultTimeout(+process.env.WAIT || 90000);
     page.on('pageerror', e => errors.push(`${name} : ${e}`)); page.on('console', m => m.type() === 'error' && errors.push(`${name} : ${m.text()}`));
     await page.route(u => u.protocol.startsWith('http') && u.port !== String(port), r => { errors.push(`${name} : appel extérieur vers ${r.request().url()}`); return r.abort(); });
     await page.addInitScript(() => { window.__test = true; });
