@@ -1,0 +1,165 @@
+{
+  "page": {
+    "title": "Nightwatch à deux · Hermetic",
+    "description": "Escape game 3D pour deux joueurs, dans le navigateur. Deux gardiens de nuit, chacun d'un côté d'une grille, dans un muséum sans courant.",
+    "canvas": "Vue 3D du muséum dans le noir"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 8, à deux",
+    "intro": "Votre première nuit de gardiens au muséum. Le courant a sauté, et une grille est tombée entre vous. Chacun a une lampe, et la moitié du musée. Il faudra vous parler."
+  },
+  "end": {
+    "title": "Fin de ronde.",
+    "text": "La ville se réveille. Derrière toi, dans la grande salle, la Dame est de nouveau sur son socle, exactement comme avant. Presque."
+  },
+  "roles": {
+    "station": {
+      "name": "À l'ouest",
+      "short": "Ouest",
+      "text": "La galerie : les chouettes, les pierres, le registre. Et un grand mur nu."
+    },
+    "surface": {
+      "name": "À l'est",
+      "short": "Est",
+      "text": "La grande salle : le squelette, le comptoir. Et la porte du gardien."
+    }
+  },
+  "lines": {
+    "start": [
+      "*Un claquement, une grille qui tombe, puis plus rien. Le portail est verrouillé, et il ne reste que vos lampes.",
+      "Deux nouveaux. On me gâte. Approchez vos lumières, que je vous voie."
+    ],
+    "look": {
+      "grille": [
+        "*La grille de sécurité. On voit la lampe de l'autre à travers, et un objet passerait entre les barreaux."
+      ]
+    },
+    "pass": {
+      "key": [
+        "*Tu passes la clé à travers la grille."
+      ],
+      "bar": [
+        "*Tu passes le pied-de-biche à travers la grille."
+      ],
+      "horn": [
+        "*Tu passes la corne à travers la grille."
+      ],
+      "clock": [
+        "*Tu passes le mouchard à travers la grille."
+      ]
+    },
+    "far": {
+      "pass": {
+        "key": [
+          "*L'autre te tend la clé à travers la grille."
+        ],
+        "bar": [
+          "*L'autre te tend le pied-de-biche à travers la grille."
+        ],
+        "horn": [
+          "*L'autre te tend la corne à travers la grille."
+        ],
+        "clock": [
+          "*L'autre te tend le mouchard à travers la grille."
+        ]
+      },
+      "box": {
+        "owl": [
+          "*Un déclic, de l'autre côté de la grille. L'autre a trouvé une boîte."
+        ],
+        "tile": [
+          "*Un déclic, de l'autre côté de la grille. L'autre a trouvé une boîte."
+        ],
+        "floor": [
+          "*Un déclic, de l'autre côté de la grille. L'autre a trouvé une boîte."
+        ],
+        "beetle": [
+          "*Un déclic, de l'autre côté de la grille. L'autre a trouvé une boîte."
+        ]
+      },
+      "seen": [
+        "*L'autre a posé sa lampe, et une ombre immense se dresse sur ton mur. Ta propre lampe l'efface à moitié."
+      ],
+      "office": [
+        "*Une porte s'ouvre, de l'autre côté de la grille."
+      ],
+      "crate": [
+        "*Des clous crient, dans la galerie."
+      ],
+      "round": {
+        "1": [
+          "*Un coup de cloche, dans les murs. L'autre a pointé une boîte."
+        ],
+        "2": [
+          "*Un coup de cloche, dans les murs. L'autre a pointé une boîte."
+        ],
+        "3": [
+          "*Un coup de cloche, dans les murs. L'autre a pointé une boîte."
+        ]
+      },
+      "roundNo": [
+        "*Un grincement. L'autre s'est trompé de boîte, et la ronde est à refaire."
+      ]
+    },
+    "leave": [
+      "*Quatre coups de cloche. Les lampes vacillent, et l'ombre de la Dame tourne la tête.",
+      "Ne me regardez pas comme ça. Tout le monde a droit à sa ronde."
+    ]
+  },
+  "hints": {
+    "owl": [
+      "Ton registre parle d'une copie. Et le gardien, dans son carnet, en parle aussi : demande à l'autre.",
+      "Éclaire les chouettes, lampe en main. Les vrais yeux renvoient la lumière.",
+      "Une seule chouette garde les yeux éteints. Touche-la.",
+      "C'est la deuxième en partant de la gauche."
+    ],
+    "floor": [
+      "L'autre a un registre, dans la galerie, qui parle du gardien et de ce qu'il a peint dans ce bureau.",
+      "Éteins ta lampe et regarde le sol du bureau.",
+      "Les pas mènent à un coin du plancher, à gauche en entrant. Touche les lames plus sombres."
+    ],
+    "bar": [
+      "L'autre a peut-être quelque chose à ouvrir. Demande-lui.",
+      "Les outils du gardien sont accrochés dans le bureau. Prends le pied-de-biche."
+    ],
+    "beetle": [
+      "Quatre scarabées, quatre couleurs, quatre molettes. Les numéros sont chez l'autre.",
+      "Dis à l'autre les couleurs, de gauche à droite. Il lui faut une pierre pour chacune.",
+      "De gauche à droite : 5, 8, 1, 3."
+    ],
+    "stones": [
+      "Tes pierres ont l'air ordinaires. Lis leur fiche, puis éteins ta lampe devant elles.",
+      "Quatre pierres brillent dans le noir. L'autre a quatre scarabées de ces couleurs : demande dans quel ordre, et donne les numéros."
+    ],
+    "shadow": [
+      "Le carnet du gardien raconte ce que faisait la Dame quand elle avait encore son nez.",
+      "Pose ta lampe sur le comptoir. L'autre verra le mur d'en face mieux que toi."
+    ],
+    "tile": [
+      "Quand la lampe de l'autre est sur le comptoir, regarde l'ombre sur ton mur aux fossiles.",
+      "La pointe de la corne tombe sur un carreau précis. Touche-le.",
+      "Rangée du haut, deuxième carreau en partant de la gauche."
+    ],
+    "clock": [
+      "Vous avez de quoi pointer bientôt. Le dépliant du comptoir dit avec quoi.",
+      "Le mouchard est accroché dans le bureau, à côté du manteau."
+    ],
+    "slab": [
+      "La ronde a un ordre, et le carnet de l'autre dit où il est gravé.",
+      "La vieille dalle est chez toi, au fond de la salle. Elle ne parle qu'en lumière rasante, et le support de lampe est de l'autre côté de la grille.",
+      "Demande à l'autre de poser sa lampe sur le support du mur du fond, et lis les sceaux de gauche à droite."
+    ],
+    "round": [
+      "La ronde se fait dans l'ordre de la vieille dalle. Elle est à l'ouest, et le support qui l'éclaire de côté est à l'est.",
+      "Utilise le mouchard sur chaque boîte, dans l'ordre des sceaux, et passe-le à travers la grille quand la suivante est chez l'autre.",
+      "Le mur aux fossiles, la chouette, puis le parquet du bureau et les scarabées."
+    ],
+    "pass": [
+      "Tu as quelque chose qui servirait à l'autre.",
+      "Prends l'objet en main, et touche la grille pour le passer."
+    ],
+    "wait": [
+      "Pour l'instant, c'est l'autre qui a de quoi avancer. Racontez-vous ce que vous voyez, et lisez-vous vos documents."
+    ]
+  }
+}

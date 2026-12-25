@@ -1,0 +1,294 @@
+{
+  "page": {
+    "title": "Nightwatch · Hermetic",
+    "description": "A 3D escape room in your browser. A natural history museum at night, a power cut, and one lamp. No goals, no markers: you search.",
+    "canvas": "3D view of the dark museum"
+  },
+  "title": {
+    "episode": "Hermetic, episode 8",
+    "intro": "Your first night as watchman at the natural history museum. The power has just failed, the bronze gates have locked themselves, and all you have is a lamp.",
+    "play": "Light the lamp",
+    "loading": "Loading the museum…"
+  },
+  "end": {
+    "title": "End of the round.",
+    "text": "The town is waking up. Behind you, in the great hall, the Lady stands on her plinth again, exactly as she was. Almost.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "ai": "THE LADY",
+  "tools": {
+    "lamp": "Lamp"
+  },
+  "items": {
+    "key": {
+      "name": "Brass key",
+      "text": "An old key, worn smooth by years in a pocket. It has some weight to it."
+    },
+    "bar": {
+      "name": "Crowbar",
+      "text": "Red, short, heavy. For things that are nailed shut."
+    },
+    "horn": {
+      "name": "Fossil horn",
+      "text": "A horn the colour of tea. The base is hollowed out to fit over bone."
+    },
+    "clock": {
+      "name": "Watchman's clock",
+      "text": "The watchman's time clock, in its leather case. Four seals on the dial, and a small keyhole on the side."
+    }
+  },
+  "room": {
+    "lady": [
+      "The Lady",
+      "One horn missing"
+    ],
+    "leaflet": "Welcome",
+    "guard": "Watchman",
+    "stones": "Minerals",
+    "crate": "Fragile",
+    "loans": "Loans",
+    "log": "My nights",
+    "plan": [
+      "Gallery",
+      "Great hall",
+      "Watchman"
+    ]
+  },
+  "docs": {
+    "leaflet": "<h3>Welcome to the museum</h3><p>At night, our collections are in the care of one watchman and a <b>time clock</b>, to be presented, on every round, to <b>four small iron boxes</b>.</p><p>Each box bears a seal, and the clock checks that the round is made <b>in order</b>. Once the round is complete, and only then, the bronze gates unlock.</p><p class=\"gap\">This mechanism needs no electricity. It dates from 1889 and has never failed.</p>",
+    "log": "<h3>My nights, a watchman's notebook</h3><p>For thirty years I have kept the boxes where visitors never look. Finding them is up to you, newcomer. It fills the first few nights.</p><p>One is behind somebody who sleeps badly. The others send my light back to me. <b>That one doesn't, not any more.</b></p><p>When the Lady still had her nose, I used to set the lamp <b>on the counter</b>, and she would show me where to look with the tip of her horn.</p><p>The round follows the order of the <b>old slab</b>. Face on, it has nothing to say to anyone. You have to talk to it <b>from the side</b>.</p><p class=\"gap\">And to get back in here without a lamp, I have my own little footsteps.</p>",
+    "loans": "<h3>Loans register</h3><table><tr><td>Workshop</td><td>One nose horn, cast to be redone. <b>Returned, in its crate, never fitted.</b></td></tr><tr><td>School</td><td>One hedgehog. Returned, offended.</td></tr><tr><td>Watchman</td><td>One jar of powder from the light-keeping stones. Reason: \"To paint my marks, in the office, on the floor.\"</td></tr><tr><td>Watchman</td><td>One owl. Reason: \"I'm keeping her for a while.\" <b>Replaced by a copy, painted wooden eyes.</b></td></tr></table>",
+    "stones": "<h3>Eight ordinary stones</h3><p>In the light, nothing sets them apart. And yet some of them <b>drink the light and give it back</b>, each in its own colour, once everything is dark.</p><p>The old watchmen used them to remember <b>things that should not be written down</b>.</p><p class=\"gap\">See also: the beetles in the great hall, which have the same colours, and never go out.</p>",
+    "crate": "<h3>Fragile</h3><p>From the restoration workshop, for the great hall.</p><p><b>One nose horn.</b> Fits onto the bone, no glue, no screws.</p><p class=\"gap\">Crate nailed shut. Do not open with your teeth.</p>"
+  },
+  "lines": {
+    "start": [
+      "*A loud clack, then nothing. The gates have locked behind you, and all that is left is your lamp.",
+      "A new one. Bring that light closer, let me see you. Don't be afraid, I have already eaten."
+    ],
+    "look": {
+      "bare": [
+        "*Only tickets and some small change are left."
+      ],
+      "beast": [
+        "*A head as long as your arm, with teeth the size of your fingers. At the end of the snout the bone is notched, as if a piece were missing."
+      ],
+      "ribs": [
+        "*Ribs, vertebrae, a tail that goes on for ever. Your shadow and hers mingle on the wall."
+      ],
+      "till": [
+        "*An old cash register. Empty."
+      ],
+      "slab": [
+        "*A large grey slab, worn down. Face on, it is perfectly smooth. Under your fingers, though, it catches."
+      ],
+      "hatch": [
+        "*A small cupboard, below the wheels. Shut."
+      ],
+      "door": [
+        "*The watchman's door. Locked."
+      ],
+      "globe": [
+        "*A globe from several wars ago. It still turns."
+      ],
+      "portrait": [
+        "*A former director, who looks as if they have been expecting you."
+      ],
+      "gate": [
+        "*The bronze gates. No handle on this side, and the bolts are inside the wall."
+      ],
+      "box": [
+        "*A small iron box, its seal, and a key on a chain. It is waiting to be presented with something."
+      ],
+      "stone": [
+        "*A grey stone, like the rest. Its number is written in front."
+      ],
+      "crystal": [
+        "*A drawing of a crystal, very careful, very dull."
+      ],
+      "crate": [
+        "*A crate, nailed shut on every side."
+      ],
+      "straw": [
+        "*Only straw is left."
+      ],
+      "ammonite": [
+        "*An ammonite older than everything else put together."
+      ],
+      "cup": [
+        "*A mug. The coffee went cold weeks ago."
+      ],
+      "coat": [
+        "*The watchman's coat. It smells of tobacco and mothballs."
+      ],
+      "cap": [
+        "*A cap, a little too big for you."
+      ],
+      "hook": [
+        "*An empty hook."
+      ],
+      "tools": [
+        "*A screwdriver, a hammer, a saw. Tidy and well used."
+      ],
+      "plan": [
+        "*A plan of the museum, with four small unlit bulbs. At the bottom, a crank."
+      ],
+      "dynamo": [
+        "*The crank hums. Four bulbs light up on the plan, then fade."
+      ]
+    },
+    "take": {
+      "key": [
+        "*You take the key."
+      ],
+      "bar": [
+        "*You take down the crowbar."
+      ],
+      "horn": [
+        "*You lift the horn out of the straw. It is heavier than it looks."
+      ],
+      "clock": [
+        "*You sling the watchman's clock over your shoulder. It goes tick, tock."
+      ]
+    },
+    "office": [
+      "*The key turns, and the door opens on a smell of cold coffee."
+    ],
+    "crate": [
+      "*The nails shriek, then give way. The lid swings back."
+    ],
+    "nose": [
+      "*The horn clicks into place.",
+      "Ah. At last I can point at things with my nose again."
+    ],
+    "seen": [
+      "*With the lamp set down, the Lady's shadow suddenly rears up on the opposite wall, enormous."
+    ],
+    "set": [
+      "*You set the lamp on its stand."
+    ],
+    "owlNo": [
+      "*Real feathers, and an eye that stares back. Nothing behind."
+    ],
+    "tileNo": [
+      "*A fossil, firmly set in the wall."
+    ],
+    "box": {
+      "owl": [
+        "*This one swings aside on its branch. Behind it, a small iron box with a seal."
+      ],
+      "tile": [
+        "*The tile turns on a hinge. Behind it, a small iron box with a seal."
+      ],
+      "floor": [
+        "*The floorboards lift. Underneath, a small iron box with a seal."
+      ],
+      "beetle": [
+        "*Four clicks. The cupboard opens on a small iron box with a seal."
+      ]
+    },
+    "round": {
+      "1": [
+        "*The little key turns in the clock. One stroke of a bell, somewhere in the walls."
+      ],
+      "2": [
+        "*A second stroke of the bell."
+      ],
+      "3": [
+        "*A third stroke of the bell. The gates shivered."
+      ]
+    },
+    "again": [
+      "*This box has already been stamped."
+    ],
+    "roundNo": [
+      "*The clock grinds, and its hands go back to zero. That was the wrong box. The round has to be done again."
+    ],
+    "nope": [
+      "*No, that is no use here."
+    ],
+    "leave": [
+      "*Four strokes of the bell. Your lamp flickers, and the Lady's shadow turns its head.",
+      "Don't look at me like that. Everyone is entitled to a round."
+    ]
+  },
+  "hints": {
+    "drawer": [
+      "Start where visitors are welcomed.",
+      "The counter, to the right of the skeleton, has a drawer.",
+      "Open the drawer in the counter and take the key."
+    ],
+    "door": [
+      "You have a key, and there is a locked door.",
+      "The watchman's door is in the wall, beyond the counter. Use the key on it."
+    ],
+    "owl": [
+      "The register in the gallery mentions a copy. Someone in this museum is not real.",
+      "Shine your lamp on the owls in the gallery, holding it in your hand. Real eyes send the light back.",
+      "Only one owl keeps its eyes dark. Touch it.",
+      "It is the fifth from the left."
+    ],
+    "floor": [
+      "The register in the gallery says the watchman painted marks on the office floor, with a strange powder.",
+      "In the office, put out your lamp and look at the floor.",
+      "The footsteps lead to a corner of the floor, on the left as you come in. Touch the darker boards."
+    ],
+    "bar": [
+      "The crate in the gallery is nailed shut. You need a tool.",
+      "The watchman's tools hang in the office. Take the crowbar."
+    ],
+    "crate": [
+      "Something in the gallery is nailed shut.",
+      "Use the crowbar on the crate, near the register."
+    ],
+    "horn": [
+      "The crate is open. Search the straw.",
+      "Take the horn from the crate."
+    ],
+    "nose": [
+      "Who is missing a horn?",
+      "Use the horn on the head of the great skeleton."
+    ],
+    "shadow": [
+      "The watchman's notebook tells what the Lady used to do when she still had her nose.",
+      "He used to set the lamp on the counter. There is a stand for it.",
+      "Touch the brass ring on the counter to set the lamp there."
+    ],
+    "tile": [
+      "Look at the shadow on the fossil wall when the lamp is on the counter.",
+      "The tip of the horn falls on one particular tile. Touch it.",
+      "Top row, second tile from the left."
+    ],
+    "beetle": [
+      "Four beetles, four colours, four wheels. Where have you seen numbers?",
+      "In the gallery, put out your lamp in front of the stones, and let your eyes adjust.",
+      "Four stones glow, each in one colour. Set each wheel to the number of the stone that matches the beetle's colour.",
+      "From left to right: 7, 6, 4, 2."
+    ],
+    "clock": [
+      "You have found the boxes, but you need something to present to them. The leaflet on the counter mentions it.",
+      "The watchman's clock hangs in the office, next to the coat."
+    ],
+    "round": [
+      "The leaflet says it: the round is made in order. And the notebook says where the order is carved.",
+      "The old slab, at the back of the great hall, only speaks when lit from the side. There is a lamp stand on the same wall.",
+      "Set the lamp on the stand on the back wall, then read the seals on the slab from left to right. Use the clock on each box in that order.",
+      "The office floor, the owl, the fossil wall, then the beetles."
+    ],
+    "wait": [
+      "Take another look around."
+    ],
+    "slab": [
+      "The leaflet says it: the round is made in order. And the notebook says where the order is carved.",
+      "The old slab, at the back of the great hall, only speaks when lit from the side. There is a lamp stand on the same wall.",
+      "Set the lamp on the stand on the back wall, then read the seals on the slab from left to right. Use the clock on each box in that order."
+    ],
+    "stones": [
+      "In the gallery, put out your lamp in front of the stones, and let your eyes adjust.",
+      "Four stones glow, each in one colour. Set each wheel to the number of the stone that matches the beetle's colour."
+    ],
+    "pass": [
+      "Take another look around."
+    ]
+  }
+}

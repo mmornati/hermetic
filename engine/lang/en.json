@@ -160,6 +160,10 @@
       "07-curio": {
         "number": "Episode 7",
         "story": "A cabinetmaker's study, full of trick furniture. Nothing in it is locked with a key."
+      },
+      "08-nightwatch": {
+        "number": "Episode 8",
+        "story": "A natural history museum at night, a power cut, and one lamp. You only see what you light. Alone, or for two, one on each side of a grille."
       }
     }
   }
