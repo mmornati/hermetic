@@ -136,6 +136,10 @@
       "03-tain": {
         "number": "Épisode 3",
         "story": "Deux personnes entrent dans la même pièce, chacune de son côté du miroir. L'une est en 1923, l'autre en 1983. Une seule date est la bonne."
+      },
+      "04-standstill": {
+        "number": "Épisode 4",
+        "story": "Minuit moins une. L'horloge s'est arrêtée, et tout le reste avec elle : la pluie, la foudre, un pigeon. Toi seul peux pousser le temps."
       }
     }
   }

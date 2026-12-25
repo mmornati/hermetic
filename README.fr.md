@@ -30,6 +30,14 @@ En solo. Tu orientes la serre pour amener le soleil, ou la nuit : certains indic
 
 À deux. Le miroir ne montre jamais ton reflet : il montre la salle de l'autre joueur, en direct, à soixante ans d'écart. Ce que l'un cache dans le passé, l'autre le retrouve, ou pas.
 
+## Épisode 4 : Standstill
+
+<a href="https://hermetic.mornati.net/episodes/04-standstill/"><img src="episodes/04-standstill/card.jpg" alt="L'intérieur d'une tour d'horloge, avec la foudre, la pluie et des éclats de verre arrêtés en l'air" width="100%"></a>
+
+> Minuit moins une. L'horloge s'est arrêtée, et tout le reste avec elle : la pluie, la foudre, un pigeon. Toi seul peux pousser le temps.
+
+En solo. Tu pousses le temps dans les deux sens, et toute la tour suit : les roues, la pluie, les éclats de verre.
+
 ## Lancer en local
 
 ```bash

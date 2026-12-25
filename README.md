@@ -42,6 +42,14 @@ Solo, in English and French. You steer the greenhouse to bring the sun, or the n
 
 For two, in English and French. The mirror never shows your reflection: it shows the other player's room, live, sixty years away. What one hides in the past, the other finds, or does not.
 
+## Episode 4: Standstill
+
+<a href="https://hermetic.mornati.net/episodes/04-standstill/"><img src="episodes/04-standstill/card.jpg" alt="Inside a clock tower, with lightning, rain and broken glass frozen in mid-air" width="100%"></a>
+
+> One minute to midnight. The clock has stopped, and everything else with it: the rain, the lightning, a pigeon. Only you can push time.
+
+Solo, in English and French. You push time forward and back, and the whole tower follows: every gear, raindrop and shard of glass is a pure function of the moment you choose.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.
@@ -93,7 +101,7 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 - [ ] Two players: one in the station, one at the surface
 - [x] Episode 2: Afterglow, a greenhouse in orbit
 - [x] Episode 3: Tain, two rooms and one mirror, for two
-- [ ] Episode 4: Standstill, a clock tower where time has stopped
+- [x] Episode 4: Standstill, a clock tower where time has stopped
 - [ ] Episode 5: Sleeper, a night train, solo or for two
 
 ## License

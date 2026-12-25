@@ -1,0 +1,9 @@
+/* Couleurs de Standstill, et la commande du temps */
+:root{--ink:#e9eefb;--deep:#0a0d15;--panel:#1b2233;--line:#4a5a7e;--voice:#ffc06a;--coral:#ff9a3c}
+button:hover{background:#2c3854}.go:hover{background:#ffb56e}#spots .now{background:#8a4a0ee6}#end{background:#f6e3c8f2;color:#1b1a2a}
+#time{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:min(620px,calc(100vw - 24px));pointer-events:auto;background:color-mix(in srgb,var(--deep) 82%,transparent);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+#time label{flex:1;text-align:center;font-size:14px;line-height:1.3}#time span{display:block;font-weight:600}
+#time button{min-width:48px;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}
+#t-at{width:100%;height:26px;margin:0;display:block;accent-color:var(--coral);cursor:pointer;touch-action:none}#t-at:focus-visible{outline:2px solid var(--coral);outline-offset:-1px;border-radius:4px}
+#talk{bottom:142px}
+@media (orientation:portrait){#read{bottom:142px;max-height:34vh}}
