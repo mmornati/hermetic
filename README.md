@@ -56,7 +56,7 @@ Solo, in English and French. You push time forward and back, and the whole tower
 
 > The train no longer stops at stations. In berth 7, someone has been asleep since departure.
 
-[Solo](https://hermetic.mornati.net/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.mornati.net/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The landscape is a real loop of track, and the puzzles are read from it.
+To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.mornati.net/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The clues are in the berths and the luggage. The landscape is a real loop of track that confirms them, a lever sets the speed of the train, and stops are requested in advance.
 
 ## Episode 6: Vacancy
 

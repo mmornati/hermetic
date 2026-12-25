@@ -6,9 +6,9 @@
   },
   "title": {
     "episode": "Hermetic, episode 5",
-    "intro": "The train no longer stops at stations. Outside there is snow, the northern lights, and always the same loop. In berth 7, someone has been asleep since departure.",
     "play": "Get on board",
-    "loading": "Warming up the car…"
+    "loading": "Warming up the car…",
+    "intro": "The train no longer stops at stations. Outside there is snow, the northern lights, and always the same loop. In berth 7, someone has been asleep since departure. In the others, the passengers have left things behind."
   },
   "ai": "NOCTURNE",
   "end": {
@@ -16,28 +16,18 @@
     "text": "It is daylight. In berth 7, the bed is unmade and still warm. You step down onto the platform, and you wake up.",
     "score": "Time: {min} min {s} s, with {hints}."
   },
-  "spots": {
-    "signals": "Signals",
-    "line": "Line",
-    "lamps": "Window",
-    "brake": "Brake"
-  },
-  "read": {
-    "signals": "Read the sheet",
-    "line": "Read the table",
-    "lamps": "Read the note",
-    "brake": "Read the rules"
-  },
   "tools": {
-    "watch": "Berth 7"
+    "pace": "Train speed"
   },
   "room": {
-    "papers": [
-      "SIGNALS",
-      "LINES",
-      "REFLECTIONS",
-      "STOPPING"
-    ],
+    "papers": {
+      "signals": "SIGNALS",
+      "lines": "LINES",
+      "stop": "STOPPING",
+      "log": "LOGBOOK",
+      "levers": "SWITCHES",
+      "rule": "STOPPING"
+    },
     "stops": [
       "Brumal",
       "Sorbier",
@@ -48,42 +38,42 @@
     "brake": "Emergency brake",
     "route": "Switch",
     "speed": "SPEED",
-    "watch": "*Someone is asleep, facing the wall. Their watch has stopped at 5:40."
+    "pace": "Speed",
+    "request": "Request stop"
   },
-  "goals": [
-    [
-      "Turn the lights back on",
-      "The box is to the right of the door, in front of you. It must repeat the four signals along the track."
-    ],
-    [
-      "Find the right line",
-      "Count the bridges from one station to the next. The selector is behind you."
-    ],
-    [
-      "Believe the reflection",
-      "Wait for the tunnel, and look into the window. The switches are below it."
-    ],
-    [
-      "Stop the train at the right station",
-      "The watch in berth 7 tells you which. Pull the brake after the yellow board."
-    ],
-    [
-      "End of the line",
-      ""
-    ]
-  ],
-  "tips": {
-    "signals": "Touch a lens to change its colour. The first one is on the left.",
-    "line": "Touch the number to change lines, then pull the red lever.",
-    "lamps": "Touch a switch: that berth's lamp changes. Drag the view to turn your head.",
-    "brake": "Watch for the yellow disc outside, then touch the red handle."
+  "items": {
+    "handle": {
+      "name": "Red handle",
+      "text": "A red ball, a rod and a square end. It has been unscrewed from something."
+    },
+    "key": {
+      "name": "Steward's key",
+      "text": "A brass key, too small for a door."
+    },
+    "pliers": {
+      "name": "Sealing pliers",
+      "text": "They put lead seals on. They also cut them off."
+    },
+    "ticket": {
+      "name": "Ticket",
+      "text": "Berth 7, one way. It has never been punched, and the destination has rubbed off."
+    }
+  },
+  "docs": {
+    "signals": "<h3>Lighting failure</h3><p>The car lights up again only if the box repeats <b>the four signals along the track</b>.</p><p>From left to right, in the order they go by. <b>The first is the one after the tunnel exit.</b></p><p class=\"gap\">If you do not want to watch for them, ask the child in berth 1, who spends all day drawing them.</p>",
+    "drawing": "<h3>A child's drawing</h3><p>Everything you can see from the window, from one end to the other: the track, the stations, the signals and the black hole of the tunnel.</p><p class=\"gap\">At the bottom, in big letters: “The trane comes out of the tunel. It makes smoke behind it.”</p>",
+    "lines": "<h3>Table of lines</h3><p>Number of bridges from one station to the next.</p><table><tr><th>Line</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>1</td><td>3</td><td>2</td></tr><tr><td>2</td><td>3</td><td>2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>5</td><td>3</td><td>1</td><td>2</td></tr><tr><td>6</td><td>1</td><td>2</td><td>3</td></tr></table><p class=\"gap\">The train believes it is on one line, and is on another. Set the number to the one it is really on, then throw the handle. <b>If the handle is gone</b>, someone does not want the line to be changed.</p>",
+    "scarf": "<h3>A label pinned to the knitting</h3><p>“I have been knitting since Brumal. <b>A red band at every station, a white stripe at every bridge.</b> That way, I know where I am.”</p><p class=\"gap\">“After one lap, I stopped. It was always the same.”</p>",
+    "glass": "<h3>About the windows</h3><p>In the open, they show the outside. <b>In the tunnel, they show the car</b>, but not quite the same one. The lamps are not the same, and someone is standing there.</p><p>The reflection is the one that is right. It likes the real lamps to agree with it. A mirror swaps left and right, but not the numbers.</p><p class=\"gap\">You can even see what the steward hides under the cap.</p>",
+    "cards": "<h3>Three postcards</h3><p>One for each station. Each one shows the clock on the platform.</p><table><tr><th>Station</th><th>Clock</th></tr><tr><td>Brumal</td><td>2:10</td></tr><tr><td>Sorbier</td><td>5:40</td></tr><tr><td>Givrine</td><td>8:20</td></tr></table><p class=\"gap\">On the back, always the same sentence: “Here, it is always this time.”</p>",
+    "stop": "<h3>Emergency stop</h3><p>The brake alone is not enough: the train slows, then picks up again. It stops only at a station <b>requested on the board</b>, with a ticket.</p><p>Every passenger gets off <b>at the time on their watch</b>. The station clocks have stopped, each at its own time.</p><p class=\"gap\">Brake sealed by the steward. The steward's tools are in the trunk, and the key never leaves the steward's side.</p>"
   },
   "lines": {
     "start": [
       "*A jolt wakes you, standing in a dark carriage. The train is racing through a tunnel.",
       "Keep your voice down, please. I am NOCTURNE, the voice of this train. Someone is asleep in berth 7."
     ],
-    "lights": [
+    "power": [
       "*The lamps come on one by one, all the way down the car.",
       "There. You see, all is well. We are moving, and it is snowing."
     ],
@@ -91,56 +81,217 @@
       "*The lever swings back by itself. This is not the line you see going past."
     ],
     "route": [
-      "*The train leans gently, and takes another track under the same snow.",
-      "That was the morning line. I never take it. Mornings make me nervous.",
-      "*In the tunnel, the windows will show the car. Look closely to see if it is the same one."
+      "*The train leans gently, and takes another track under the same snow. On the request board, a brass shutter rolls up.",
+      "That was the morning line. I never take it. Mornings make me nervous."
     ],
     "berth": [
-      "*The car and its reflection agree at last. A curtain opens.",
+      "*The car and its reflection agree at last. The curtain of berth 7 opens.",
       "Quieter, please. If they wake up, I do not know what will become of us."
     ],
     "early": [
-      "*The train slows, then picks up again. No station is announced here."
+      "*The train slows, then picks up again. No stop has been requested."
     ],
     "wrongStop": [
-      "*The train slows, then picks up again. This station's time is not the right one."
+      "*The train slows, then picks up again, and the request goes out. This station's time is not the right one."
     ],
-    "stop": [
+    "leave": [
       "*The wheels scream. For the first time, the platform stops in front of the window.",
       "Ah. Morning already.",
       "I do not blame you. No one can sleep forever. Step down: this is your station."
-    ]
+    ],
+    "sealed": [
+      "*The handle will not move: a brass wire and a lead seal are holding it."
+    ],
+    "cut": [
+      "*The wire snaps, the seal drops. The brake is free."
+    ],
+    "handle": [
+      "*The handle slots in. It moves."
+    ],
+    "trunk": [
+      "*The trunk opens."
+    ],
+    "slot": [
+      "*The ticket disappears into the slot. Three buttons can be pressed at last."
+    ],
+    "shuttered": [
+      "*The brass shutter is down. There is no way to slide a ticket in."
+    ],
+    "ask": [
+      [
+        "*A bell rings. Next stop requested: Brumal. All it needs now is the brake."
+      ],
+      [
+        "*A bell rings. Next stop requested: Sorbier. All it needs now is the brake."
+      ],
+      [
+        "*A bell rings. Next stop requested: Givrine. All it needs now is the brake."
+      ]
+    ],
+    "speed": [
+      [
+        "*The train slows down. There is time to look."
+      ],
+      [
+        "*The train goes back to its usual speed."
+      ],
+      [
+        "*The train races along. A lap takes only a few seconds now."
+      ]
+    ],
+    "nope": [
+      "*That does not belong here."
+    ],
+    "flip": {
+      "hat": [
+        "*Under the lid, no hat. A red handle, wrapped in tissue paper."
+      ],
+      "cap": [
+        "*The cap falls. A small key was hanging under it."
+      ],
+      "locker": [
+        "*The locker creaks. A logbook is hanging inside."
+      ]
+    },
+    "take": {
+      "handle": [
+        "*A red handle, with a square end."
+      ],
+      "key": [
+        "*The steward's key."
+      ],
+      "pliers": [
+        "*Sealing pliers. They cut, too."
+      ],
+      "ticket": [
+        "*You take the ticket from the blanket. The sleeper sighs, and does not move."
+      ]
+    },
+    "look": {
+      "empty": [
+        "*There is nothing left here."
+      ],
+      "asleep": [
+        "*The curtain is held from inside. Behind it, someone is breathing slowly."
+      ],
+      "bear": [
+        "*A teddy bear. Someone has made it a bed out of a handkerchief."
+      ],
+      "hat": [
+        "*A hatbox, empty. It smells of lavender."
+      ],
+      "knit": [
+        "*Wool, and two needles. The work is lying beside it."
+      ],
+      "novel": [
+        "*An open novel, and glasses. The page is folded where the train arrives."
+      ],
+      "uniform": [
+        "*The steward's uniform, neatly folded. The cap is missing."
+      ],
+      "trunk": [
+        "*A leather trunk. It is locked."
+      ],
+      "unmade": [
+        "*An unmade bed and slippers. It is still warm."
+      ],
+      "watch": [
+        "*The watch has stopped. The hands have not moved since departure."
+      ],
+      "sleeper": [
+        "*Someone is asleep, facing the wall. You feel as if you know the back of that head."
+      ],
+      "box": [
+        "*All four lenses are right. Best leave them alone."
+      ],
+      "dead": [
+        "*The switches click, and nothing happens. There is no power."
+      ],
+      "agree": [
+        "*The lamps agree with the reflection."
+      ],
+      "socket": [
+        "*A square hole, where a handle should be."
+      ],
+      "routed": [
+        "*The train is already on the right line."
+      ],
+      "shutter": [
+        "*A brass shutter, pulled down. There seem to be buttons behind it."
+      ],
+      "noTicket": [
+        "*A slot, and three buttons that will not move. No one stops a train without a ticket."
+      ],
+      "slotted": [
+        "*The ticket is in the machine."
+      ]
+    }
   },
-  "hints": [
-    [
-      "Look through the windows, on the right. Four coloured signals go by on every lap.",
-      "The first is the one after the tunnel exit. One loop takes a little over a minute and a half.",
-      "There is one before Brumal station, one before Sorbier, one before Givrine, and one after it.",
-      "From left to right: green, red, yellow, red."
+  "hints": {
+    "signals": [
+      "The box with four lenses, next to the door, wants the colours of the signals along the track. Someone has already noted them down.",
+      "Open the curtains of the berths. A child has drawn the track, in berth 1.",
+      "The train in the drawing comes out of the tunnel and goes left. So the first signal is on the right.",
+      "From left to right, on the box: green, red, yellow, red."
     ],
-    [
-      "You can see and hear a bridge: its girders flicker past the windows.",
-      "Count the bridges between two stations, then look for the only line in the table that fits.",
-      "There are two bridges between Brumal and Sorbier, and three between Sorbier and Givrine.",
-      "It is line 4. Set the number to 4, then pull the red lever."
+    "hat": [
+      "At the back of the car, the line selector has lost its handle.",
+      "Search the upper berths. A hatbox does not always hold a hat.",
+      "Open the box in berth 2, and take the handle."
     ],
-    [
-      "In the tunnel, look at the berth lamps in the window, then behind you.",
-      "A mirror swaps left and right. Trust the numbers, not the places.",
-      "The reflection shows four lamps lit, exactly one per column.",
+    "handle": [
+      "A square end, a square hole.",
+      "Use the handle on the selector, under the map of the line."
+    ],
+    "line": [
+      "The table counts the bridges between stations. Someone else has counted them too, in their own way.",
+      "Look at the knitting in berth 3: one stripe per bridge, one red band per station.",
+      "Two bridges, then three, then one.",
+      "It is line 4. Set the number to 4, then throw the red handle."
+    ],
+    "lamps": [
+      "In the tunnel, the windows show the car. Slow the train down to stay there longer.",
+      "Compare the berth lamps with their reflection. Trust the numbers, not the places.",
+      "The reflection shows four lamps lit, exactly one per column. The switches are under the middle window.",
       "Turn on 2, 3, 6 and 8, and turn off all the others."
     ],
-    [
-      "Go and look at berth 7: a watch is hanging next to the sleeper.",
-      "It says 5:40. Look at the clocks on the platforms while the train slows down.",
-      "That is the time at Sorbier, the second station after the tunnel.",
-      "When the yellow disc before Sorbier passes the window, pull the brake within five seconds. It comes right after the two bridges."
+    "cap": [
+      "The steward never parts with the key. And yet the cap has been left behind.",
+      "It hangs between berths 5 and 7. The reflection shows what is under it.",
+      "Touch the cap, then take the key."
+    ],
+    "trunk": [
+      "A small key, the lock of a trunk.",
+      "Use the key on the steward's trunk, in berth 5."
+    ],
+    "pliers": [
+      "The trunk is open.",
+      "Take the pliers, in the trunk in berth 5."
+    ],
+    "seal": [
+      "The brake is held by a lead seal.",
+      "Use the pliers on the red brake, between two windows."
+    ],
+    "ticket": [
+      "Berth 7 is open.",
+      "Take the ticket, on the sleeper's blanket."
+    ],
+    "slot": [
+      "A ticket, and a slot somewhere.",
+      "Use the ticket on the request board, next to the map of the line."
+    ],
+    "ask": [
+      "Which station should you ask for? The passenger in berth 7 gets off at the time on their watch.",
+      "Compare the watch with the station clocks: they are on the steward's postcards, and on the platforms.",
+      "The watch says 5:40. That is the time at Sorbier."
+    ],
+    "brake": [
+      "The stop is requested, and the brake is free.",
+      "Pull the red handle, between two windows."
+    ],
+    "wait": [
+      "Keep searching: some curtains are still closed.",
+      "Look at the berths, then at both ends of the car."
     ]
-  ],
-  "docs": [
-    "<h3>Lighting failure</h3><p>The car lights up again only if the box repeats <b>the four signals along the track</b>.</p><p>From left to right, in the order they go by. <b>The first is the one after the tunnel exit.</b></p><p class=\"gap\">Three possible colours: red, green, yellow. If you miss one, it will come round again. Everything does, on this line.</p>",
-    "<h3>Table of lines</h3><p>Number of bridges from one station to the next.</p><table><tr><th>Line</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>1</td><td>3</td><td>2</td></tr><tr><td>2</td><td>3</td><td>2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>5</td><td>3</td><td>1</td><td>2</td></tr><tr><td>6</td><td>1</td><td>2</td><td>3</td></tr></table><p class=\"gap\">The train believes it is on one line, and is on another. Tell it which one it really sees, and it will let itself be guided. One lap is not always enough: count carefully.</p>",
-    "<h3>About the windows</h3><p>In the open, they show the outside. <b>In the tunnel, they show the car</b>, like any window at night.</p><p>But it is not quite the same car. The lamps are not the same, and someone is standing in it.</p><p class=\"gap\">The reflection is the one that is right. Make the real lamps agree with it. A mirror swaps left and right, but it does not change the numbers.</p>",
-    "<h3>Emergency stop</h3><p>The train slows down in stations, and does not stop. A <b>yellow</b> disc announces each platform.</p><p>Pull the brake <b>just after the disc</b>. Any earlier or later, and the train picks up again.</p><p class=\"gap\">The passenger in berth 7 must get off <b>at the time on their watch</b>. It has stopped. So have the station clocks, each at its own time.</p>"
-  ]
+  }
 }

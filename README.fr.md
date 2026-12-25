@@ -44,7 +44,7 @@ En solo. Tu pousses le temps dans les deux sens, et toute la tour suit : les rou
 
 > Le train ne s'arrête plus aux gares. Dans la couchette 7, quelqu'un dort depuis le départ.
 
-[En solo](https://hermetic.mornati.net/episodes/05-sleeper/) dans la voiture-lits, ou [à deux](https://hermetic.mornati.net/episodes/05-sleeper/duo.html) : l'un dans la voiture, l'autre dans la locomotive, avec d'autres solutions. Le paysage est une vraie boucle de voie, et les énigmes s'y lisent.
+À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/05-sleeper/) dans la voiture-lits ou [à deux](https://hermetic.mornati.net/episodes/05-sleeper/duo.html) : l'un dans la voiture, l'autre dans la locomotive, avec d'autres solutions. Les indices sont dans les couchettes et les bagages. Le paysage, une vraie boucle de voie, les confirme ; un levier règle l'allure du train, et l'arrêt se demande à l'avance.
 
 ## Épisode 6 : Vacancy
 
