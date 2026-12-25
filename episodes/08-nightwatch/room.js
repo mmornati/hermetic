@@ -14,7 +14,7 @@ function wall(a, b, h, hole, m, at) {
   const g = new T.ExtrudeGeometry(s, { depth: .1, bevelEnabled: false, curveSegments: 24 }), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) / 6, u.getY(i) / 5); const o = mesh(g, m); at(o); return o;
 }
 const alongZ = x => o => { o.rotation.y = -PI / 2; o.position.x = x + .05; }; // le dessin est en (z, y), l'épaisseur en x
-const block = o => touchable(o, 'wall');
+const block = o => touchable(o, 'solid');
 const slab = (x0, x1, z0, z1, y, m, up, k = 1) => { const g = new T.PlaneGeometry(x1 - x0, z1 - z0), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * k, u.getY(i) * k); const o = mesh(g, m, (x0 + x1) / 2, y, (z0 + z1) / 2); o.rotation.x = up ? -PI / 2 : PI / 2; return o; };
 
 for (const o of [slab(-X, X, HALL.z0, HALL.z1, 0, M.floor, 1), slab(GAL.x0, GAL.x1 + .2, GAL.z0, GAL.z1, .002, M.plank, 1), slab(OFF.x0 - .2, OFF.x1, OFF.z0, OFF.z1, .002, M.plank, 1, .7)]) o.castShadow = false;
