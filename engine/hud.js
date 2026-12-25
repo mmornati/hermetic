@@ -20,12 +20,13 @@ pickers(); translate();
 
 // spots : [poste, position, décalage du bouton du document]. papers : objets 3D des documents. Les noms viennent des textes : spots.<poste> et read.<poste>.
 // tools : [nom, position, fonction, condition], des repères qui agissent sans quitter le centre de la salle. Textes : tools.<nom>.
+// Avec true en cinquième, l'outil devient un bouton de la barre du bas : il reste à portée partout, à un poste comme en regardant ailleurs.
 let papers = [], opened = 0, plan = () => '', spots = [], tools = [];
 const a = V(0, 0, 0), b2 = V(0, 0, 0), c3 = V(0, 0, 0);
 export function setupHud(o) {
   papers = o.papers; plan = o.plan || plan;
-  const button = (key, cls, f) => { const b = document.createElement('button'); b.dataset.t = key; b.textContent = t(key); b.className = cls; b.onclick = f; $('spots').append(b); return b; };
-  tools = (o.tools || []).map(([k, p, f, when = () => true]) => ({ p, when, b: button('tools.' + k, 'tool', f) }));
+  const button = (key, cls, f, to = 'spots') => { const b = document.createElement('button'); b.dataset.t = key; b.textContent = t(key); b.className = cls; b.onclick = f; $(to).append(b); return b; };
+  tools = (o.tools || []).map(([k, p, f, when = () => true, bar]) => ({ p, when, bar, b: button('tools.' + k, bar ? '' : 'tool', f, bar ? 'bar' : 'spots') }));
   spots = o.spots.map(([st, p, drop = .3], i) => {
     return { st, p, i, drop, b: button('spots.' + st, '', () => focus(st)), d: button('read.' + st, 'doc3', () => read(i)) };
   });
@@ -62,7 +63,7 @@ function place(b, p, stick) {
 }
 export function updateSpots() {
   const free = S.on && !S.focus && S.stage < spots.length;
-  for (const o of tools) { const ok = free && o.when(); o.b.hidden = !ok; if (ok) place(o.b, o.p, false); }
+  for (const o of tools) { if (o.bar) { o.b.hidden = !S.on || !o.when(); continue; } const ok = free && o.when(); o.b.hidden = !ok; if (ok) place(o.b, o.p, false); }
   for (const s of spots) {
     const now = s.i === S.stage; s.b.hidden = !free; s.b.className = now ? 'now' : ''; if (free) place(s.b, s.p, now);
     const ok = S.on && S.focus === s.st && papers[s.i].visible && $('read').hidden && C.p.distanceTo(C.tp) < .3; s.d.hidden = !ok;

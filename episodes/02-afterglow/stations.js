@@ -53,7 +53,7 @@ sheet(2, top, .5, .06, .0, .34, .42).rotation.x = -PI / 2;
 
 // le volant qui oriente la serre
 export const helm = group(-.98, 1.12, -3.15, .3); mesh(cyl(.045, 1.05), M.brass, -.98, .55, -3.22); mesh(cyl(.17, .05, 32), M.white, -.98, .04, -3.22); export const rim = new T.Group(); helm.add(rim);
-mesh(new T.TorusGeometry(.24, .022, 14, 56), M.bench, 0, 0, 0, rim); for (let k = 0; k < 8; k++) { const a = k * PI / 4, s = mesh(cyl(.011, .34, 10), M.brass, Math.sin(a) * .17, Math.cos(a) * .17, 0, rim); s.rotation.z = -a; mesh(new T.SphereGeometry(.022, 14, 10), M.bench, Math.sin(a) * .34, Math.cos(a) * .34, 0, rim); } mesh(cyl(.05, .09, 24), M.brass, 0, 0, 0, rim).rotation.x = PI / 2; export const helmZone = V(-.98, 1.62, -3.15);
+mesh(new T.TorusGeometry(.24, .022, 14, 56), M.bench, 0, 0, 0, rim); for (let k = 0; k < 8; k++) { const a = k * PI / 4, s = mesh(cyl(.011, .34, 10), M.brass, Math.sin(a) * .17, Math.cos(a) * .17, 0, rim); s.rotation.z = -a; mesh(new T.SphereGeometry(.022, 14, 10), M.bench, Math.sin(a) * .34, Math.cos(a) * .34, 0, rim); } mesh(cyl(.05, .09, 24), M.brass, 0, 0, 0, rim).rotation.x = PI / 2;
 
 // 4. les volets
 const SB = group(-1.55, 1.45, 3.95, PI - .4); touchable(mesh(box(.86, .96, .1, .04), M.white, 0, 0, 0, SB), 'shut'); mesh(box(.92, 1.02, .05, .04), M.bench, 0, 0, -.045, SB);
