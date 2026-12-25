@@ -1,0 +1,296 @@
+{
+  "page": {
+    "title": "Whiteout · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Une base polaire ensevelie sous la neige, une radio, et une tempête. Ni objectif, ni repère : tu fouilles.",
+    "canvas": "Vue 3D de la base polaire"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 9",
+    "intro": "Le blizzard t'a surpris sur la glace, et la base est sortie du blanc au dernier moment. Son équipe est partie il y a des années. La porte a cédé. Quelque part là-dedans, il y a une radio.",
+    "play": "Entrer",
+    "loading": "Chargement de la base…"
+  },
+  "end": {
+    "title": "Message reçu.",
+    "text": "Onze minutes plus tard, une lumière traverse le ciel vert, et tourne vers toi. Derrière elle, sur toutes les fréquences, une voix lit la météo. Clair, dit-elle. Clair, clair, clair.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "ai": "BORÉE",
+  "items": {
+    "shovel": {
+      "name": "Pelle à neige",
+      "text": "Fer rouge, manche en frêne. Elle a déjà beaucoup servi, et elle resservira."
+    },
+    "ice": {
+      "name": "Bloc de glace",
+      "text": "Toute l'eau du seau, prise d'un coup. Il y a quelque chose dedans. Quelque chose de jaune."
+    },
+    "key": {
+      "name": "Petite clé",
+      "text": "Du laiton, encore tiède. Une clé de cadenas, ou de casier."
+    },
+    "suit": {
+      "name": "Tenue de tempête",
+      "text": "Une combinaison orange, et un masque dont le verre renvoie le soleil. Avec ça, on tient dehors."
+    },
+    "crank": {
+      "name": "Manivelle",
+      "text": "Une poignée de bois, un bout à six pans. Elle fait tourner quelque chose de lourd."
+    }
+  },
+  "room": {
+    "diary": "Journal",
+    "team": "La dernière équipe",
+    "manual": "Groupe",
+    "cores": "Carottes",
+    "call": "Appel",
+    "north": "Nord",
+    "compass": [
+      "N",
+      "E",
+      "S",
+      "O"
+    ],
+    "channel": "Radio",
+    "cat": "Antenne"
+  },
+  "docs": {
+    "diary": "<h3>Journal de la base</h3><p><b>Mardi.</b> Cinq stations sur six ne répondent plus. Ilse a dessiné la dernière <b>du bout du doigt, sur le hublot</b>, un matin de grand froid. On ne la voit plus, mais une vitre, ça n'oublie pas.</p><p><b>Jeudi.</b> La clé du casier est tombée <b>dans le seau</b>. Le temps d'en rire, le seau avait gelé.</p><p><b>Vendredi.</b> On nous évacue ce soir. On laisse tout, même la soupe. La manivelle et la tenue sont au casier. Le traîneau est resté dehors, sous la neige.</p><p class=\"gap\">On a dit au revoir à Borée. Elle nous a donné la température.</p>",
+    "manual": "<h3>Groupe électrogène</h3><p>Un tuyau commun relie les trois cuves au moteur. Chaque cuve a sa vanne, et deux autres vannes coupent le tuyau. La dernière est la purge.</p><p>Levier <b>dans le sens du tuyau</b> : ouvert. Levier <b>en travers</b> : fermé.</p><ul><li>Une <b>seule</b> cuve à la fois, et pas une vide : une cuve vide envoie de l'air.</li><li>Regarder le verre. <b>Le carburant est ambré.</b> Ce qui est clair et reste au fond, c'est de l'eau.</li><li><b>La purge fermée</b>, sinon tout part par terre.</li></ul><p class=\"gap\">Ensuite, le bouton rouge, et prier.</p>",
+    "cores": "<h3>Lire une carotte</h3><p>Dix mètres de glace, en quatre tronçons. Quand ils se mélangent, suivre <b>la fissure bleue</b> : elle court d'un bout à l'autre sans jamais sauter.</p><p>Les bandes noires sont <b>des cendres de volcan</b>. La règle donne leur profondeur, en mètres.</p><p class=\"gap\">Cette carotte-ci ne quitte pas la table. La radio en a besoin, c'est écrit sur la caisse du traîneau.</p>",
+    "channel": "<h3>Matériel radio</h3><p>Pour ceux qui oublient toujours le canal de la base : il est <b>dans la glace, sur la table du labo</b>.</p><p>Trois éruptions, trois couches de cendre, trois chiffres. <b>La profondeur de chacune, de la surface vers le fond.</b></p><p class=\"gap\">Les volcans, eux, n'oublient pas.</p>",
+    "cat": "<h3>Avant de partir en chenillette</h3><p>L'antenne du mât ne porte que <b>droit devant elle</b>. La tourner vers la station qu'on veut appeler, <b>flèche rouge sur la bonne direction</b> de la rose des vents.</p><p>Il faut la manivelle. Un tour, un huitième de cadran.</p><p class=\"gap\">La base est au milieu de la carte. Le nord est en haut. On ne rit pas, c'est arrivé.</p>"
+  },
+  "lines": {
+    "start": [
+      "*La porte se referme derrière toi, et le vent baisse d'un ton. Tout est blanc de givre. Un haut-parleur crachote, très loin.",
+      "Ici Borée. Vent soixante nœuds, visibilité nulle, température intérieure moins vingt-deux. Présence humaine : une. C'est inhabituel."
+    ],
+    "breath": [
+      "*Tu souffles sur la vitre. Dans la buée, un dessin apparaît, tracé il y a longtemps."
+    ],
+    "power": [
+      "*Le moteur tousse, hésite, puis prend. Une lampe s'allume, puis une autre, puis toute la base.",
+      "Température intérieure : en hausse. Je n'avais pas dit cette phrase depuis longtemps."
+    ],
+    "stall": {
+      "leak": [
+        "*Le moteur s'étouffe. Quelque chose coule sur le sol, au bout du tuyau."
+      ],
+      "dry": [
+        "*Le moteur tourne à vide. Aucune cuve n'arrive jusqu'à lui."
+      ],
+      "air": [
+        "*Le moteur siffle et cale. Il avale de l'air."
+      ],
+      "water": [
+        "*Le moteur crachote et cale. Ce qu'il a bu n'était pas que du carburant."
+      ]
+    },
+    "core": [
+      "*Les quatre tronçons se touchent, et la fissure court d'un bout à l'autre. C'est de nouveau dix mètres de glace, dans l'ordre."
+    ],
+    "static": [
+      "*Tu appelles. Rien que du souffle, égal, de tous les côtés. L'antenne ne regarde personne."
+    ],
+    "faint": [
+      "*Tu appelles. Derrière le souffle, il y a bien une voix, mais sur un autre canal."
+    ],
+    "leave": [
+      "*Un déclic. Le souffle s'arrête net, et une voix toute proche dit ton nom de code.",
+      "On vous a cru perdus. Ne bougez pas, on arrive.",
+      "Ici Borée. Vent en baisse. Je confirme : quelqu'un a répondu."
+    ],
+    "lab": [
+      "*Tu creuses. La neige cède d'un coup, et le couloir du labo est libre."
+    ],
+    "sled": [
+      "*Sous la bosse, un traîneau, et une caisse avec une affiche."
+    ],
+    "cold": [
+      "*La plaque est glacée. Il n'y a pas de courant."
+    ],
+    "melt": [
+      "*La glace fond en chantant. Il reste une petite clé au fond de la poêle."
+    ],
+    "locker": [
+      "*La clé tourne. Le casier s'ouvre."
+    ],
+    "mast": [
+      "*La manivelle s'emboîte. Là-haut, l'antenne frémit."
+    ],
+    "nope": [
+      "*Ça n'a rien à faire ici."
+    ],
+    "take": {
+      "shovel": [
+        "*Une pelle. Ici, c'est la clé de presque tout."
+      ],
+      "ice": [
+        "*Le bloc se décolle du seau. Il est lourd, et il y a quelque chose dedans."
+      ],
+      "key": [
+        "*Une petite clé, encore tiède."
+      ],
+      "suit": [
+        "*La tenue est raide, mais entière. Le dehors devient possible."
+      ],
+      "crank": [
+        "*Une manivelle, plus lourde qu'elle n'en a l'air."
+      ]
+    },
+    "look": {
+      "meal": [
+        "*Deux bols, un thermos. La soupe a gelé dans les cuillères."
+      ],
+      "stove": [
+        "*Un poêle électrique, avec une poêle dessus. Il chauffe s'il a du courant."
+      ],
+      "pan": [
+        "*La poêle est vide, et encore chaude."
+      ],
+      "bucket": [
+        "*Un seau vide."
+      ],
+      "locker": [
+        "*Un casier de fer, avec une petite serrure."
+      ],
+      "peg": [
+        "*Il n'y a plus rien ici."
+      ],
+      "bunk": [
+        "*Une couchette bien faite, pour quelqu'un qui comptait revenir."
+      ],
+      "team": [
+        "*Quatre personnes qui plissent les yeux au soleil."
+      ],
+      "map": [
+        "*La base au milieu, six stations autour. Chacune a son dessin."
+      ],
+      "motor": [
+        "*Le groupe électrogène. Froid, mais entier."
+      ],
+      "running": [
+        "*Le moteur ronronne. Mieux vaut ne plus rien toucher."
+      ],
+      "tanks": [
+        "*Trois cuves, un cadran et un tube de verre sur chacune."
+      ],
+      "toolbox": [
+        "*Des clés plates, et un sandwich qui a l'âge de la base."
+      ],
+      "core": [
+        "*La carotte est en ordre. La règle court juste devant."
+      ],
+      "scope": [
+        "*Un microscope. Dans l'oculaire, une bulle d'air de dix mille ans."
+      ],
+      "rack": [
+        "*Des dizaines de carottes, rangées par siècle."
+      ],
+      "mic": [
+        "*Le micro a gardé une trace de rouge à lèvres."
+      ],
+      "radio": [
+        "*Un vieux poste à lampes. Trois molettes, un bouton d'appel, et une aiguille qui dit si quelqu'un écoute."
+      ],
+      "dead": [
+        "*Rien. La radio n'a pas de courant."
+      ],
+      "drift": [
+        "*Un éboulis de neige tassée bouche le passage. À mains nues, c'est sans espoir."
+      ],
+      "exit": [
+        "*La sortie. Dehors, c'est moins quarante et du vent. Pas dans cette tenue."
+      ],
+      "heap": [
+        "*Une bosse de neige, avec un fanion rouge et un bout de bois courbé qui dépasse."
+      ],
+      "mast": [
+        "*Le mât de l'antenne. Au pied, un treuil, avec un trou à six pans."
+      ],
+      "rose": [
+        "*Une rose des vents, et une flèche rouge qui suit l'antenne."
+      ],
+      "cat": [
+        "*Une chenillette. Le réservoir est vide, la radio arrachée. Il reste ses papiers sur la portière."
+      ]
+    }
+  },
+  "hints": {
+    "shovel": [
+      "La neige est partout, même là où tu veux passer. Il te faut de quoi creuser.",
+      "Va voir dans l'atelier, à gauche en regardant la table.",
+      "La pelle est appuyée au mur, derrière toi en entrant dans l'atelier."
+    ],
+    "gen": [
+      "Il fait froid et noir. Il y a un moteur dans l'atelier.",
+      "Lis le manuel sur l'établi, puis regarde le verre de chaque cuve.",
+      "Le bon carburant est dans la cuve C. Il doit traverser tout le tuyau, sans que A ni B ne s'en mêlent.",
+      "Ouvre la vanne C et les deux vannes du tuyau, ferme A, B et la purge. Puis le bouton rouge."
+    ],
+    "sled": [
+      "Le journal parle de quelque chose resté dehors.",
+      "Dehors, une bosse de neige porte un fanion rouge.",
+      "Utilise la pelle sur la bosse au fanion."
+    ],
+    "drift": [
+      "Un couloir de la salle commune est bouché par la neige.",
+      "Utilise la pelle sur l'éboulis, à droite de la salle commune."
+    ],
+    "ice": [
+      "Le journal raconte où est passée la clé du casier.",
+      "Regarde dans le seau, à côté du poêle."
+    ],
+    "melt": [
+      "Il y a une clé dans ce bloc. Il faut du chaud.",
+      "Pose le bloc de glace sur le poêle."
+    ],
+    "key": [
+      "La glace a fondu. Regarde dans la poêle.",
+      "Prends la petite clé, sur le poêle."
+    ],
+    "locker": [
+      "Cette clé est petite. Qu'est-ce qui ferme avec une petite serrure ?",
+      "Utilise la clé sur le casier vert de la salle commune."
+    ],
+    "take": [
+      "Le casier est ouvert. Tu as tout pris ?",
+      "Prends la tenue orange et la manivelle."
+    ],
+    "crank": [
+      "La manivelle fait tourner quelque chose de lourd, dehors.",
+      "Avec la tenue, passe par la porte orange de l'atelier et va jusqu'au mât.",
+      "Utilise la manivelle sur le treuil, au pied du mât."
+    ],
+    "window": [
+      "Une seule station répond encore. Le journal dit qui l'a dessinée, et sur quoi.",
+      "Fais comme elle : touche la vitre du hublot, dans la salle commune."
+    ],
+    "aim": [
+      "L'antenne ne porte que droit devant elle. Où est la station du hublot ?",
+      "Cherche le dessin du hublot sur la carte de la salle commune, et retiens sa direction depuis la base.",
+      "Tourne la manivelle du mât jusqu'à ce que la flèche rouge soit entre l'est et le sud."
+    ],
+    "cores": [
+      "Quatre morceaux de glace, sur la table lumineuse du labo. Ils ne sont pas dans l'ordre.",
+      "Suis la fissure bleue : d'un morceau à l'autre, elle doit continuer à la même hauteur. Touche deux tronçons pour les échanger.",
+      "La fissure part du haut à gauche, plonge, remonte tout en haut, plonge encore, et finit au milieu."
+    ],
+    "call": [
+      "Tout est prêt. Il manque le canal, et une affiche dehors dit où le lire.",
+      "Lis la profondeur des trois bandes de cendre sur la règle du labo, de gauche à droite.",
+      "Sous le dôme, règle la radio sur 3, 4, 8, puis appelle."
+    ],
+    "wait": [
+      "Regarde encore autour de toi."
+    ],
+    "tanks": [
+      "Il fait froid et noir. Il y a un moteur dans l'atelier.",
+      "Lis le manuel sur l'établi, puis regarde le verre de chaque cuve."
+    ],
+    "pass": [
+      "Regarde encore autour de toi."
+    ]
+  }
+}

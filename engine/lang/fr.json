@@ -164,6 +164,10 @@
       "08-nightwatch": {
         "number": "Épisode 8",
         "story": "Un muséum la nuit, une panne de courant, et une seule lampe. On n'y voit que ce qu'on éclaire. Seul, ou à deux de chaque côté d'une grille."
+      },
+      "09-whiteout": {
+        "number": "Épisode 9",
+        "story": "Une base polaire sous la neige, une tempête, et une radio qui marche encore. Les salles se rouvrent une à une. Seul, ou à deux : l'un dedans, l'autre dehors."
       }
     }
   }

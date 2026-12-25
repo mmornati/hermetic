@@ -1,0 +1,6 @@
+/* Couleurs de Whiteout */
+:root{--ink:#eaf3fa;--deep:#060b14;--panel:#121d2b;--line:#48617a;--voice:#8fe0ff;--coral:#ff9a4a}
+button:hover{background:#21344a}.go:hover{background:#ffb272}#end{background:#e4eef4f2;color:#13202c}
+#docs-all{background:#dbe4e8;color:#17222c}
+/* à deux, la barre passe sur deux lignes au téléphone : le sac remonte */
+@media (max-width:520px){[data-mode=duo] #bag{bottom:124px}[data-mode=duo] #look,[data-mode=duo] #held{bottom:194px}[data-mode=duo] #read{bottom:194px;max-height:42vh}}

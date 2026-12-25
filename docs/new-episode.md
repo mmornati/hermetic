@@ -21,6 +21,8 @@ Vacancy est le modèle : pas d'étapes, pas d'objectif, plusieurs pistes ouverte
 - `setupHud({ quest: { hint, docs } })` retire l'objectif et les repères, et limite les documents à ceux qui ont été lus.
 - `engine/search.js` fournit le sac (`state.bag`), l'examen d'un objet et son usage. `setupSearch({ items })` reçoit de quoi construire chaque objet, et `thing(objet, poste, nom, fonction)` rend une chose touchable, qui envoie `act('use', [objet, nom])` si le joueur tient quelque chose.
 - Un lieu à plusieurs salles, comme Nightwatch : `home` dans chaque poste dit où l'on revient en reculant, `walk([points])` fait marcher, et une chose touchable de poste `'solid'` cache ce qu'il y a derrière elle.
+- Un lieu où les salles se rouvrent peu à peu, comme Whiteout : `makeWalk({ points, links, start, can })` de `engine/walk.js` trouve le chemin d'une salle à l'autre, et `can` dit quelles portes sont ouvertes.
+- `once: true` dans `setupSearch()` : l'objet en main retourne au sac après chaque essai, réussi ou non.
 - À deux, chacun a son sac : donne `bag` à `setupSearch()`, et un rôle à `lead(état, rôle)`. Nightwatch se joue seul ou à deux avec le même `main.js`.
 - Tout ce qui a l'air utilisable répond, et chaque poste se trouve en touchant la pièce : `search()`, dans `tests/driver.js`, le vérifie (`reachable`, `visible`).
 

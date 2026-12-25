@@ -1,0 +1,45 @@
+// Matières de la base, et ses mesures. x : de la sortie (-) au dôme de la radio (+). Le plancher est à 0, la neige à GROUND.
+import * as T from 'three';
+import { PI, rnd } from '../../engine/core.js';
+import { canvas, tex, pbr } from '../../engine/build.js';
+
+export const HUTS = { G: [-9.4, -4.4, 2.15], C: [-3, 3, 2.5], L: [4.4, 9.4, 2.15] }, GROUND = 3.2, DOME = { x: 12.7, y: 1.35, r: 1.8 }, DOORW = 1.05, DOORH = 2.02, EXITX = -9.4;
+export const COLD = { frost: { value: 1 }, glow: { value: 0 } }; // frost : 1, tout est blanc de givre
+const std = o => new T.MeshStandardMaterial({ metalness: 0, roughness: .6, ...o });
+// Le givre pousse par plaques sur tout ce qui est dans la base, et recule quand le chauffage revient
+function frosty(m, k = 1) {
+  m.onBeforeCompile = s => {
+    s.uniforms.frost = COLD.frost; s.vertexShader = 'varying vec3 fw,fn;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nfw=(modelMatrix*vec4(transformed,1.)).xyz;fn=normalize(mat3(modelMatrix)*objectNormal);');
+    s.fragmentShader = `varying vec3 fw,fn;uniform float frost;float fh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+      float fnz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(fh(i),fh(i+vec3(1,0,0)),f.x),mix(fh(i+vec3(0,1,0)),fh(i+vec3(1,1,0)),f.x),f.y),mix(mix(fh(i+vec3(0,0,1)),fh(i+vec3(1,0,1)),f.x),mix(fh(i+vec3(0,1,1)),fh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + s.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      float fq=fnz(fw*1.7)*.55+fnz(fw*6.)*.28+fnz(fw*23.)*.17;float fk=smoothstep(.62,.9,fq+frost*.52*${k.toFixed(2)}+max(0.,fn.y)*.12*frost)*(.25+.75*frost);float fs=fnz(fw*90.);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.85,.95)*(.82+.3*fs),fk*.88);roughnessFactor=mix(roughnessFactor,.55+.4*fs,fk);`).replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor*=1.-fk*.9;');
+  };
+  m.customProgramCacheKey = () => 'frost' + k; return m;
+}
+const speck = (g, w, h, list, n, a, r) => { for (let i = 0; i < n; i++) { g.globalAlpha = rnd(a); g.fillStyle = list[i % list.length]; g.beginPath(); g.arc(rnd(w), rnd(h), .4 + rnd(r), 0, 7); g.fill(); } g.globalAlpha = 1; };
+// Tôle ondulée peinte, avec ses rivets et ses coulures
+const tin = (base, line) => canvas(1024, 1024, (g, w) => { g.fillStyle = base; g.fillRect(0, 0, w, w); for (let x = 0; x < w; x += 32) { const q = g.createLinearGradient(x, 0, x + 32, 0); q.addColorStop(0, '#0005'); q.addColorStop(.35, '#fff3'); q.addColorStop(.6, '#fff0'); q.addColorStop(1, '#0006'); g.fillStyle = q; g.fillRect(x, 0, 32, w); } g.fillStyle = line; for (let y = 0; y < w; y += 256) { g.globalAlpha = .7; g.fillRect(0, y, w, 5); g.globalAlpha = 1; for (let x = 8; x < w; x += 64) { g.beginPath(); g.arc(x, y + 14, 4, 0, 7); g.fill(); } } for (let i = 0; i < 60; i++) { const x = rnd(w), y = rnd(w), l = 40 + rnd(200), q = g.createLinearGradient(0, y, 0, y + l); q.addColorStop(0, '#6b3a1a77'); q.addColorStop(1, '#6b3a1a00'); g.fillStyle = q; g.fillRect(x, y, 3 + rnd(9), l); } speck(g, w, w, ['#000', '#fff'], 4000, .12, 1.4); });
+const lino = () => canvas(1024, 1024, (g, w) => { const n = 8, s = w / n; for (let i = 0; i < n * n; i++) { g.fillStyle = (i + (i / n | 0)) % 2 ? '#8a5a3c' : '#c3b08a'; g.fillRect(i % n * s, (i / n | 0) * s, s - 1, s - 1); } speck(g, w, w, ['#000', '#fff', '#5a3a20'], 14000, .18, 1.8); for (let i = 0; i < 50; i++) { g.strokeStyle = '#2a1c10'; g.globalAlpha = .1 + rnd(.2); g.lineWidth = 1 + rnd(2); const x = rnd(w), y = rnd(w); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(140, -140), y + rnd(40, -40)); g.stroke(); } g.globalAlpha = 1; });
+const snowN = () => canvas(1024, 1024, (g, w) => { const d = g.createImageData(w, w), H = new Float32Array(w * w), W = [[5, 1, .5], [3, 9, .3], [13, 4, .16], [29, 17, .07]].map(([a, b, k]) => [a, b, k, rnd(6.28)]); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { let h = 0; for (const [a, b, k, p] of W) h += k * Math.sin((a * x + b * y) / w * 6.2832 + p + Math.sin(y / w * 6.2832 * 2 + p) * 1.3); H[y * w + x] = h + Math.random() * .05; } for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, dx = H[y * w + x] - H[y * w + (x + 1) % w], dy = H[y * w + x] - H[((y + 1) % w) * w + x]; d.data[i] = 128 + dx * 900; d.data[i + 1] = 128 + dy * 900; d.data[i + 2] = 230; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); });
+const snowMap = tex(snowN(), 1, 1, false), snowFar = snowMap.clone(); snowFar.repeat.set(1, 1);
+
+export const M = {
+  hutG: frosty(std({ map: tex(tin('#6f7f6a', '#33392f'), 1.4, 2), roughness: .5, side: T.BackSide })), hutC: frosty(std({ map: tex(tin('#9c8d6e', '#463c2a'), 1.6, 2), roughness: .5, side: T.BackSide })), hutL: frosty(std({ map: tex(tin('#8fa3a6', '#3a474a'), 1.4, 2), roughness: .45, side: T.BackSide })), endG: frosty(std({ map: tex(tin('#6f7f6a', '#33392f'), .5, .5), roughness: .6 })), endC: frosty(std({ map: tex(tin('#9c8d6e', '#463c2a'), .5, .5), roughness: .6 })), endL: frosty(std({ map: tex(tin('#8fa3a6', '#3a474a'), .5, .5), roughness: .6 })),
+  lino: frosty(std({ map: tex(lino(), 1.6, 1), roughness: .4 }), .8), wood: frosty(std({ ...pbr('oak', 1), color: 0xe0aa72, metalness: 0 })), dark: frosty(std({ ...pbr('walnut', 1), color: 0x9a6a48, metalness: 0 })), steel: frosty(std({ ...pbr('steel', 1), color: 0x9aa2a8 })), iron: frosty(std({ color: 0x3c4348, metalness: .6, roughness: .5 })), brass: frosty(std({ color: 0xd9a850, metalness: 1, roughness: .32 }), .7), red: frosty(std({ color: 0xc03322, roughness: .45 }), .8), orange: frosty(std({ color: 0xe06a1c, roughness: .5 }), .8), blue: frosty(std({ color: 0x2f5f8a, roughness: .5 }), .8), yellow: frosty(std({ color: 0xd9a51e, roughness: .5 }), .8), green: frosty(std({ color: 0x3f6b4a, roughness: .5 }), .8), black: frosty(std({ color: 0x15181b, roughness: .6 }), .7), cream: frosty(std({ color: 0xe9e0c8, roughness: .8 }), .7), cloth: frosty(std({ ...pbr('velvet', 1.4), color: 0x8a4a3a, metalness: 0 })), rubber: frosty(std({ color: 0x22262a, roughness: .9 })),
+  snow: std({ color: 0xe6f0fa, roughness: .82, normalMap: snowMap, normalScale: new T.Vector2(.5, .5), envMapIntensity: 1.2 }), drift: std({ color: 0xe6f0fa, roughness: .82, normalMap: snowFar, normalScale: new T.Vector2(.4, .4) }), wall: std({ color: 0xcfe2f2, roughness: .6, normalMap: snowFar, normalScale: new T.Vector2(.7, .7), emissive: 0x2a5a86, emissiveIntensity: .1, side: T.BackSide }),
+  hull: std({ ...pbr('paint', 1), color: 0xe8701c, metalness: .1 }), out: std({ ...pbr('steel', 1), color: 0xb4bcc2, metalness: .5 }), outRed: std({ ...pbr('paint', 1), color: 0xd04a30, metalness: .1 }), track: std({ color: 0x1b1e21, roughness: .8 }), canvas: std({ ...pbr('velvet', 1.4), color: 0x5a6a4a, metalness: 0 })
+};
+export const ice = new T.MeshPhysicalMaterial({ color: 0xbfe4ff, roughness: .12, metalness: 0, transparent: true, opacity: .42, depthWrite: false, clearcoat: 1, envMapIntensity: 2 }), clear = new T.MeshStandardMaterial({ color: 0xcfe8f4, transparent: true, opacity: .1, roughness: .05, metalness: .3, depthWrite: false, envMapIntensity: 2.4 });
+
+// Les six stations de la carte, d'un trait
+export function sign(g, k, x, y, r, col, w = 9) {
+  g.save(); g.translate(x, y); g.scale(r / 100, r / 100); g.strokeStyle = g.fillStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; const line = (...p) => { g.beginPath(); for (const q of p) g.lineTo(...q); g.stroke(); }, dot = (a, b, q) => { g.beginPath(); g.arc(a, b, q, 0, 7); g.fill(); };
+  if (k === 0) { g.beginPath(); g.moveTo(-88, 8); g.bezierCurveTo(-80, -62, 20, -66, 56, 6); g.bezierCurveTo(66, 18, 74, 8, 74, -22); g.moveTo(74, -22); g.lineTo(52, -46); g.moveTo(74, -22); g.lineTo(98, -42); g.moveTo(-88, 8); g.bezierCurveTo(-70, 58, 30, 56, 60, 12); g.stroke(); dot(-58, 0, 7); line([-40, -58], [-46, -84]); line([-40, -58], [-28, -82]); }
+  if (k === 1) { line([-92, 62], [-34, -56], [4, 20], [38, -30], [92, 62], [-92, 62]); line([-52, -20], [-38, -8], [-28, -22], [-18, -8]); }
+  if (k === 2) { g.beginPath(); g.arc(0, -66, 16, 0, 7); g.stroke(); line([0, -50], [0, 78]); line([-36, -26], [36, -26]); g.beginPath(); g.arc(0, 8, 70, .25, PI - .25); g.stroke(); line([52, 32], [68, 24], [78, 44]); line([-52, 32], [-68, 24], [-78, 44]); }
+  if (k === 3) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * PI / 5 - PI / 2, q = i % 2 ? 34 : 88; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.stroke(); }
+  if (k === 4) { g.beginPath(); g.arc(0, 8, 58, 0, 7); g.stroke(); for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 48, -46, 20, 0, 7); g.stroke(); dot(s * 22, -4, 7); } g.beginPath(); g.ellipse(0, 28, 26, 19, 0, 0, 7); g.stroke(); dot(0, 20, 8); }
+  if (k === 5) { g.beginPath(); g.arc(0, 0, 38, 0, 7); g.stroke(); for (let i = 0; i < 10; i++) { const a = i * PI / 5; line([Math.cos(a) * 56, Math.sin(a) * 56], [Math.cos(a) * 88, Math.sin(a) * 88]); } }
+  g.restore();
+}

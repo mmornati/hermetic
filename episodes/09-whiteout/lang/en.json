@@ -1,0 +1,296 @@
+{
+  "page": {
+    "title": "Whiteout · Hermetic",
+    "description": "A 3D escape room in your browser. A polar base buried under the snow, a radio, and a storm. No goals, no markers: you search.",
+    "canvas": "3D view of the polar base"
+  },
+  "title": {
+    "episode": "Hermetic, episode 9",
+    "intro": "The blizzard caught you on the ice, and the base came out of the white at the last moment. Its team left years ago. The door gave way. Somewhere in here, there is a radio.",
+    "play": "Go in",
+    "loading": "Loading the base…"
+  },
+  "end": {
+    "title": "Message received.",
+    "text": "Eleven minutes later, a light crosses the green sky, and turns towards you. Behind it, on every frequency, a voice reads out the weather. Clear, it says. Clear, clear, clear.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "ai": "BOREAS",
+  "items": {
+    "shovel": {
+      "name": "Snow shovel",
+      "text": "Red iron, ash handle. It has seen plenty of work, and it will see more."
+    },
+    "ice": {
+      "name": "Block of ice",
+      "text": "A whole bucket of water, frozen solid. There is something inside. Something yellow."
+    },
+    "key": {
+      "name": "Small key",
+      "text": "Brass, still warm. A key for a padlock, or a locker."
+    },
+    "suit": {
+      "name": "Storm suit",
+      "text": "Orange overalls, and a mask with a lens that mirrors the sun. With this on, you can last outside."
+    },
+    "crank": {
+      "name": "Crank",
+      "text": "A wooden handle and a six-sided end. It turns something heavy."
+    }
+  },
+  "room": {
+    "diary": "Diary",
+    "team": "The last team",
+    "manual": "Generator",
+    "cores": "Ice cores",
+    "call": "Call",
+    "north": "North",
+    "compass": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "channel": "Radio",
+    "cat": "Aerial"
+  },
+  "docs": {
+    "diary": "<h3>Base diary</h3><p><b>Tuesday.</b> Five stations out of six have gone silent. Ilse drew the last one <b>with a fingertip, on the porthole</b>, one very cold morning. You can't see it any more, but glass doesn't forget.</p><p><b>Thursday.</b> The locker key fell <b>into the bucket</b>. By the time we had stopped laughing, the bucket had frozen.</p><p><b>Friday.</b> They are flying us out tonight. We are leaving everything, even the soup. The crank and the suit are in the locker. The sledge is still outside, under the snow.</p><p class=\"gap\">We said goodbye to Boreas. She gave us the temperature.</p>",
+    "manual": "<h3>Generator</h3><p>A shared pipe connects the three tanks to the engine. Each tank has its own valve, and two more valves cut the pipe. The last one is the drain.</p><p>Lever <b>along the pipe</b>: open. Lever <b>across the pipe</b>: closed.</p><ul><li><b>One</b> tank at a time, and one with something in it: an empty tank sends air.</li><li>Look at the glass. <b>Fuel is amber.</b> Anything clear that sits at the bottom is water.</li><li><b>Keep the drain closed</b>, or it all goes on the floor.</li></ul><p class=\"gap\">Then the red button, and a prayer.</p>",
+    "cores": "<h3>Reading a core</h3><p>Ten metres of ice, in four sections. When they get mixed up, follow <b>the blue crack</b>: it runs from end to end and never jumps.</p><p>The black bands are <b>volcanic ash</b>. The ruler gives their depth, in metres.</p><p class=\"gap\">This core never leaves the table. The radio needs it: it says so on the crate on the sledge.</p>",
+    "channel": "<h3>Radio equipment</h3><p>For those who keep forgetting the base channel: it is <b>in the ice, on the laboratory table</b>.</p><p>Three eruptions, three layers of ash, three digits. <b>The depth of each one, from the surface down.</b></p><p class=\"gap\">Volcanoes don't forget.</p>",
+    "cat": "<h3>Before you take the snowcat out</h3><p>The aerial on the mast only reaches <b>straight ahead</b>. Turn it towards the station you want to call, <b>red arrow on the right direction</b> of the compass rose.</p><p>You need the crank. One turn, one eighth of the dial.</p><p class=\"gap\">The base is in the middle of the map. North is up. Don't laugh, it has happened.</p>"
+  },
+  "lines": {
+    "start": [
+      "*The door closes behind you, and the wind drops by a tone. Everything is white with frost. Far away, a loudspeaker crackles.",
+      "This is Boreas. Wind sixty knots, visibility nil, inside temperature minus twenty-two. Human presence: one. That is unusual."
+    ],
+    "breath": [
+      "*You breathe on the glass. In the mist, a drawing appears, traced long ago."
+    ],
+    "power": [
+      "*The engine coughs, hesitates, then catches. One lamp comes on, then another, then the whole base.",
+      "Inside temperature: rising. I have not said that sentence in a long time."
+    ],
+    "stall": {
+      "leak": [
+        "*The engine chokes. Something is running onto the floor, at the end of the pipe."
+      ],
+      "dry": [
+        "*The engine turns over with nothing in it. No tank is reaching it."
+      ],
+      "air": [
+        "*The engine whistles and stalls. It is swallowing air."
+      ],
+      "water": [
+        "*The engine splutters and stalls. What it drank was not just fuel."
+      ]
+    },
+    "core": [
+      "*The four sections meet, and the crack runs from end to end. It is ten metres of ice again, in the right order."
+    ],
+    "static": [
+      "*You call. Nothing but an even hiss, from all sides. The aerial is not looking at anyone."
+    ],
+    "faint": [
+      "*You call. Behind the hiss there is a voice, but on another channel."
+    ],
+    "leave": [
+      "*A click. The hiss stops dead, and a voice, very close, says your call sign.",
+      "We thought we had lost you. Stay where you are, we're coming.",
+      "This is Boreas. Wind dropping. I confirm: somebody answered."
+    ],
+    "lab": [
+      "*You dig. The snow gives way all at once, and the way to the laboratory is clear."
+    ],
+    "sled": [
+      "*Under the hump there is a sledge, and a crate with a notice on it."
+    ],
+    "cold": [
+      "*The hotplate is freezing. There is no power."
+    ],
+    "melt": [
+      "*The ice sings as it melts. A small key is left at the bottom of the pan."
+    ],
+    "locker": [
+      "*The key turns. The locker opens."
+    ],
+    "mast": [
+      "*The crank slots into place. Up there, the aerial shivers."
+    ],
+    "nope": [
+      "*That does not belong here."
+    ],
+    "take": {
+      "shovel": [
+        "*A shovel. Around here, it opens almost anything."
+      ],
+      "ice": [
+        "*The block comes away from the bucket. It is heavy, and there is something inside."
+      ],
+      "key": [
+        "*A small key, still warm."
+      ],
+      "suit": [
+        "*The suit is stiff, but in one piece. Going outside is now possible."
+      ],
+      "crank": [
+        "*A crank, heavier than it looks."
+      ]
+    },
+    "look": {
+      "meal": [
+        "*Two bowls, a flask. The soup has frozen in the spoons."
+      ],
+      "stove": [
+        "*An electric stove, with a pan on it. It heats if it has power."
+      ],
+      "pan": [
+        "*The pan is empty, and still warm."
+      ],
+      "bucket": [
+        "*An empty bucket."
+      ],
+      "locker": [
+        "*An iron locker, with a small lock."
+      ],
+      "peg": [
+        "*There is nothing left here."
+      ],
+      "bunk": [
+        "*A neatly made bunk, for somebody who meant to come back."
+      ],
+      "team": [
+        "*Four people squinting into the sun."
+      ],
+      "map": [
+        "*The base in the middle, six stations around it. Each has its own drawing."
+      ],
+      "motor": [
+        "*The generator. Cold, but in one piece."
+      ],
+      "running": [
+        "*The engine is purring. Better not to touch anything now."
+      ],
+      "tanks": [
+        "*Three tanks, each with a dial and a glass tube."
+      ],
+      "toolbox": [
+        "*Spanners, and a sandwich as old as the base."
+      ],
+      "core": [
+        "*The core is in order. The ruler runs right in front of it."
+      ],
+      "scope": [
+        "*A microscope. In the eyepiece, a bubble of air ten thousand years old."
+      ],
+      "rack": [
+        "*Dozens of ice cores, filed by century."
+      ],
+      "mic": [
+        "*The microphone still has a trace of lipstick on it."
+      ],
+      "radio": [
+        "*An old valve radio. Three dials, a call button, and a needle that says whether anyone is listening."
+      ],
+      "dead": [
+        "*Nothing. The radio has no power."
+      ],
+      "drift": [
+        "*Packed snow has caved in and blocks the way. With bare hands, it is hopeless."
+      ],
+      "exit": [
+        "*The way out. Outside, it is minus forty and blowing. Not dressed like this."
+      ],
+      "heap": [
+        "*A hump of snow, with a red pennant and a curved piece of wood sticking out."
+      ],
+      "mast": [
+        "*The aerial mast. At its foot, a winch with a six-sided socket."
+      ],
+      "rose": [
+        "*A compass rose, and a red arrow that follows the aerial."
+      ],
+      "cat": [
+        "*A snowcat. The tank is empty, the radio torn out. Its paperwork is still on the door."
+      ]
+    }
+  },
+  "hints": {
+    "shovel": [
+      "Snow is everywhere, even where you want to go. You need something to dig with.",
+      "Take a look in the workshop, on the left as you face the table.",
+      "The shovel is leaning on the wall, behind you as you enter the workshop."
+    ],
+    "gen": [
+      "It is cold and dark. There is an engine in the workshop.",
+      "Read the manual on the workbench, then look at the glass on each tank.",
+      "The good fuel is in tank C. It has to cross the whole pipe, without A or B getting mixed in.",
+      "Open valve C and the two valves on the pipe, close A, B and the drain. Then the red button."
+    ],
+    "sled": [
+      "The diary mentions something left outside.",
+      "Outside, a hump of snow has a red pennant on it.",
+      "Use the shovel on the hump with the pennant."
+    ],
+    "drift": [
+      "One of the passages from the common room is blocked by snow.",
+      "Use the shovel on the heap of snow, on the right of the common room."
+    ],
+    "ice": [
+      "The diary tells what happened to the locker key.",
+      "Look in the bucket, next to the stove."
+    ],
+    "melt": [
+      "There is a key inside that block. You need heat.",
+      "Put the block of ice on the stove."
+    ],
+    "key": [
+      "The ice has melted. Look in the pan.",
+      "Take the small key, on the stove."
+    ],
+    "locker": [
+      "It is a small key. What closes with a small lock?",
+      "Use the key on the green locker in the common room."
+    ],
+    "take": [
+      "The locker is open. Have you taken everything?",
+      "Take the orange suit and the crank."
+    ],
+    "crank": [
+      "The crank turns something heavy, outside.",
+      "With the suit on, go through the orange door in the workshop and walk to the mast.",
+      "Use the crank on the winch, at the foot of the mast."
+    ],
+    "window": [
+      "Only one station still answers. The diary says who drew it, and on what.",
+      "Do as she did: touch the glass of the porthole in the common room."
+    ],
+    "aim": [
+      "The aerial only reaches straight ahead. Where is the station from the porthole?",
+      "Find the drawing from the porthole on the map in the common room, and note its direction from the base.",
+      "Turn the crank on the mast until the red arrow is between east and south."
+    ],
+    "cores": [
+      "Four pieces of ice, on the light table in the laboratory. They are not in order.",
+      "Follow the blue crack: from one piece to the next, it must carry on at the same height. Touch two sections to swap them.",
+      "The crack starts near the top on the left, dives, climbs right to the top, dives again, and ends in the middle."
+    ],
+    "call": [
+      "Everything is ready. You only need the channel, and a notice outside says where to read it.",
+      "Read the depth of the three bands of ash on the ruler in the laboratory, from left to right.",
+      "Under the dome, set the radio to 3, 4, 8, then call."
+    ],
+    "wait": [
+      "Take another look around."
+    ],
+    "tanks": [
+      "It is cold and dark. There is an engine in the workshop.",
+      "Read the manual on the workbench, then look at the glass on each tank."
+    ],
+    "pass": [
+      "Take another look around."
+    ]
+  }
+}

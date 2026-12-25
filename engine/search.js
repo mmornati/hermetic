@@ -11,14 +11,15 @@ import { t, translate, onLang } from './i18n.js';
 import { addHtml } from './html.js';
 import { act, game } from './game.js';
 
-let mine = () => game.state?.bag || [], makers = {}, shown = null, look = null, spin = { x: 0, y: 0, tx: 0, ty: 0 };
+let once = false, mine = () => game.state?.bag || [], makers = {}, shown = null, look = null, spin = { x: 0, y: 0, tx: 0, ty: 0 };
 export const hand = { item: null }; // l'objet prêt à servir
 const pictures = {}, holder = new T.Group(), light = new T.PointLight(0xfff0dc, 0, .55, 1.2);
 
 // items : { nom: () => groupe }, un objet tenant dans une sphère de rayon 1 et dont la face est tournée vers +z.
 // bag : le sac de ce joueur, si la partie en compte deux.
-export function setupSearch({ items, bag }) {
-  makers = items; mine = bag || mine; cam.add(holder); holder.position.set(0, .016, -.31); holder.scale.setScalar(.075); holder.visible = false; light.position.set(.15, .18, -.08); cam.add(light);
+// once : après un essai, l'objet retourne au sac. Sans cela, il reste en main.
+export function setupSearch({ items, bag, once: o }) {
+  makers = items; once = !!o; mine = bag || mine; cam.add(holder); holder.position.set(0, .016, -.31); holder.scale.setScalar(.075); holder.visible = false; light.position.set(.15, .18, -.08); cam.add(light);
   const veil = new T.Mesh(new T.PlaneGeometry(6, 6), new T.MeshBasicMaterial({ color: 0x020206, transparent: true, opacity: 0, depthWrite: false })); veil.position.z = -.395; veil.renderOrder = 20; veil.visible = false; cam.add(veil); holder.veil = veil;
   addHtml($('hud'), '<div id="bag" role="group" data-t-label="ui.bag" hidden></div><div id="look" hidden><h2 id="look-name"></h2><p id="look-text"></p><div class="row"><button id="look-use" class="go" data-t="ui.use"></button><button id="look-stow" data-t="ui.stow"></button></div></div><div id="held" role="status" hidden></div>'); translate();
   $('look-stow').onclick = () => stow(); $('look-use').onclick = () => hold(shown); addEventListener('keydown', e => { if (e.key === 'Escape' && (shown || hand.item)) { e.stopImmediatePropagation(); stow(); } }, true);
@@ -46,7 +47,7 @@ export function stow() { if (!shown && !hand.item) return; close(); hand.item = 
 export const resetSearch = () => { close(); hand.item = null; showBag(); };
 
 // Un objet de la pièce qu'on peut toucher : f sans rien en main, sinon l'objet tenu lui est proposé. st : son poste, ou 'decor' pour agir de n'importe où.
-export const thing = (o, st, name, f) => touchable(o, st, () => { if (!hand.item) return f?.(); const item = hand.item; act('use', [item, name]); });
+export const thing = (o, st, name, f) => touchable(o, st, () => { if (!hand.item) return f?.(); const item = hand.item; if (once) { hand.item = null; showBag(); } act('use', [item, name]); });
 
 export function updateSearch(d) {
   if (shown) { spin.x = damp(spin.x, spin.tx, 12, d); spin.y = damp(spin.y, spin.ty, 9, d); holder.rotation.set(spin.x, spin.y + Math.sin(time.now * .7) * .04, 0, 'XYZ'); }

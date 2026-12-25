@@ -1,0 +1,167 @@
+{
+  "page": {
+    "title": "Whiteout for two · Hermetic",
+    "description": "A 3D escape game for two, in your browser. A polar base in a blizzard: one of you inside, the other out in the storm.",
+    "canvas": "3D view of the polar base"
+  },
+  "title": {
+    "episode": "Hermetic, episode 9, for two",
+    "intro": "The blizzard caught you both on the ice. One of you found the way into the old base, and the door froze shut behind. The other is still outside, by the snowcat, with a headset. There is a radio in there somewhere."
+  },
+  "end": {
+    "title": "Message received.",
+    "text": "Eleven minutes later, a light crosses the green sky, and turns towards you. Behind it, on every frequency, a voice reads out the weather. Clear, it says. Clear, clear, clear."
+  },
+  "roles": {
+    "station": {
+      "name": "In the base",
+      "short": "Base",
+      "text": "Frozen rooms, an engine, a laboratory, the radio."
+    },
+    "surface": {
+      "name": "In the storm",
+      "short": "Outside",
+      "text": "The mast, the tanks, the snowcat, and white everywhere."
+    }
+  },
+  "docs": {
+    "diary": "<h3>Base diary</h3><p><b>Tuesday.</b> Five stations out of six have gone silent. Ilse drew the last one <b>with a fingertip, on the porthole</b>, one very cold morning. You can't see it any more, but glass doesn't forget.</p><p><b>Thursday.</b> The locker key fell <b>into the bucket</b>. By the time we had stopped laughing, the bucket had frozen.</p><p><b>Friday.</b> They are flying us out tonight. We are leaving everything, even the soup. The crank is in the locker. The sledge is still outside, under the snow.</p><p class=\"gap\">We said goodbye to Boreas. She gave us the temperature.</p>",
+    "manual": "<h3>Generator</h3><p>A shared pipe connects the three tanks to the engine. Each tank has its own valve, and two more valves cut the pipe. The last one is the drain.</p><p>Lever <b>along the pipe</b>: open. Lever <b>across the pipe</b>: closed.</p><ul><li><b>One</b> tank at a time, and one with something in it: an empty tank sends air.</li><li>Look at the glass, <b>outside, on the tanks</b>. <b>Fuel is amber.</b> Anything clear that sits at the bottom is water.</li><li><b>Keep the drain closed</b>, or it all goes on the floor.</li></ul><p class=\"gap\">Then the red button, and a prayer.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Two headsets crackle. One of you hears the frost creak, the other hears only the wind.",
+      "This is Boreas. Wind sixty knots, visibility nil. Human presence: two. Counting again. Two."
+    ],
+    "look": {
+      "sas": [
+        "*The mail hatch, a drawer that goes through the wall. It takes small objects, and even big ones."
+      ],
+      "exitDuo": [
+        "*The way out. Ice has welded the door shut. There is still the yellow drawer, next to it."
+      ],
+      "tank": [
+        "*A fuel tank. A dial for the level, a glass tube for the colour."
+      ],
+      "tanks": [
+        "*Three pipes coming in from outside, marked A, B and C."
+      ],
+      "hole": [
+        "*A hole in the snow, shaped like a shovel."
+      ]
+    },
+    "pass": {
+      "shovel": [
+        "*You slide the shovel into the drawer."
+      ],
+      "ice": [
+        "*You slide the block of ice into the drawer."
+      ],
+      "key": [
+        "*You slide the small key into the drawer."
+      ],
+      "suit": [
+        "*You slide the suit into the drawer."
+      ],
+      "crank": [
+        "*You slide the crank into the drawer."
+      ]
+    },
+    "far": {
+      "pass": {
+        "shovel": [
+          "*The drawer clacks. The other player hands you the shovel."
+        ],
+        "ice": [
+          "*The drawer clacks. The other player hands you the block of ice."
+        ],
+        "key": [
+          "*The drawer clacks. The other player hands you the small key."
+        ],
+        "suit": [
+          "*The drawer clacks. The other player hands you the suit."
+        ],
+        "crank": [
+          "*The drawer clacks. The other player hands you the crank."
+        ]
+      },
+      "power": [
+        "*A rumble, then light.",
+        "Inside temperature: rising. Outside temperature: I am sorry."
+      ],
+      "lab": [
+        "*Inside the base, snow collapses. The other player has cleared a passage."
+      ],
+      "sled": [
+        "*The other player has dug something out, outside."
+      ],
+      "core": [
+        "*In the headset, a crack of ice, then a happy sigh. The other player has put the laboratory back in order."
+      ],
+      "mast": [
+        "*A dull knock above the base. The other player has woken the mast."
+      ],
+      "locker": [
+        "*A locker creaks, inside the base."
+      ],
+      "static": [
+        "*The other player calls. Nothing but hiss: the aerial is not looking at anyone."
+      ],
+      "faint": [
+        "*The other player calls. There is a voice, very far away, on another channel."
+      ],
+      "leave": [
+        "*In the headset, the hiss stops dead, and a voice, very close, answers.",
+        "We thought we had lost you. Stay where you are, we're coming."
+      ]
+    }
+  },
+  "hints": {
+    "shovel": [
+      "Snow covers everything. You need something to dig with.",
+      "A shovel is stuck in the snow, between the tanks and the mast."
+    ],
+    "gen": [
+      "There is an engine in the workshop, and a manual on the workbench. The tanks are outside.",
+      "Ask the other player what the dial and the glass show on each tank.",
+      "Open valve B and the first valve on the pipe, close A and the second valve on the pipe. Then the red button."
+    ],
+    "tanks": [
+      "The other player has an engine to start, and cannot see the tanks.",
+      "Describe the dial and the glass on tanks A, B and C."
+    ],
+    "sled": [
+      "A hump of snow has a red pennant on it.",
+      "Use the shovel on the hump with the pennant."
+    ],
+    "take": [
+      "The locker is open. Have you taken everything?",
+      "Take the crank."
+    ],
+    "crank": [
+      "This crank turns something heavy.",
+      "Use the crank on the winch, at the foot of the mast."
+    ],
+    "window": [
+      "Only one station still answers. Your diary says who drew it, and on what.",
+      "Touch the glass of the porthole in the common room, and describe the drawing to the other player."
+    ],
+    "aim": [
+      "The aerial only reaches straight ahead. The other player knows which station still answers.",
+      "Ask about the drawing on the porthole, find it on the map on the snowcat, and note its direction from the base.",
+      "Turn the crank on the mast until the red arrow points south."
+    ],
+    "call": [
+      "You only need the channel. The notice on the sledge, outside, says where to read it.",
+      "Read the depth of the three bands of ash on the ruler in the laboratory, from left to right.",
+      "Under the dome, set the radio to 1, 6, 9, then call."
+    ],
+    "pass": [
+      "You have something the other player could use.",
+      "Hold the object, and touch the yellow drawer to pass it over. It is near the way out."
+    ],
+    "wait": [
+      "For now, the other player has the next move. Tell each other what you can see, and read your documents out loud."
+    ]
+  }
+}
