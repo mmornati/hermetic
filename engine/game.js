@@ -48,7 +48,7 @@ function start(d) {
 }
 // L'écran de fin arrive après la scène finale, qui dure on.ending secondes.
 function finish() {
-  const s = Math.round((net && !game.judge ? spent : elapsed()) / 1000), end = on.ending || 7; S.focus = null; $('back').hidden = true;
+  const s = Math.round((net && !game.judge ? spent : elapsed()) / 1000), end = on.ending || 7; S.focus = null; $('back').hidden = true; goal();
   later(end - .9, () => { $('fade').style.opacity = 1; });
   later(end, () => {
     $('score').textContent = t('end.score', { min: Math.floor(s / 60), s: String(s % 60).padStart(2, '0'), hints: t('ui.hints', { n: S.hints }) });

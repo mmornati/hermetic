@@ -26,10 +26,18 @@ Four puzzles, solo, in **English and French**.
 
 **Controls.** Drag to look around, click or tap to act. On a keyboard: arrows to look, `1` to `4` to walk to a station, `Esc` to step back, `S` for the documents.
 
+## Episode 2: Afterglow
+
+<a href="https://hermetic.mornati.net/episodes/02-afterglow/"><img src="episodes/02-afterglow/card.jpg" alt="The greenhouse at night, with glowing flowers and a ringed planet" width="100%"></a>
+
+> A greenhouse circles a giant planet. The crew is gone, the plants have taken over, and the artificial gardener thinks you would make a lovely cutting.
+
+Solo, in English and French. You steer the greenhouse to bring the sun, or the night: some clues only show by day, others only in the dark.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.
-- **Textures from code.** Paint, rust, rivets and tread plate come from [`tools/textures.py`](tools/textures.py). No downloaded art or sound: the audio is synthesised too.
+- **Textures from code.** Paint, rust, rivets, wood, stone and soil come from [`tools/textures.py`](tools/textures.py). No downloaded art or sound: the audio is synthesised too.
 - **Adaptive quality.** When frames get slow, the game lowers resolution, then reflections, then shadows.
 - **Rules kept apart from the scene.** Whether a puzzle is solved is decided in one small file with no 3D in it, so tests can prove each solution exists and is unique.
 - **One text file per language.** The game follows the browser's language and can switch mid-game, down to the labels on the machines. Adding a language [takes two files and one line](docs/new-episode.md#ajouter-une-langue), and tests check that a translation keeps every puzzle solvable.
@@ -58,7 +66,9 @@ CI runs all three on every push and pull request. When they pass on `main`, the 
 ## Layout
 
 ```
-engine/                 shared by every episode: rendering, player, interface, sound
+engine/                 shared by every episode: rendering, player, interface, sound, textures, props
+episodes/list.js        the games shown on the home page
+episodes/02-afterglow/  rules.js decides, engine/game.js runs the game, the rest is the room
 episodes/01-undersong/
   rules.js              puzzles and solutions (spoilers!)
   lang/                 every line of text, one file per language
@@ -73,7 +83,10 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 ## Next
 
 - [ ] Two players: one in the station, one at the surface
-- [ ] Episode 2
+- [x] Episode 2: Afterglow, a greenhouse in orbit
+- [ ] Episode 3: Tain, two rooms and one mirror, for two
+- [ ] Episode 4: Standstill, a clock tower where time has stopped
+- [ ] Episode 5: Sleeper, a night train, solo or for two
 
 ## License
 

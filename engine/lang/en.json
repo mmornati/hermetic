@@ -128,6 +128,10 @@
       "01-undersong": {
         "number": "Episode 1",
         "story": "6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help."
+      },
+      "02-afterglow": {
+        "number": "Episode 2",
+        "story": "A greenhouse circles a giant planet. The crew is gone, the plants have taken over, and the artificial gardener thinks you would make a lovely cutting."
       }
     }
   }

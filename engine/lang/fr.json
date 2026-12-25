@@ -128,6 +128,10 @@
       "01-undersong": {
         "number": "Épisode 1",
         "story": "6 200 mètres de fond. Le courant est coupé, la salle prend l'eau, et quelque chose chante dehors. L'intelligence de bord propose son aide."
+      },
+      "02-afterglow": {
+        "number": "Épisode 2",
+        "story": "Une serre tourne autour d'une planète géante. L'équipage est parti, les plantes ont tout envahi, et la jardinière artificielle trouve que tu ferais une très belle bouture."
       }
     }
   }
