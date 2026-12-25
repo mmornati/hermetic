@@ -91,8 +91,11 @@
       "*Le ciel, derrière le cadran, a l'air d'attendre qu'on le regarde."
     ],
     "unlock": [
-      "*Le coffre s'ouvre. Il ne contient que de la graisse, un chiffon et une notice.",
+      "*Le coffre s'ouvre. Dedans, de la graisse, un chiffon, et la notice des trois roues du mur de gauche.",
       "Les roues, à présent ? Tu sais qu'elles remettront l'horloge en marche."
+    ],
+    "wheel": [
+      "*La roue ne tourne pas à la main : elle suit le temps. Seul le levier rouge, en bas à droite, peut les embrayer."
     ],
     "slip": [
       "*Ça grince. Les repères ne sont pas tous en place à ce battement."

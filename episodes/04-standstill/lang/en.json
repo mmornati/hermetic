@@ -91,8 +91,11 @@
       "*Behind the clock face, the sky seems to be waiting for someone to look."
     ],
     "unlock": [
-      "*The chest opens. All it holds is grease, a rag and some instructions.",
+      "*The chest opens. Inside: grease, a rag, and the instructions for the three wheels on the left wall.",
       "The wheels, now? You know they will set the clock going again."
+    ],
+    "wheel": [
+      "*The wheel will not turn by hand: it follows time. Only the red lever, bottom right, can engage them."
     ],
     "slip": [
       "*It grinds. The marks are not all in place on this beat."
