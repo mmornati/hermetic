@@ -21,6 +21,7 @@
     "title": "Donner une voix à l'IA",
     "intro": "Relie ton propre compte d'IA pour parler librement avec le personnage. C'est facultatif : tout le jeu fonctionne sans.",
     "framed": "Le jeu est affiché dans un autre site. Pour la sécurité de ta clé, ouvre-le d'abord à sa propre adresse.",
+    "insecure": "Cette page n'est pas arrivée par une connexion sécurisée. Ouvre-la avec https:// pour relier une clé.",
     "provider": "Fournisseur",
     "local": "{name} (sur cet ordinateur)",
     "custom": "Un autre serveur compatible",

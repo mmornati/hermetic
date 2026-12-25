@@ -49,7 +49,7 @@ select.lang:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 #readt .gap,#docs .gap{margin-top:12px}
 #mind-open{align-self:flex-start;margin-top:10px}
 #mind{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:22px}#mind::backdrop{background:#02090bcc}
-#mind h2{font:700 34px/1 'Saira Condensed',sans-serif;margin:0 0 10px}#mind p{margin:0 0 14px}#mind .note{font-size:14px;opacity:.85}#mind a{color:#7fe8d2}#mind-msg:empty{display:none}#mind-msg{font-weight:600}#mind-framed{color:#ffb8a8}
+#mind h2{font:700 34px/1 'Saira Condensed',sans-serif;margin:0 0 10px}#mind p{margin:0 0 14px}#mind .note{font-size:14px;opacity:.85}#mind a{color:#7fe8d2}#mind-msg:empty{display:none}#mind-msg{font-weight:600}#mind-unsafe{color:#ffb8a8}
 #mind label{display:block;margin:0 0 14px}#mind label span{display:block;font-weight:600;margin-bottom:4px}
 #mind input,#mind select,#talk input{width:100%;font:400 16px Saira,system-ui,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px}
 #mind :is(input,select):focus-visible,#talk input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}#mind-test,#mind-forget{margin-bottom:14px}#mind button:disabled{opacity:.5}

@@ -21,6 +21,7 @@
     "title": "Give the AI a voice",
     "intro": "Connect your own AI account to talk freely with the character. This is optional: the whole game works without it.",
     "framed": "The game is shown inside another site. For the safety of your key, open it at its own address first.",
+    "insecure": "This page did not arrive over a secure connection. Open it with https:// to connect a key.",
     "provider": "Provider",
     "local": "{name} (on this computer)",
     "custom": "Another compatible server",

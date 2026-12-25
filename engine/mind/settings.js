@@ -7,12 +7,13 @@ import { endpoint, isLocal } from './dialects.js';
 import { vault } from './vault.js';
 
 export const link = { ready: false, name: '', model: '', tail: '', tokens: 0 };
-const framed = window.top !== window, OTHER = 'other'; let changed = () => {}, busy = false;
+// Pas de clé si un autre site affiche le jeu, ou si la page est arrivée sans https : elle a pu être modifiée en route.
+const unsafe = window.top !== window ? 'mind.framed' : !window.isSecureContext ? 'mind.insecure' : '', OTHER = 'other'; let changed = () => {}, busy = false;
 
 addHtml(document.body, `
 <dialog id="mind" aria-labelledby="mind-h"><form id="mind-form" autocomplete="off">
   <h2 id="mind-h" data-t="mind.title"></h2><p data-t="mind.intro"></p>
-  <p id="mind-framed" hidden data-t="mind.framed"></p>
+  <p id="mind-unsafe" hidden></p>
   <div id="mind-key">
     <label><span data-t="mind.provider"></span><select id="mind-who"></select></label>
     <div id="mind-other" hidden><label><span data-t="mind.url"></span><input id="mind-url" type="url" placeholder="https://…/v1" spellcheck="false"></label>
@@ -31,7 +32,7 @@ const box = $('mind'), who = $('mind-who'), model = $('mind-model'); let msg = '
 const tell = key => { msg = key; $('mind-msg').textContent = key ? t(key) : ''; };
 function show() {
   const p = PROVIDERS[who.value]; $('mind-other').hidden = !!p; $('mind-get').hidden = !p?.keys; if (p?.keys) $('mind-get').href = p.keys;
-  $('mind-framed').hidden = !framed; $('mind-key').hidden = framed || link.ready; $('mind-on').hidden = !link.ready; $('mind-test').disabled = busy;
+  $('mind-unsafe').hidden = !unsafe; $('mind-unsafe').textContent = unsafe && t(unsafe); $('mind-key').hidden = !!unsafe || link.ready; $('mind-on').hidden = !link.ready; $('mind-test').disabled = busy;
   if (link.ready) $('mind-state').textContent = t(link.tail ? 'mind.state' : 'mind.stateLocal', { name: link.name, tail: link.tail }) + (link.tokens ? ' ' + t('mind.tokens', { n: link.tokens }) : '');
 }
 function fill() { const v = who.value; who.replaceChildren(...Object.entries(PROVIDERS).map(([id, p]) => new Option(p.local ? t('mind.local', { name: p.name }) : p.name, id)), new Option(t('mind.custom'), OTHER)); if (v) who.value = v; }
@@ -41,7 +42,7 @@ onLang(() => { fill(); show(); tell(msg); });
 
 who.onchange = () => { tell(''); show(); };
 $('mind-form').onsubmit = async e => {
-  e.preventDefault(); if (busy || link.ready || framed) return;
+  e.preventDefault(); if (busy || link.ready || unsafe) return;
   const p = PROVIDERS[who.value] || { url: $('mind-url').value, dialect: $('mind-dialect').value }, url = endpoint(p.url), secret = $('mind-secret'); if (!url) return tell('mind.errors.url');
   if (!secret.value.trim() && !isLocal(url)) { tell('mind.errors.empty'); return secret.focus(); }
   const { limit, check, dialect } = p, key = secret.value; secret.value = ''; busy = true; show(); tell('mind.checking');

@@ -23,6 +23,11 @@ const provider = createServer((req, res) => {
 }).listen(8134, '127.0.0.1');
 const server = await serve(port), browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
+// Sans https, ou affiché dans un autre site, le jeu ne demande pas la clé.
+async function refuse() {
+  const page = await browser.newPage({ locale: 'fr' }); await page.addInitScript(() => { window.__test = true; }); await page.route('http://hermetic.test/**', async r => r.fulfill({ response: await r.fetch({ url: r.request().url().replace('hermetic.test', `localhost:${port}`) }) }));
+  await page.goto('http://hermetic.test/episodes/01-undersong/'); await page.click('#mind-open'); expect('sans https, pas de champ pour la clé', await page.isHidden('#mind-secret') && (await page.textContent('#mind-unsafe')).includes('https')); await page.close();
+}
 async function play(dialect) {
   const page = await browser.newPage({ viewport: dialect === 'openai' ? { width: 1100, height: 680 } : { width: 390, height: 760 }, locale: 'fr' }); page.setDefaultTimeout(60000);
   const said = []; page.on('console', m => said.push(m.text())); page.on('pageerror', e => errors.push(`${dialect} : ${e}`)); await page.addInitScript(() => { window.__test = true; });
@@ -45,7 +50,7 @@ async function play(dialect) {
   ok('aucun référent ni cookie envoyé', seen.every(s => !s.headers.referer && !s.headers.cookie));
   await page.click('#talk-set'); await page.click('#mind-forget'); await msg('effacée'); await page.click('#mind-close'); const n = seen.length; await page.click('#ask'); ok('clé oubliée : « Parler » rouvre le réglage', await page.isVisible('#mind') && await page.isHidden('#talk') && seen.length === n); await page.close();
 }
-try { await play('openai'); await play('anthropic'); } catch (e) { errors.push(String(e)); }
+try { await refuse(); await play('openai'); await play('anthropic'); } catch (e) { errors.push(String(e)); }
 await browser.close(); server.close(); provider.close();
 if (errors.length) { console.error('\n' + errors.join('\n')); process.exit(1); }
 console.log('\nConversation terminée sans erreur.');
