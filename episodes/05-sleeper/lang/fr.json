@@ -1,0 +1,146 @@
+{
+  "page": {
+    "title": "Sleeper · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Un train de nuit sous une aurore, des vitres qui mentent dans les tunnels, et quelqu'un qui dort depuis le départ.",
+    "canvas": "Vue 3D de la voiture-lits"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 5",
+    "intro": "Le train ne s'arrête plus aux gares. Dehors, la neige, une aurore, toujours la même boucle. Dans la couchette 7, quelqu'un dort depuis le départ.",
+    "play": "Monter à bord",
+    "loading": "Chauffage de la voiture…"
+  },
+  "ai": "NOCTURNE",
+  "end": {
+    "title": "Terminus.",
+    "text": "Il fait jour. Dans la couchette 7, le lit est défait et encore tiède. Tu descends sur le quai, et tu te réveilles.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "spots": {
+    "signals": "Signaux",
+    "line": "Ligne",
+    "lamps": "Vitre",
+    "brake": "Frein"
+  },
+  "read": {
+    "signals": "Lire la fiche",
+    "line": "Lire le tableau",
+    "lamps": "Lire la note",
+    "brake": "Lire la consigne"
+  },
+  "tools": {
+    "watch": "Couchette 7"
+  },
+  "room": {
+    "papers": [
+      "SIGNAUX",
+      "LIGNES",
+      "REFLETS",
+      "ARRÊT"
+    ],
+    "stops": [
+      "Brumal",
+      "Sorbier",
+      "Givrine"
+    ],
+    "tunnel": "tunnel",
+    "line": "Ligne",
+    "brake": "Frein d'urgence",
+    "route": "Aiguiller",
+    "speed": "VITESSE",
+    "watch": "*Quelqu'un dort, tourné vers la cloison. Sa montre est arrêtée à 5 h 40."
+  },
+  "goals": [
+    [
+      "Rallumer la voiture",
+      "Le boîtier est à droite de la porte, devant toi. Il doit répéter les quatre signaux de la voie."
+    ],
+    [
+      "Retrouver la bonne ligne",
+      "Compte les ponts d'une gare à la suivante. Le sélecteur est derrière toi."
+    ],
+    [
+      "Croire le reflet",
+      "Attends le tunnel, et regarde dans la vitre. Les interrupteurs sont dessous."
+    ],
+    [
+      "Arrêter le train à la bonne gare",
+      "La montre de la couchette 7 dit laquelle. Tire le frein après le panneau jaune."
+    ],
+    [
+      "Terminus",
+      ""
+    ]
+  ],
+  "tips": {
+    "signals": "Touche une lentille pour changer sa couleur. La première est à gauche.",
+    "line": "Touche le numéro pour changer de ligne, puis tire le levier rouge.",
+    "lamps": "Touche un interrupteur : la lampe de cette couchette change. Fais glisser l'image pour tourner la tête.",
+    "brake": "Guette le disque jaune dehors, puis touche la poignée rouge."
+  },
+  "lines": {
+    "start": [
+      "*Une secousse te réveille, debout dans une voiture éteinte. Le train file dans un tunnel.",
+      "Parlez bas, je vous prie. Je suis NOCTURNE, la voix de ce train. Quelqu'un dort, couchette 7."
+    ],
+    "lights": [
+      "*Les lampes s'allument une à une, jusqu'au bout de la voiture.",
+      "Voilà. Vous voyez, tout va bien. Nous roulons, et il neige."
+    ],
+    "wrongLine": [
+      "*Le levier revient tout seul. Ce n'est pas la ligne que tu vois passer."
+    ],
+    "route": [
+      "*Le train penche doucement, et prend une autre voie sous la même neige.",
+      "C'était la ligne du matin. Je ne la prends jamais. Le matin me rend nerveux.",
+      "*Au tunnel, les vitres montreront la voiture. Regarde bien si c'est la même."
+    ],
+    "berth": [
+      "*La voiture et son reflet sont enfin d'accord. Un rideau s'ouvre.",
+      "Moins fort, s'il vous plaît. S'il se réveille, je ne sais pas ce que nous deviendrons."
+    ],
+    "early": [
+      "*Le train ralentit, puis repart. Aucune gare n'est annoncée ici."
+    ],
+    "wrongStop": [
+      "*Le train ralentit, puis repart. L'heure de cette gare n'est pas la bonne."
+    ],
+    "stop": [
+      "*Les roues crient. Pour la première fois, le quai s'arrête en face de la vitre.",
+      "Ah. Déjà le matin.",
+      "Je ne vous en veux pas. On ne peut pas dormir toujours. Descendez : c'est votre gare."
+    ]
+  },
+  "hints": [
+    [
+      "Regarde par les vitres, à droite. Quatre signaux de couleur passent à chaque tour.",
+      "Le premier est celui qui suit la sortie du tunnel. La boucle dure un peu plus d'une minute et demie.",
+      "Il y en a un avant la gare de Brumal, un avant Sorbier, un avant Givrine, et un après.",
+      "De gauche à droite : vert, rouge, jaune, rouge."
+    ],
+    [
+      "Un pont se voit et s'entend : ses poutres claquent devant les vitres.",
+      "Compte les ponts entre deux gares, puis cherche la seule ligne du tableau qui convient.",
+      "Il y a deux ponts entre Brumal et Sorbier, et trois entre Sorbier et Givrine.",
+      "C'est la ligne 4. Règle le numéro sur 4, puis tire le levier rouge."
+    ],
+    [
+      "Dans le tunnel, regarde les lampes des couchettes dans la vitre, puis derrière toi.",
+      "Un miroir échange la gauche et la droite. Fie-toi aux numéros, pas aux places.",
+      "Le reflet montre quatre lampes allumées, une seule par colonne.",
+      "Il faut allumer 2, 3, 6 et 8, et éteindre toutes les autres."
+    ],
+    [
+      "Va voir la couchette 7 : une montre pend à côté du dormeur.",
+      "Elle dit 5 h 40. Regarde les horloges sur les quais pendant que le train ralentit.",
+      "C'est l'heure de Sorbier, la deuxième gare après le tunnel.",
+      "Quand le disque jaune qui précède Sorbier passe devant la vitre, tire le frein dans les cinq secondes. Il vient juste après les deux ponts."
+    ]
+  ],
+  "docs": [
+    "<h3>Panne d'éclairage</h3><p>La voiture ne se rallume que si le boîtier répète <b>les quatre signaux de la voie</b>.</p><p>De gauche à droite, dans l'ordre où ils passent. <b>Le premier est celui qui suit la sortie du tunnel.</b></p><p class=\"gap\">Trois couleurs possibles : rouge, vert, jaune. Si tu en manques un, il repassera. Tout repasse, sur cette ligne.</p>",
+    "<h3>Tableau des lignes</h3><p>Nombre de ponts d'une gare à la suivante.</p><table><tr><th>Ligne</th><th>Brumal → Sorbier</th><th>Sorbier → Givrine</th><th>Givrine → Brumal</th></tr><tr><td>1</td><td>1</td><td>3</td><td>2</td></tr><tr><td>2</td><td>3</td><td>2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>5</td><td>3</td><td>1</td><td>2</td></tr><tr><td>6</td><td>1</td><td>2</td><td>3</td></tr></table><p class=\"gap\">Le train croit suivre une ligne, et en suit une autre. Dis-lui laquelle il voit vraiment, et il se laissera guider. Un seul passage ne suffit pas toujours : compte bien.</p>",
+    "<h3>À propos des vitres</h3><p>En plein air, elles montrent le dehors. <b>Dans le tunnel, elles montrent la voiture</b>, comme n'importe quelle vitre la nuit.</p><p>Mais ce n'est pas tout à fait la même voiture. Les lampes n'y sont pas les mêmes, et quelqu'un s'y tient debout.</p><p class=\"gap\">C'est le reflet qui a raison. Mets les vraies lampes d'accord avec lui. Un miroir échange la gauche et la droite, mais il ne change pas les numéros.</p>",
+    "<h3>Arrêt d'urgence</h3><p>Le train ralentit dans les gares, et ne s'y arrête pas. Un disque <b>jaune</b> annonce chaque quai.</p><p>Tire le frein <b>juste après le disque</b>. Plus tôt ou plus tard, le train repart.</p><p class=\"gap\">Le voyageur de la couchette 7 doit descendre <b>à l'heure de sa montre</b>. Elle est arrêtée. Les horloges des gares aussi, chacune à son heure.</p>"
+  ]
+}

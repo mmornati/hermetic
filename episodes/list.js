@@ -4,5 +4,6 @@ export const EPISODES = [
   { id: '01-undersong', name: 'Undersong', modes: ['solo'] },
   { id: '02-afterglow', name: 'Afterglow', modes: ['solo'] },
   { id: '03-tain', name: 'Tain', modes: ['duo'] },
-  { id: '04-standstill', name: 'Standstill', modes: ['solo'] }
+  { id: '04-standstill', name: 'Standstill', modes: ['solo'] },
+  { id: '05-sleeper', name: 'Sleeper', modes: ['solo', 'duo'] }
 ];

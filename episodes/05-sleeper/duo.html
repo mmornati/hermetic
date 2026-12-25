@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="lang/ duo/lang/" data-mode="duo"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dSRTBhkeoA8OdsKDx57WpBgFQC/8GGnwm1fAAc1sxsE='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' wss://salon.mornati.net; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types hermetic">
+<title data-t="page.title">Sleeper for two · Hermetic</title>
+<meta name="description" data-t="page.description" content="A 3D escape game for two, in your browser. One player is in the sleeping car, the other drives the locomotive, and the train no longer stops.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Sleeper for two · Hermetic"><meta property="og:description" content="A 3D escape game for two, in your browser. One player is in the sleeping car, the other drives the locomotive, and the train no longer stops."><meta property="og:image" content="https://hermetic.mornati.net/episodes/05-sleeper/card.jpg">
+<link rel="stylesheet" href="../../engine/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../engine/style.css">
+<link rel="stylesheet" href="theme.css">
+</head><body>
+<canvas id="c" data-t-label="page.canvas" aria-label="3D view of the night train"></canvas>
+<section id="title" class="duo"><select class="lang" data-t-label="ui.language" aria-label="Language"></select><small data-t="title.episode">Hermetic, episode 5, for two</small><h1>Sleeper</h1>
+<p data-t="title.intro">The train no longer stops at stations. One of you is in the sleeping car, with the sleeper in berth 7. The other is alone at the controls of the locomotive. Neither of you can see everything, so you will have to talk.</p>
+<div id="lobby"></div><button class="go" id="play" hidden></button><button id="fresh" hidden></button><p id="load"></p></section>
+<section id="end" hidden><h2 data-t="end.title">End of the line.</h2><p id="score"></p><p data-t="end.text">It is daylight. In berth 7, the bed is unmade and still warm. You both step down onto the platform, and you wake up.</p><button class="go" id="again" data-t="ui.again">Play again</button></section>
+<script type="importmap">{"imports":{"three":"../../engine/vendor/three/build/three.module.min.js","three/addons/":"../../engine/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="boot.js"></script>
+</body></html>
