@@ -1,0 +1,307 @@
+{
+  "page": {
+    "title": "Curio · Hermetic",
+    "description": "A 3D escape room in your browser. A cabinetmaker's study, and not one ordinary lock. No goals, no markers: you search.",
+    "canvas": "3D view of the cabinetmaker's study"
+  },
+  "title": {
+    "episode": "Hermetic, episode 7",
+    "intro": "The last cabinetmaker of the house has left you his study, for one evening. Every piece in it hides something, and nothing opens with a key.",
+    "play": "Step inside",
+    "loading": "Loading the study…"
+  },
+  "end": {
+    "title": "The house knows you.",
+    "text": "The garden smells of cut grass and warm wood. Behind you, thirty-two tiles turn back into place, one by one, without a sound.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "ai": "THE BIRD",
+  "items": {
+    "magnet": {
+      "name": "Magnet",
+      "text": "A heavy workshop magnet. It leans gently towards anything that hides iron."
+    },
+    "toy": {
+      "name": "Small chair",
+      "text": "A doll's chair, brass back and red velvet. You have seen the same one, only bigger."
+    },
+    "crank": {
+      "name": "Crank",
+      "text": "A brass crank with a pearl knob. The end is square, and very small."
+    },
+    "sun": {
+      "name": "Sun medallion",
+      "text": "A pearl sun set in ebony. On the back, a single letter."
+    },
+    "moon": {
+      "name": "Moon medallion",
+      "text": "A pearl crescent and three gold dots. On the back, a single letter."
+    },
+    "star": {
+      "name": "Star medallion",
+      "text": "An eight-pointed star, like the ones on old sea charts. On the back, a single letter."
+    }
+  },
+  "room": {
+    "days": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ],
+    "frames": [
+      "Sir",
+      "Madam",
+      "The week"
+    ],
+    "ledger": [
+      "Secrets",
+      "for those who come after me"
+    ],
+    "woods": [
+      "Boxwood",
+      "Maple",
+      "Pear",
+      "Walnut",
+      "Rosewood",
+      "Ebony"
+    ],
+    "letter": "To you",
+    "under": "Quill"
+  },
+  "docs": {
+    "ledger": "<h3>Secrets, for those who come after me</h3><p>A piece of furniture has a front for visitors, a back for the curious, and an underside for people of the trade.</p><p>Wood is read by its grain. On my boards it runs lengthwise in the pale squares and crosswise in the dark ones. <b>Wood never makes a mistake. I do, on purpose.</b></p><p>Long bar, low voice. Short bar, clear voice. The kind of wood changes nothing: size does the singing.</p><p class=\"gap\">Nothing I make is a toy.</p>",
+    "under": "<h3>Under the chair</h3><p><b>A. Quill, cabinetmaker.</b></p><p>If anyone is looking for me, wind the bird. It knows only one tune, and it looks at what it sings.</p><p class=\"gap\">The wall above the bench knows it too.</p>",
+    "frames": "<h3>Three silhouettes</h3><p>Black paper on cream paper, cut in a single go.</p><table><tr><td>Sir</td><td>in profile</td></tr><tr><td>Madam</td><td>in profile</td></tr><tr><td>The week</td><td>in profile</td></tr></table><p class=\"gap\">The third sitter held very still.</p>",
+    "letter": "<h3>To you</h3><p>If you are reading this, the desk has judged you worthy of a first drawer. There are better ones.</p><p>I know what happens after me. People will come, make room, and push my furniture against the walls. A piece out of place sulks, and the door sulks with it.</p><p><b>Put each one back where it lived.</b> Nobody remembers, except the wax on the floor.</p><p class=\"gap\">Do not wear yourself out carrying them. I always preferred to work small.</p>"
+  },
+  "lines": {
+    "start": [
+      "*The smell of wax, and a big low sun. The door has closed behind you, and it has neither handle nor lock.",
+      "Well. Someone who did not bring a hammer. I shall watch."
+    ],
+    "look": {
+      "gloves": [
+        "*Cotton gloves, to keep the pearl from dulling."
+      ],
+      "veneers": [
+        "*Offcuts of veneer, one of each wood, neatly put away."
+      ],
+      "pearls": [
+        "*Discs of mother-of-pearl, ready to be inlaid."
+      ],
+      "shavings": [
+        "*Wood shavings. He kept them for the smell."
+      ],
+      "hinges": [
+        "*Brass hinges, brand new."
+      ],
+      "bare": [
+        "*Only the velvet is left."
+      ],
+      "crown": [
+        "*The cornice sounds hollow. It will not lift by hand."
+      ],
+      "pale": [
+        "*A pale square. The varnish is so deep you can follow every fibre."
+      ],
+      "deep": [
+        "*A dark square. The varnish is so deep you can follow every fibre."
+      ],
+      "foot": [
+        "*A sturdy foot, too thick for such a thin top."
+      ],
+      "tubes": [
+        "*Six brass tubes of six lengths, hanging under the cage. They barely shiver when touched."
+      ],
+      "bench": [
+        "*A workbench, a plane, sharp chisels. All put away as if for tomorrow."
+      ],
+      "board": [
+        "*Six wooden bars, each with its name."
+      ],
+      "slot": [
+        "*A round hollow lined with ebony, with an ivory drawing at the bottom. It is waiting for something."
+      ],
+      "set": [
+        "*The medallion is in place. It will not move again."
+      ],
+      "roll": [
+        "*A curtain of slats. It will not go up, but you can feel springs behind it."
+      ],
+      "wings": [
+        "*Two panels flowered with pearl, fitted so tight that a sheet of paper would not pass."
+      ],
+      "mini": [
+        "*The study, at one eighth, with you in the middle. Everything is there, where it now stands."
+      ],
+      "door": [
+        "*A marquetry sun, in thirty-two tiles. No handle, no lock, no hinge."
+      ],
+      "window": [
+        "*The garden, in the evening light. The window is sealed by coats of paint."
+      ],
+      "floor": [
+        "*Wax has darkened the floor, except in places. There, you can make out paler shapes."
+      ]
+    },
+    "screen": {
+      "1": [
+        "*The screen folds away. There were frames behind it."
+      ],
+      "0": [
+        "*You unfold the screen again."
+      ]
+    },
+    "chair": {
+      "1": [
+        "*You turn the chair over. There is a label under the seat."
+      ],
+      "0": [
+        "*You put the chair back on its feet."
+      ]
+    },
+    "take": {
+      "magnet": [
+        "*You take the magnet."
+      ],
+      "toy": [
+        "*You take the small chair. It is perfect, down to the nails."
+      ],
+      "crank": [
+        "*You undo both straps, and the crank drops into your hand."
+      ],
+      "sun": [
+        "*A heavy medallion, a pearl sun."
+      ],
+      "moon": [
+        "*A heavy medallion, a pearl moon."
+      ],
+      "star": [
+        "*A heavy medallion, a pearl star."
+      ]
+    },
+    "chest": [
+      "*A click at the top of the chest. The cornice rises by itself on its rods."
+    ],
+    "table": [
+      "*Something jumps against the wood. The top opens in four, like a flower."
+    ],
+    "magnetNo": [
+      "*The magnet slides over the varnish. Nothing answers underneath."
+    ],
+    "crank": [
+      "*The crank fits without any play. One turn, two turns.",
+      "Ah! At last. Listen well, I only know this one. Above all, watch."
+    ],
+    "mute": [
+      "*In the cage, a bird of brass and enamel. On the base, a small square hole."
+    ],
+    "blades": [
+      "*The last note hangs in the air. The board splits down the middle and opens.",
+      "That was almost as good as me."
+    ],
+    "slotNo": [
+      "*The medallion goes in, but nothing catches. It comes back out."
+    ],
+    "desk": {
+      "1": [
+        "*A great sigh of springs. The curtain of slats rolls up, and uncovers small drawers and a letter."
+      ],
+      "2": [
+        "*The panels swing aside. Behind them, columns of pearl, and candles that light themselves."
+      ],
+      "3": [
+        "*The whole desk sets to work. An entire room comes out of it, in miniature, and stands up wall by wall.",
+        "That one took him eleven years."
+      ]
+    },
+    "nope": [
+      "*No, that does not go here."
+    ],
+    "slide": [
+      "*Behind you, the real piece glides across the floor."
+    ],
+    "toy": [
+      "*The small chair finds its place in the miniature. Behind you, the big one creaks, as if someone had sat down."
+    ],
+    "missing": [
+      "*A piece of furniture is missing from the miniature."
+    ],
+    "leave": [
+      "*Everything is back in its place. The whole house gives a single click.",
+      "He would have liked to know you. Go on, the door knows.",
+      "*One by one, the tiles of the door turn towards the light."
+    ]
+  },
+  "hints": {
+    "screen": [
+      "Everything here has a front, a back and an underside. The notebook on the workbench says the same.",
+      "The folding screen, near the door, is not hiding a bare wall.",
+      "Touch the screen to fold it, then look at the three frames."
+    ],
+    "chest": [
+      "Three silhouettes, three profiles. The third is not a person.",
+      "“The week” has seven storeys, and some stick out. Which piece in the study counts to seven?",
+      "Picture the chest of drawers from the side: leave out the drawers that stick out on the silhouette, and close the others.",
+      "From top to bottom, pull out the 2nd, 5th and 6th drawers. All the others must be closed."
+    ],
+    "sun": [
+      "Something moved at the very top of the chest of drawers.",
+      "Take the medallion under the cornice of the chest."
+    ],
+    "magnet": [
+      "The gaming table has a foot that is too thick. There is iron inside, and fingers cannot catch it.",
+      "The tool you need is in a drawer of the chest.",
+      "The magnet is in the middle drawer, the 4th."
+    ],
+    "table": [
+      "The notebook on the workbench explains how to read a board.",
+      "A single square on the gaming table has its grain the wrong way. Look closely.",
+      "It is a pale square whose grain runs crosswise. Put the magnet on it.",
+      "Third row from the far side, fourth square from the left."
+    ],
+    "moon": [
+      "The gaming table has opened.",
+      "Take the medallion in the middle of the table."
+    ],
+    "chair": [
+      "Furniture has an underside too.",
+      "The chair, near the door, is light enough to be turned over.",
+      "Touch the chair to turn it over, then take the crank strapped under the seat."
+    ],
+    "bird": [
+      "The crank has a square end, very small.",
+      "The bird in the cage only wants to be wound. Use the crank on it."
+    ],
+    "song": [
+      "The bird looks at what it sings. Touch it to hear the tune again.",
+      "On each note it turns to a tube. Compare the lengths of the tubes with those of the bars, above the workbench.",
+      "The longest tube answers the longest bar, and so on. Five notes, in order.",
+      "Strike Walnut, Ebony, Maple, Rosewood, then Boxwood."
+    ],
+    "star": [
+      "The board of bars has opened.",
+      "Take the medallion above the workbench."
+    ],
+    "slots": [
+      "You have a medallion. Which piece has a hollow of that size?",
+      "The desk has three hollows, each with a drawing. Who needs the sun, who lives at night, who steers by the stars?",
+      "The sun goes on the flower, the moon on the owl, the star on the ship."
+    ],
+    "toy": [
+      "A piece is missing from the miniature. Nothing he made was a toy.",
+      "There is a doll's chair in the last drawer of the chest.",
+      "Take the small chair from the bottom drawer, and use it on the miniature."
+    ],
+    "home": [
+      "Read the letter in the desk. Moving a small piece moves the big one.",
+      "The floor keeps pale marks, in the shape of each piece. Look down, all around the room.",
+      "A square for the table, a circle for the cage, a zigzag for the screen, four feet for the chair. Touch each small piece until the big one covers its mark.",
+      "The cage goes to the right of the desk, the table against the window wall on the chest's side, the screen against the workbench wall, and the chair in the corner between the window and the door."
+    ]
+  }
+}

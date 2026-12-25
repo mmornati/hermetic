@@ -15,6 +15,7 @@
     "play:standstill": "node tests/standstill-play.js",
     "play:sleeper": "node tests/sleeper-play.js",
     "play:vacancy": "node tests/vacancy-play.js",
+    "play:curio": "node tests/curio-play.js",
     "play:mind": "node tests/mind-play.js",
     "play:duo": "node tests/duo-play.js",
     "vendor": "node tools/vendor.js"

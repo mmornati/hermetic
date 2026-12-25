@@ -1,25 +1,14 @@
 // Joue Vacancy du début à la fin dans un vrai navigateur, en touchant la 3D comme le ferait un joueur, et garde des captures dans shots/.
-import { open, expect, errors, PC, PHONE } from './driver.js';
+import { open, expect, errors, search, PC, PHONE } from './driver.js';
 
 const { player, close } = await open(process.argv[2] === 'fr' ? 8172 : 8171);
 async function play(name, lang, viewport) {
   const p = await player(name, '06-vacancy', lang, { viewport }), { page, T, run, shot } = p, ok = (what, v) => expect(`${name} : ${what}`, v), state = p.state;
-  // les objets touchables d'un poste, dans l'ordre de things.js
-  const where = (st, n) => page.evaluate(async ([st, n]) => { const { hits } = await import('/engine/build.js'), { cam } = await import('/engine/render.js'), o = hits.filter(h => h.userData.st === st && h.userData.f)[n]; window.G.scene.updateMatrixWorld(true); const v = o.getWorldPosition(o.position.clone()).project(cam); return [(v.x + 1) / 2 * window.innerWidth, (1 - v.y) / 2 * window.innerHeight]; }, [st, n]);
-  const tap = async (st, n = 0) => { const [x, y] = await where(st, n); await page.mouse.click(x, y); await run(.4); }, at = async st => { await page.evaluate(s => window.G.focus(s), st); await run(2.2); };
-  // Une chose à trouver se voit : ni enfermée dans une autre, ni hors de l'image, ni sous les boutons
-  const visible = async name => ok(`on voit « ${name} »`, await page.evaluate(async name => {
-    const { cam } = await import('/engine/render.js'), { T, scene, toFind } = window.G, o = toFind[name], ray = new T.Raycaster(); scene.updateMatrixWorld(true);
-    const shown = m => { for (let p = m; p; p = p.parent) if (!p.visible) return false; return m.material.visible !== false && !(m.material.transparent && m.material.opacity < .5); }, of = m => { for (let p = m; p; p = p.parent) if (p === o) return true; return false; };
-    let all = 0; for (let x = 0; x < window.innerWidth; x += 6) for (let y = 0; y < window.innerHeight; y += 6) { if (document.elementFromPoint(x, y)?.closest('button')) continue; ray.setFromCamera(new T.Vector2(x / window.innerWidth * 2 - 1, 1 - y / window.innerHeight * 2), cam); if (!ray.intersectObject(o, true).some(h => shown(h.object))) continue; const h = ray.intersectObjects(scene.children, true).find(h => shown(h.object)); if (h && of(h.object)) all++; }
-    return all;
-  }, name) >= 8);
-  const item = i => page.locator(`#bag button[data-item=${i}]`), use = async i => { await item(i).click(); await run(.5); await page.click('#look-use'); await run(.2); }, says = s => p.says(s);
+  const { tap, at, item, use, visible, reachable } = search(p, ok), says = p.says;
   await page.goto(p.url); await p.ready(); await run(1); await shot('0-titre'); await page.click('#play'); await run(4); await shot('1-chambre');
   ok('aucun objectif ni repère', !await page.isVisible('#goal') && !await page.locator('#spots button:visible').count());
   // chaque poste se trouve en touchant la pièce, depuis le centre
-  const seen = await page.evaluate(async () => { const { pick, ptr, C } = await import('/engine/player.js'), s = new Set(); for (let y = 0; y < 6.28; y += .35) for (const x of [-.55, 0]) { C.y = C.ty = y; C.x = C.tx = x; window.G.step(.001); for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { ptr.set(i / 10, j / 10); s.add(pick()?.st); } } C.ty = C.y = C.tx = C.x = 0; return [...s]; });
-  for (const st of ['bed', 'box', 'wall', 'phone', 'drawer', 'closet', 'tv', 'case', 'sink', 'bin', 'door', 'exit', 'window']) ok(`on peut aller à « ${st} » en touchant la pièce`, seen.includes(st));
+  await reachable(['bed', 'box', 'wall', 'phone', 'drawer', 'closet', 'tv', 'case', 'sink', 'bin', 'door', 'exit', 'window']);
   // la penderie, le manteau, la photo
   await at('closet'); await tap('closet', 0); await run(1); ok('la penderie s\'ouvre', (await state()).closet === 1); await tap('closet', 2); ok('la pièce et la photo', (await state()).bag.join() === 'coin,photo'); await shot('2-manteau');
   await item('photo').click(); await run(1); await page.mouse.move(viewport.width / 2 - 100, 330); await page.mouse.down(); await page.mouse.move(viewport.width / 2 + 180, 330, { steps: 6 }); await page.mouse.up(); await run(1.2); await shot('2-photo'); await page.click('#look-stow');
