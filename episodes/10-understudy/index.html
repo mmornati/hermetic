@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="lang/"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dSRTBhkeoA8OdsKDx57WpBgFQC/8GGnwm1fAAc1sxsE='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types hermetic">
+<title data-t="page.title">Understudy · Hermetic</title>
+<meta name="description" data-t="page.description" content="A 3D escape room in your browser. An old theatre, three sets hanging in the dark, and a play that was never performed. No goals, no markers: you search.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Understudy · Hermetic"><meta property="og:description" content="A 3D escape room in your browser. An old theatre, three sets hanging in the dark, and a play that was never performed. No goals, no markers: you search."><meta property="og:image" content="https://hermetic.mornati.net/episodes/10-understudy/card.jpg">
+<link rel="stylesheet" href="../../engine/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../engine/style.css">
+<link rel="stylesheet" href="theme.css">
+</head><body>
+<canvas id="c" data-t-label="page.canvas" aria-label="3D view of the theatre"></canvas>
+<section id="title"><select class="lang" data-t-label="ui.language" aria-label="Language"></select><small data-t="title.episode">Hermetic, episode 10</small><h1>Understudy</h1>
+<p data-t="title.intro">You came in by the scene dock, to get out of the rain. The door shut behind you. In front of you: an empty stage, one lit bulb, and rows of seats in the dark. The poster announces a first night. It never happened.</p>
+<button class="go" id="play" data-t="title.play" disabled>Go on stage</button><button id="fresh" data-t="ui.restart" hidden>Start over</button>
+<p id="load" data-t="title.loading">Loading the theatre…</p></section>
+<section id="end" hidden><h2 data-t="end.title">Curtain.</h2><p id="score"></p><p data-t="end.text">When the lights go down, the seats are empty. There are roses on the boards, and the door at the back stands wide open. The play has been performed. The theatre can sleep.</p><button class="go" id="again" data-t="ui.again">Play again</button></section>
+<script type="importmap">{"imports":{"three":"../../engine/vendor/three/build/three.module.min.js","three/addons/":"../../engine/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="boot.js"></script>
+</body></html>

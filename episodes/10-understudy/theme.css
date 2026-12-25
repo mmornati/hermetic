@@ -1,0 +1,6 @@
+/* Couleurs d'Understudy */
+:root{--ink:#f6ead6;--deep:#0c060a;--panel:#241218;--line:#6e4038;--voice:#ffcf7a;--coral:#e8483a}
+button:hover{background:#3a1c22}.go:hover{background:#ff6a58}#end{background:#f3e8d2f2;color:#2a1210}
+#docs-all{background:#e9dcc2;color:#2a1812}
+/* à deux, la barre passe sur deux lignes au téléphone : le sac remonte */
+@media (max-width:520px){[data-mode=duo] #bag{bottom:124px}[data-mode=duo] #look,[data-mode=duo] #held{bottom:194px}[data-mode=duo] #read{bottom:194px;max-height:42vh}}

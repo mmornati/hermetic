@@ -168,6 +168,10 @@
       "09-whiteout": {
         "number": "Épisode 9",
         "story": "Une base polaire sous la neige, une tempête, et une radio qui marche encore. Les salles se rouvrent une à une. Seul, ou à deux : l'un dedans, l'autre dehors."
+      },
+      "10-understudy": {
+        "number": "Épisode 10",
+        "story": "Un vieux théâtre fermé, trois décors dans les cintres, et une pièce jamais jouée. Fais-les descendre, éclaire-les, lève le rideau. Seul, ou à deux : l'un sur scène, l'autre dans la salle."
       }
     }
   }

@@ -1,0 +1,267 @@
+{
+  "page": {
+    "title": "Understudy · Hermetic",
+    "description": "Escape game 3D dans le navigateur. Un vieux théâtre fermé, trois décors dans les cintres, et une pièce jamais jouée. Ni objectif, ni repère : tu fouilles.",
+    "canvas": "Vue 3D du théâtre"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 10",
+    "intro": "Tu étais entré par la porte des décors, pour t'abriter de la pluie. Elle s'est refermée. Devant toi, une scène vide, une ampoule allumée, et trois cents fauteuils dans le noir. L'affiche annonce une première. Elle n'a jamais eu lieu.",
+    "play": "Entrer en scène",
+    "loading": "Chargement du théâtre…"
+  },
+  "end": {
+    "title": "Rideau.",
+    "text": "Quand la lumière baisse, les fauteuils sont vides. Il reste des roses sur le plancher, et la porte du fond, grande ouverte. La pièce a été jouée. Le théâtre peut dormir.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "ai": "LE SOUFFLEUR",
+  "items": {
+    "fuse": {
+      "name": "Gros fusible",
+      "text": "De la porcelaine et du cuivre, gros comme un poing. De quoi alimenter une rangée de projecteurs."
+    },
+    "key": {
+      "name": "Clé dorée",
+      "text": "Une clé de théâtre, trop belle pour une vraie porte. Le panneton est usé : elle a servi à chaque répétition."
+    },
+    "pulley": {
+      "name": "Poulie",
+      "text": "Du noyer, un axe en laiton, un crochet. Une corde a creusé sa gorge pendant des années."
+    },
+    "crown": {
+      "name": "Couronne",
+      "text": "Du laiton et du verre. De loin, sous un projecteur, un royaume entier."
+    }
+  },
+  "room": {
+    "play": "La Traversée",
+    "opening": "Première, samedi, 20 h 30",
+    "never": "Relâche",
+    "act": "Acte",
+    "curtain": "Rideau",
+    "crown": "Couronne",
+    "key": "Clé",
+    "mask": "Masque",
+    "moon": "Lune",
+    "cues": "Lumière",
+    "rigging": "Cintres"
+  },
+  "docs": {
+    "script": "<h3>La Traversée, pièce en trois actes</h3><p><b>Acte I, la mer.</b> Une reine s'enfuit sur un bateau, avec sa couronne au fond d'un coffre.</p><p><b>Acte II, la forêt.</b> Elle s'y perd. Dans un arbre creux, elle cache ce qui donne la lumière.</p><p><b>Acte III, le palais.</b> Elle rentre, et le trône s'ouvre pour elle.</p><p class=\"gap\">Au crayon, d'une autre main : « L'ordre a changé. Je n'ai pas reçu la nouvelle page. »</p>",
+    "letter": "<h3>À ma doublure</h3><p>Si tu lis ceci, c'est que je ne suis pas venue, et que ce soir la reine, c'est toi, ou personne.</p><p>La poulie du palais est dans cette malle. Je l'ai démontée moi-même : sans palais, pas de première, et l'auteur aurait eu le temps de finir.</p><p>Il a changé l'ordre des actes. Sa page est <b>sous le siège du trône</b>, et le trône ne s'ouvre que pour <b>une reine couronnée</b>.</p><p class=\"gap\">La couronne voyage toujours en mer. Personne ne vole un coffre sur un bateau.</p>",
+    "page": "<h3>De la main de l'auteur</h3><p>J'ai rayé l'ordre des actes. Il était sage, et faux.</p><p>On commence par <b>la fin</b> : elle est déjà reine, au palais, et elle s'ennuie à mourir.</p><p>Alors elle part. <b>La mer</b> reste au milieu, c'est une traversée, tout de même.</p><p>Et le rideau tombe sur <b>les arbres</b>. Elle est perdue, et pour la première fois, elle rit.</p><p class=\"gap\">Voilà. C'est cette pièce-là que j'ai écrite. Que quelqu'un la joue.</p>",
+    "cues": "<h3>Conduite lumière</h3><p>Trois projecteurs, trois décors, <b>une seule couleur à la fois</b>. Mes toiles ont été peintes pour ça : elles gardent des choses qui ne sortent que sous leur lumière à elles.</p><ul><li><b>La forêt</b> brûle, c'est l'automne : <b>rouge</b>.</li><li><b>La mer</b> est malade : <b>vert</b>.</li><li><b>Le palais</b> ne dort pas, c'est la nuit : <b>bleu</b>.</li></ul><p>Au tableau : pour chaque acte, le décor, puis sa couleur. Quand les trois actes sont bons, le levier du rideau.</p><p class=\"gap\">L'ordre des actes ? Demandez à l'auteur. Il change d'avis tous les soirs.</p>",
+    "rigging": "<h3>Pour les cintriers</h3><p>La forêt descend toute seule. Le palais a sa poulie. <b>La mer</b>, elle, se compense à la main, avec les sacs de sable.</p><ul><li>La toile pèse <b>un demi-kilo au mètre</b>.</li><li>La barre qui la porte : <b>4 kilos</b>.</li><li>Il faut exactement le même poids en face.</li></ul><p class=\"gap\">Le métrage est écrit au pied des cordes. Trop léger, elle s'écrase. Trop lourd, c'est toi qui montes.</p>"
+  },
+  "lines": {
+    "start": [
+      "*La porte des décors claque derrière toi. Une ampoule veille au bord de la scène. Autour, le noir sent la poussière et le velours.",
+      "Enfin. Vous êtes en retard de quelques années, mais vous êtes là. Je suis le souffleur. Le texte, je l'ai. Il ne me manquait que quelqu'un."
+    ],
+    "raise": [
+      "*Tu tires. Le décor remonte dans les cintres, et la scène redevient un plancher."
+    ],
+    "scene": {
+      "0": [
+        "*La corde file. Une forêt descend du plafond, et un arbre se dresse au milieu de la scène, en tournant."
+      ],
+      "1": [
+        "*Le contrepoids monte, la mer descend. Des vagues de bois se mettent à bouger, et un bateau sort du plancher."
+      ],
+      "2": [
+        "*La poulie chante. Un palais tombe des cintres, et une reine sans visage monte du sol à côté de son trône."
+      ]
+    },
+    "light": [
+      "*La toile de la mer descend d'un mètre et tire trop fort. Tu la remontes. Il n'y a pas assez de poids en face."
+    ],
+    "heavy": [
+      "*La corde t'arrache presque les mains. La barre des sacs est trop lourde, la mer ne descend pas."
+    ],
+    "seat": [
+      "*Le fauteuil s'ouvre avec un petit choc de métal. Quelque chose brille dans le pli."
+    ],
+    "trunk": [
+      "*Les trois chiffres s'alignent, et la malle s'ouvre toute seule. Un parfum de poudre de riz."
+    ],
+    "power": [
+      "*Le fusible claque dans ses mâchoires. Au fond de la salle, trois faisceaux s'allument d'un coup et se mélangent en blanc.",
+      "Oh. Pardon. Je ne pleure pas, c'est la poussière."
+    ],
+    "chest": [
+      "*La clé tourne. Le coffre s'ouvre sur du velours rouge."
+    ],
+    "pulley": [
+      "*La poulie s'accroche, la corde trouve sa gorge. Le palais est prêt."
+    ],
+    "queen": [
+      "*La couronne trouve sa place. À côté, le siège du trône se soulève lentement."
+    ],
+    "early": [
+      "*Le levier résiste. Il manque encore un décor : il y en a trois au tableau."
+    ],
+    "boo": [
+      "*Le rideau frémit, puis se rouvre sur la même scène.",
+      "Non, non, non. Ce n'est pas la pièce."
+    ],
+    "leave": [
+      "*Le levier descend. Quelque part, trois coups frappent le plancher.",
+      "Mesdames, messieurs : La Traversée."
+    ],
+    "nope": [
+      "*Ça n'a rien à faire ici."
+    ],
+    "take": {
+      "fuse": [
+        "*Un gros fusible, bien au sec dans son arbre."
+      ],
+      "key": [
+        "*Une clé dorée, tiède comme si on venait de se lever."
+      ],
+      "pulley": [
+        "*Une poulie de bois, plus lourde que le reste de la malle."
+      ],
+      "crown": [
+        "*Une couronne de laiton. Elle est à ta taille, ce qui est vexant pour la reine."
+      ]
+    },
+    "look": {
+      "ghost": [
+        "*La servante. L'ampoule qu'on laisse allumée sur une scène vide, pour que personne ne tombe, et pour les fantômes."
+      ],
+      "dock": [
+        "*La porte des décors. Verrouillée de l'extérieur, et elle n'a pas de poignée ici."
+      ],
+      "hollow": [
+        "*Un arbre de toile et de plâtre. Le creux est vide."
+      ],
+      "chest": [
+        "*Un coffre de marin, une vraie serrure. Elle attend une clé."
+      ],
+      "peg": [
+        "*Il n'y a plus rien ici."
+      ],
+      "ship": [
+        "*Un bateau de bois peint. Il tangue sans avancer, comme tous les bateaux de théâtre."
+      ],
+      "queen": [
+        "*Une reine de couturière, sans visage. Elle tient la tête très droite, et il manque quelque chose dessus."
+      ],
+      "crowned": [
+        "*Elle n'a toujours pas de visage, mais elle a l'air satisfaite."
+      ],
+      "throne": [
+        "*Un trône doré. Le siège a une charnière, mais il ne se soulève pas."
+      ],
+      "stuck": [
+        "*La corde du palais pend dans le vide. Il n'y a rien là-haut pour la faire tourner."
+      ],
+      "hung": [
+        "*Les sacs sont à leur place. La mer est équilibrée, mieux vaut ne plus y toucher."
+      ],
+      "props": [
+        "*La table des accessoires. Chacun a son contour peint, pour qu'on voie tout de suite ce qui manque. Il manque la couronne, et la clé."
+      ],
+      "mirror": [
+        "*Le miroir de la vedette. Un billet est coincé dans le cadre. Elle gardait toujours la même place, au cas où elle n'aurait pas envie de jouer."
+      ],
+      "trunk": [
+        "*Une malle de tournée. Trois chiffres, et un petit dessin à côté de la serrure."
+      ],
+      "poster": [
+        "*« La Traversée. Première, samedi. » Et une bande rouge, collée en travers."
+      ],
+      "rack": [
+        "*Les costumes de trois actes. Les poches sont vides, on a vérifié avant toi."
+      ],
+      "box": [
+        "*Le coffret des projecteurs. Entre les deux mâchoires, il n'y a rien."
+      ],
+      "powered": [
+        "*Le fusible tient. Il bourdonne un peu, de joie."
+      ],
+      "dark": [
+        "*Rien ne s'allume. Il n'y a pas de courant dans la régie."
+      ],
+      "basket": [
+        "*Un panier sur un fil."
+      ],
+      "yonder": [
+        "*C'est de l'autre côté du théâtre."
+      ]
+    }
+  },
+  "hints": {
+    "forest": [
+      "La scène est vide, mais tout est pendu au-dessus. Quelqu'un doit bien faire descendre les décors.",
+      "Dans les coulisses, à droite de la scène, il y a trois cordes.",
+      "Tire la corde qui porte un arbre."
+    ],
+    "tree": [
+      "Le livre du souffleur raconte ce que la reine cache dans la forêt.",
+      "Fais descendre la forêt, et regarde dans le creux de l'arbre."
+    ],
+    "fuse": [
+      "Ce fusible alimentait quelque chose de puissant.",
+      "Les projecteurs sont au fond de la salle, dans la régie. Touche sa fenêtre pour y monter.",
+      "Utilise le fusible sur le coffret, à gauche dans la régie."
+    ],
+    "seat": [
+      "Quelqu'un avait toujours la même place dans la salle.",
+      "Le billet est coincé dans le miroir de la loge.",
+      "Va dans la salle et ouvre le fauteuil 5 du rang C."
+    ],
+    "weights": [
+      "La corde de la mer a besoin d'un contrepoids. Il y a une fiche là-dessus dans la régie.",
+      "Un demi-kilo par mètre de toile, plus 4 kilos. Le métrage est au pied des cordes.",
+      "Il faut 22 kilos : monte les sacs de 2, 5, 6 et 9, puis tire la corde de la vague."
+    ],
+    "chest": [
+      "Une clé de théâtre ouvre un accessoire de théâtre.",
+      "Fais descendre la mer, et utilise la clé sur le coffre du bateau."
+    ],
+    "crown": [
+      "Le coffre est ouvert. Tu l'as vidé ?",
+      "Fais descendre la mer et prends la couronne."
+    ],
+    "trunk": [
+      "La malle de la loge porte un petit arbre. La forêt sait peut-être quelque chose.",
+      "Une fiche dans la régie donne la couleur de chaque décor. Une seule à la fois.",
+      "Fais descendre la forêt, puis ne laisse que le rouge. Regarde la toile du fond.",
+      "Les lucioles dessinent 4, 7, 2. C'est le code de la malle."
+    ],
+    "pulley": [
+      "La malle est ouverte. Il y a quelque chose de lourd dedans.",
+      "Prends la poulie, et lis la lettre."
+    ],
+    "palace": [
+      "Une poulie, et une corde qui pend dans le vide.",
+      "Utilise la poulie sur la corde qui porte une couronne, dans les coulisses."
+    ],
+    "queen": [
+      "Une couronne cherche une tête.",
+      "Fais descendre le palais, et utilise la couronne sur la reine sans visage."
+    ],
+    "page": [
+      "Le trône s'est ouvert pour la reine.",
+      "Fais descendre le palais, et lis la page sur le trône."
+    ],
+    "board": [
+      "Tu as les trois décors, leurs couleurs, et la page de l'auteur. Il est temps de jouer.",
+      "Au tableau de la régie, règle chaque acte : le décor, puis sa couleur. L'ordre est celui de la page, pas celui du livre.",
+      "Acte I, palais bleu. Acte II, mer verte. Acte III, forêt rouge. Puis le levier du rideau."
+    ],
+    "wait": [
+      "Regarde encore autour de toi."
+    ],
+    "light": [
+      "La malle de la loge porte un petit arbre. La forêt sait peut-être quelque chose.",
+      "Une fiche dans la régie donne la couleur de chaque décor. Une seule à la fois.",
+      "Fais descendre la forêt, puis ne laisse que le rouge. Regarde la toile du fond."
+    ],
+    "pass": [
+      "Regarde encore autour de toi."
+    ]
+  }
+}

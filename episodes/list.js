@@ -9,5 +9,6 @@ export const EPISODES = [
   { id: '06-vacancy', name: 'Vacancy', modes: ['solo'], info: 'home.infoSearch' },
   { id: '07-curio', name: 'Curio', modes: ['solo'], info: 'home.infoSearch' },
   { id: '08-nightwatch', name: 'Nightwatch', modes: ['solo', 'duo'], info: 'home.infoSearch' },
-  { id: '09-whiteout', name: 'Whiteout', modes: ['solo', 'duo'], info: 'home.infoSearch' }
+  { id: '09-whiteout', name: 'Whiteout', modes: ['solo', 'duo'], info: 'home.infoSearch' },
+  { id: '10-understudy', name: 'Understudy', modes: ['solo', 'duo'], info: 'home.infoSearch' }
 ];

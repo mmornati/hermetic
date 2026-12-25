@@ -1,0 +1,267 @@
+{
+  "page": {
+    "title": "Understudy · Hermetic",
+    "description": "A 3D escape room in your browser. An old theatre, three sets hanging in the dark, and a play that was never performed. No goals, no markers: you search.",
+    "canvas": "3D view of the theatre"
+  },
+  "title": {
+    "episode": "Hermetic, episode 10",
+    "intro": "You came in by the scene dock, to get out of the rain. The door shut behind you. In front of you: an empty stage, one lit bulb, and rows of seats in the dark. The poster announces a first night. It never happened.",
+    "play": "Go on stage",
+    "loading": "Loading the theatre…"
+  },
+  "end": {
+    "title": "Curtain.",
+    "text": "When the lights go down, the seats are empty. There are roses on the boards, and the door at the back stands wide open. The play has been performed. The theatre can sleep.",
+    "score": "Time: {min} min {s} s, with {hints}."
+  },
+  "ai": "THE PROMPTER",
+  "items": {
+    "fuse": {
+      "name": "Large fuse",
+      "text": "Porcelain and copper, as big as a fist. Enough to feed a row of spotlights."
+    },
+    "key": {
+      "name": "Golden key",
+      "text": "A stage key, too handsome for a real door. The bit is worn: it was used at every rehearsal."
+    },
+    "pulley": {
+      "name": "Pulley",
+      "text": "Walnut, a brass axle, a hook. A rope has worn its groove for years."
+    },
+    "crown": {
+      "name": "Crown",
+      "text": "Brass and glass. From a distance, under a spotlight, a whole kingdom."
+    }
+  },
+  "room": {
+    "play": "The Crossing",
+    "opening": "First night, Saturday, 8.30 pm",
+    "never": "Cancelled",
+    "act": "Act",
+    "curtain": "Curtain",
+    "crown": "Crown",
+    "key": "Key",
+    "mask": "Mask",
+    "moon": "Moon",
+    "cues": "Lights",
+    "rigging": "Flies"
+  },
+  "docs": {
+    "script": "<h3>The Crossing, a play in three acts</h3><p><b>Act I, the sea.</b> A queen escapes on a ship, with her crown at the bottom of a chest.</p><p><b>Act II, the forest.</b> She loses her way. In a hollow tree, she hides the thing that gives light.</p><p><b>Act III, the palace.</b> She comes home, and the throne opens for her.</p><p class=\"gap\">In pencil, in another hand: “The order has changed. I never got the new page.”</p>",
+    "letter": "<h3>To my understudy</h3><p>If you are reading this, I did not come, and tonight the queen is you, or nobody.</p><p>The palace pulley is in this trunk. I took it down myself: no palace, no first night, and the author would have had time to finish.</p><p>He has changed the order of the acts. His page is <b>under the seat of the throne</b>, and the throne only opens for <b>a crowned queen</b>.</p><p class=\"gap\">The crown always travels by sea. Nobody steals a chest from a ship.</p>",
+    "page": "<h3>In the author's hand</h3><p>I have crossed out the order of the acts. It was sensible, and wrong.</p><p>We begin with <b>the end</b>: she is already a queen, in the palace, and bored to death.</p><p>So she leaves. <b>The sea</b> stays in the middle: it is a crossing, after all.</p><p>And the curtain falls on <b>the trees</b>. She is lost, and for the first time, she laughs.</p><p class=\"gap\">There. That is the play I wrote. Let somebody perform it.</p>",
+    "cues": "<h3>Lighting cues</h3><p>Three spotlights, three sets, <b>one colour at a time</b>. My cloths were painted for this: they hold things that only come out under their own light.</p><ul><li><b>The forest</b> burns, it is autumn: <b>red</b>.</li><li><b>The sea</b> is sick: <b>green</b>.</li><li><b>The palace</b> lies awake, it is night: <b>blue</b>.</li></ul><p>On the board: for each act, the set, then its colour. When all three acts are right, pull the curtain lever.</p><p class=\"gap\">The order of the acts? Ask the author. He changes his mind every evening.</p>",
+    "rigging": "<h3>For the flymen</h3><p>The forest comes down by itself. The palace has its pulley. <b>The sea</b> has to be balanced by hand, with the sandbags.</p><ul><li>The cloth weighs <b>half a kilo per metre</b>.</li><li>The batten that carries it: <b>4 kilos</b>.</li><li>You need exactly the same weight on the other side.</li></ul><p class=\"gap\">The length is written at the foot of the ropes. Too light, and it crashes down. Too heavy, and you go up.</p>"
+  },
+  "lines": {
+    "start": [
+      "*The scene dock slams shut behind you. One bulb keeps watch at the edge of the stage. Around it, the dark smells of dust and velvet.",
+      "At last. You are a few years late, but you are here. I am the prompter. I have the words. All I lacked was somebody."
+    ],
+    "raise": [
+      "*You pull. The set goes back up into the flies, and the stage is bare boards again."
+    ],
+    "scene": {
+      "0": [
+        "*The rope runs. A forest comes down from the ceiling, and a tree rises in the middle of the stage, turning."
+      ],
+      "1": [
+        "*The counterweight goes up, the sea comes down. Wooden waves begin to move, and a ship rises through the boards."
+      ],
+      "2": [
+        "*The pulley sings. A palace drops from the flies, and a queen with no face rises beside her throne."
+      ]
+    },
+    "light": [
+      "*The sea cloth drops a metre and pulls too hard. You haul it back up. There is not enough weight on the other side."
+    ],
+    "heavy": [
+      "*The rope nearly tears out of your hands. The sandbags are too heavy: the sea will not come down."
+    ],
+    "seat": [
+      "*The seat opens with a small clink of metal. Something is shining in the fold."
+    ],
+    "trunk": [
+      "*The three digits line up, and the trunk opens by itself. A scent of face powder."
+    ],
+    "power": [
+      "*The fuse snaps into its jaws. At the back of the house, three beams come on at once and mix into white.",
+      "Oh. Forgive me. I am not crying, it is the dust."
+    ],
+    "chest": [
+      "*The key turns. The chest opens onto red velvet."
+    ],
+    "pulley": [
+      "*The pulley hooks on, and the rope finds its groove. The palace is ready."
+    ],
+    "queen": [
+      "*The crown finds its place. Beside it, the seat of the throne slowly lifts."
+    ],
+    "early": [
+      "*The lever resists. One of the sets is still missing: there are three on the board."
+    ],
+    "boo": [
+      "*The curtain shivers, then opens again on the same stage.",
+      "No, no, no. That is not the play."
+    ],
+    "leave": [
+      "*The lever goes down. Somewhere, three knocks sound on the boards.",
+      "Ladies and gentlemen: The Crossing."
+    ],
+    "nope": [
+      "*That does not belong here."
+    ],
+    "take": {
+      "fuse": [
+        "*A large fuse, kept dry inside its tree."
+      ],
+      "key": [
+        "*A golden key, warm as if somebody had just stood up."
+      ],
+      "pulley": [
+        "*A wooden pulley, heavier than everything else in the trunk."
+      ],
+      "crown": [
+        "*A brass crown. It fits you, which is awkward for the queen."
+      ]
+    },
+    "look": {
+      "ghost": [
+        "*The ghost light. The bulb you leave burning on an empty stage, so that nobody falls, and for the ghosts."
+      ],
+      "dock": [
+        "*The scene dock. Locked from the outside, and there is no handle on this side."
+      ],
+      "hollow": [
+        "*A tree of canvas and plaster. The hollow is empty."
+      ],
+      "chest": [
+        "*A sailor's chest with a real lock. It wants a key."
+      ],
+      "peg": [
+        "*There is nothing left here."
+      ],
+      "ship": [
+        "*A painted wooden ship. It rolls and goes nowhere, like every ship in a theatre."
+      ],
+      "queen": [
+        "*A dressmaker's queen, with no face. She holds her head very straight, and something is missing on top."
+      ],
+      "crowned": [
+        "*She still has no face, but she looks pleased."
+      ],
+      "throne": [
+        "*A golden throne. The seat has a hinge, but it will not lift."
+      ],
+      "stuck": [
+        "*The palace rope hangs loose. There is nothing up there for it to run on."
+      ],
+      "hung": [
+        "*The sandbags are in place. The sea is balanced: better leave it alone."
+      ],
+      "props": [
+        "*The props table. Each one has its painted outline, so you can see at once what is missing. The crown is missing, and so is the key."
+      ],
+      "mirror": [
+        "*The leading lady's mirror. A ticket is tucked into the frame. She always kept the same seat, in case she did not feel like performing."
+      ],
+      "trunk": [
+        "*A touring trunk. Three digits, and a small drawing next to the lock."
+      ],
+      "poster": [
+        "*“The Crossing. First night, Saturday.” And a red strip, pasted across it."
+      ],
+      "rack": [
+        "*Costumes for three acts. The pockets are empty: someone checked before you."
+      ],
+      "box": [
+        "*The spotlight box. Between the two jaws, there is nothing."
+      ],
+      "powered": [
+        "*The fuse is holding. It hums a little, with joy."
+      ],
+      "dark": [
+        "*Nothing lights up. There is no power in the booth."
+      ],
+      "basket": [
+        "*A basket on a wire."
+      ],
+      "yonder": [
+        "*That is on the other side of the theatre."
+      ]
+    }
+  },
+  "hints": {
+    "forest": [
+      "The stage is empty, but everything hangs above it. Something must bring the sets down.",
+      "In the wings, on the right of the stage, there are three ropes.",
+      "Pull the rope marked with a tree."
+    ],
+    "tree": [
+      "The prompter's book tells what the queen hides in the forest.",
+      "Bring the forest down, and look inside the hollow tree."
+    ],
+    "fuse": [
+      "This fuse used to feed something powerful.",
+      "The spotlights are at the back of the house, in the booth. Touch its window to go up.",
+      "Use the fuse on the box, on the left in the booth."
+    ],
+    "seat": [
+      "Somebody always kept the same seat in the house.",
+      "The ticket is tucked into the mirror in the dressing room.",
+      "Go into the house and open seat 5 in row C."
+    ],
+    "weights": [
+      "The sea rope needs a counterweight. There is a sheet about it in the booth.",
+      "Half a kilo per metre of cloth, plus 4 kilos. The length is at the foot of the ropes.",
+      "You need 22 kilos: put up the bags of 2, 5, 6 and 9, then pull the rope with the wave."
+    ],
+    "chest": [
+      "A stage key opens a stage prop.",
+      "Bring the sea down, and use the key on the chest on the ship."
+    ],
+    "crown": [
+      "The chest is open. Have you emptied it?",
+      "Bring the sea down and take the crown."
+    ],
+    "trunk": [
+      "The trunk in the dressing room has a small tree on it. Perhaps the forest knows something.",
+      "A sheet in the booth gives the colour of each set. One at a time.",
+      "Bring the forest down, then leave only the red on. Look at the cloth at the back.",
+      "The fireflies draw 4, 7, 2. That is the code for the trunk."
+    ],
+    "pulley": [
+      "The trunk is open. There is something heavy in it.",
+      "Take the pulley, and read the letter."
+    ],
+    "palace": [
+      "A pulley, and a rope that hangs loose.",
+      "Use the pulley on the rope marked with a crown, in the wings."
+    ],
+    "queen": [
+      "A crown is looking for a head.",
+      "Bring the palace down, and use the crown on the queen with no face."
+    ],
+    "page": [
+      "The throne has opened for the queen.",
+      "Bring the palace down, and read the page on the throne."
+    ],
+    "board": [
+      "You have the three sets, their colours, and the author's page. It is time to perform.",
+      "On the board in the booth, set each act: the set, then its colour. The order is the one on the page, not the one in the book.",
+      "Act I, palace in blue. Act II, sea in green. Act III, forest in red. Then the curtain lever."
+    ],
+    "wait": [
+      "Take another look around."
+    ],
+    "light": [
+      "The trunk in the dressing room has a small tree on it. Perhaps the forest knows something.",
+      "A sheet in the booth gives the colour of each set. One at a time.",
+      "Bring the forest down, then leave only the red on. Look at the cloth at the back."
+    ],
+    "pass": [
+      "Take another look around."
+    ]
+  }
+}

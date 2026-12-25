@@ -1,0 +1,156 @@
+{
+  "page": {
+    "title": "Understudy for two · Hermetic",
+    "description": "A 3D escape game for two, in your browser. An old theatre: one of you on the stage, the other in the house, at the spotlights.",
+    "canvas": "3D view of the theatre"
+  },
+  "title": {
+    "episode": "Hermetic, episode 10, for two",
+    "intro": "You both wanted to get out of the rain. One of you came in by the scene dock, the other by the main hall, and both doors shut. Between you: an empty stage, one lit bulb, and a play that was never performed."
+  },
+  "end": {
+    "title": "Curtain.",
+    "text": "When the lights go down, the seats are empty. There are roses on the boards, and the door at the back stands wide open. The play has been performed. The theatre can sleep."
+  },
+  "roles": {
+    "station": {
+      "name": "On the stage",
+      "short": "Stage",
+      "text": "The boards, the ropes, the dressing room, and sets hanging over your head."
+    },
+    "surface": {
+      "name": "In the house",
+      "short": "House",
+      "text": "The red seats, the booth, the spotlights and the curtain."
+    }
+  },
+  "docs": {
+    "page": "<h3>In the author's hand</h3><p>I have crossed out the order of the acts. It was sensible, and wrong.</p><p>She loses her way <b>first</b>. You do not begin a story with a throne, you begin it among the trees.</p><p>She is crowned <b>in the middle</b>, when she no longer expects it.</p><p>And she leaves. The curtain falls on <b>the ship</b>, tiny, and nobody knows where it is going.</p><p class=\"gap\">There. That is the play I wrote. Let somebody perform it.</p>",
+    "cues": "<h3>Lighting cues</h3><p>Three spotlights, three sets, <b>one colour at a time</b>. My cloths were painted for this: they hold things that only come out under their own light.</p><ul><li><b>The forest</b> lies under the moon: <b>blue</b>.</li><li><b>The sea</b> swallows the setting sun: <b>red</b>.</li><li><b>The palace</b> is sick with envy: <b>green</b>.</li></ul><p>On the board: for each act, the set, then its colour. When all three acts are right, pull the curtain lever.</p><p class=\"gap\">The order of the acts? Ask the author. He changes his mind every evening.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Two doors slam, at the two ends of the theatre. Between you, a single bulb.",
+      "Two. I was promised one, and I have two. I am the prompter. Talk to each other: from here, all I hear is whispers."
+    ],
+    "look": {
+      "basket": [
+        "*A basket on a wire, strung between the stage and the booth. You can put an object in it for the other player."
+      ],
+      "yonder": [
+        "*That is on the other player's side. You will have to ask."
+      ]
+    },
+    "pass": {
+      "fuse": [
+        "*You put the large fuse in the basket. It glides away over the seats."
+      ],
+      "key": [
+        "*You put the golden key in the basket. It glides away over the seats."
+      ],
+      "pulley": [
+        "*You put the pulley in the basket. It glides away over the seats."
+      ],
+      "crown": [
+        "*You put the crown in the basket. It glides away over the seats."
+      ]
+    },
+    "far": {
+      "pass": {
+        "fuse": [
+          "*The wire creaks. In the basket, the other player sends you the large fuse."
+        ],
+        "key": [
+          "*The wire creaks. In the basket, the other player sends you the golden key."
+        ],
+        "pulley": [
+          "*The wire creaks. In the basket, the other player sends you the pulley."
+        ],
+        "crown": [
+          "*The wire creaks. In the basket, the other player sends you the crown."
+        ]
+      },
+      "raise": [
+        "*The set goes back up into the flies."
+      ],
+      "scene": {
+        "0": [
+          "*The other player has pulled a rope. A forest comes down onto the stage."
+        ],
+        "1": [
+          "*The sea comes down onto the stage, and its waves begin to move."
+        ],
+        "2": [
+          "*A palace drops from the flies, and a queen with no face rises through the boards."
+        ]
+      },
+      "trunk": [
+        "*A click, far behind the stage. The other player has opened something."
+      ],
+      "power": [
+        "*At the back of the house, three beams come on at once and mix into white on the stage.",
+        "Oh. Forgive me. I am not crying, it is the dust."
+      ],
+      "chest": [
+        "*On the ship, a lid creaks. The other player has opened the chest."
+      ],
+      "pulley": [
+        "*A pulley creaks above the stage."
+      ],
+      "queen": [
+        "*On the stage, the queen is wearing her crown, and the throne opens."
+      ],
+      "boo": [
+        "*The curtain shivers, then opens again. The other player has tried something.",
+        "No, no, no. That is not the play."
+      ],
+      "leave": [
+        "*The curtain closes in front of you. Three knocks sound on the boards.",
+        "Ladies and gentlemen: The Crossing."
+      ]
+    }
+  },
+  "hints": {
+    "forest": [
+      "The stage is empty, but everything hangs above you.",
+      "In the wings, on the right of the stage as you face the back, there are three ropes.",
+      "Pull the rope marked with a tree."
+    ],
+    "fuse": [
+      "This fuse used to feed something powerful, on your side.",
+      "Use it on the box, on the left in the booth."
+    ],
+    "seat": [
+      "Somebody always kept the same seat in the house. The other player may have seen a ticket.",
+      "Ask what is tucked into the mirror in the dressing room.",
+      "Open seat 2 in row D."
+    ],
+    "weights": [
+      "The sea rope needs a counterweight. The booth has a sheet about it: the other player can read it.",
+      "Half a kilo per metre of cloth, plus 4 kilos. The length is at the foot of the ropes.",
+      "You need 18 kilos: put up the bags of 2, 6 and 10, then pull the rope with the wave."
+    ],
+    "light": [
+      "The other player has a trunk with three digits, and a small tree on it.",
+      "Your sheet gives the colour of each set. Ask for the forest, and light only its colour.",
+      "Leave only the blue on the forest, and read the fireflies out loud."
+    ],
+    "trunk": [
+      "The trunk in the dressing room has a small tree on it. Perhaps the forest knows something.",
+      "Bring the forest down, and ask the other player to light its colour, only one.",
+      "Under the blue, the fireflies draw 8, 3, 6. That is the code for the trunk."
+    ],
+    "board": [
+      "You have the three sets, their colours, and the author's page. It is time to perform.",
+      "On the board, set each act: the set, then its colour. The other player found the order on the throne.",
+      "Act I, forest in blue. Act II, palace in green. Act III, sea in red. Then the curtain lever."
+    ],
+    "pass": [
+      "You have something the other player could use.",
+      "Hold the object, and touch the basket. It is at the edge of the stage on one side, in the booth on the other."
+    ],
+    "wait": [
+      "For now, the other player has the next move. Tell each other what you can see, and read your documents out loud."
+    ]
+  }
+}
