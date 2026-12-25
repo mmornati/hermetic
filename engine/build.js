@@ -7,10 +7,8 @@ import { scene } from './render.js';
 
 export function canvas(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; }
 export function tex(c, rx = 1, ry = 1, srgb = true) { const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }
-const loader = new T.TextureLoader(), wait = [], shared = {};
-let base = 'tex/';
-export const textureBase = url => { base = url; };
-export function pbr(name, rx = 1, ry = rx) { // couleur, normales, et un paquet peinture / rugosité / métal
+const loader = new T.TextureLoader(), wait = [], shared = {}, base = new URL('tex/', import.meta.url).href;
+export function pbr(name, rx = 1, ry = rx) { // matières de engine/tex/ : couleur, normales, et un paquet peinture / rugosité / métal
   const f = k => { const t = new T.Texture(); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (k === 'c') t.colorSpace = T.SRGBColorSpace; const src = shared[name + k] ||= loader.loadAsync(`${base}${name}_${k}.webp`); wait.push(src.then(o => { t.source = o.source; t.needsUpdate = true; })); return t; };
   const m = f('m'); return {map: f('c'), normalMap: f('n'), roughnessMap: m, metalnessMap: m, metalness: 1, roughness: 1};
 }

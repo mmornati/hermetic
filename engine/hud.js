@@ -19,12 +19,14 @@ addHtml(document.body, `
 pickers(); translate();
 
 // spots : [poste, position, décalage du bouton du document]. papers : objets 3D des documents. Les noms viennent des textes : spots.<poste> et read.<poste>.
-let papers = [], opened = 0, plan = () => '', spots = [];
+// tools : [nom, position, fonction], des repères qui agissent sans quitter le centre de la salle. Textes : tools.<nom>.
+let papers = [], opened = 0, plan = () => '', spots = [], tools = [];
 const a = V(0, 0, 0), b2 = V(0, 0, 0), c3 = V(0, 0, 0);
 export function setupHud(o) {
-  ({ papers, plan } = o);
+  papers = o.papers; plan = o.plan || plan;
+  const button = (key, cls, f) => { const b = document.createElement('button'); b.dataset.t = key; b.textContent = t(key); b.className = cls; b.onclick = f; $('spots').append(b); return b; };
+  tools = (o.tools || []).map(([k, p, f]) => ({ p, b: button('tools.' + k, 'tool', f) }));
   spots = o.spots.map(([st, p, drop = .3], i) => {
-    const button = (key, cls, f) => { const b = document.createElement('button'); b.dataset.t = key; b.textContent = t(key); b.className = cls; b.onclick = f; $('spots').append(b); return b; };
     return { st, p, i, drop, b: button('spots.' + st, '', () => focus(st)), d: button('read.' + st, 'doc3', () => read(i)) };
   });
 }
@@ -44,7 +46,7 @@ export function allDocs(on) {
   fillDocs(); $('docs-all').scrollTop = 0; $('down').focus();
 }
 function fillDocs() {
-  setHtml($('plan'), plan(S.stage)); setHtml($('docs'), t('docs').slice(0, S.stage + 1).map((d, i) => `<article class="doc${i === S.stage ? ' new' : ''}">${d}</article>`).reverse().join(''));
+  setHtml($('plan'), plan(S.stage) || ''); setHtml($('docs'), t('docs').slice(0, S.stage + 1).map((d, i) => `<article class="doc${i === S.stage ? ' new' : ''}">${d}</article>`).reverse().join(''));
 }
 
 // Changement de langue en cours de partie : l'objectif et les documents suivent, la réplique en cours s'arrête.
@@ -59,6 +61,7 @@ function place(b, p, stick) {
 }
 export function updateSpots() {
   const free = S.on && !S.focus && S.stage < spots.length;
+  for (const o of tools) { o.b.hidden = !free; if (free) place(o.b, o.p, false); }
   for (const s of spots) {
     const now = s.i === S.stage; s.b.hidden = !free; s.b.className = now ? 'now' : ''; if (free) place(s.b, s.p, now);
     const ok = S.on && S.focus === s.st && papers[s.i].visible && $('read').hidden && C.p.distanceTo(C.tp) < .3; s.d.hidden = !ok;

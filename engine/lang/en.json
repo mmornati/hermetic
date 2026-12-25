@@ -119,11 +119,16 @@
     "title": "Hermetic",
     "description": "A series of 3D escape rooms you play in the browser, with nothing to install.",
     "intro": "A series of 3D escape rooms to play solo in your browser. One sealed room per episode, and nothing to install.",
-    "episode1": "Episode 1",
-    "episode1Story": "6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help.",
-    "episode1Info": "Four puzzles, in English or French, with mouse, touch or keyboard.",
+    "info": "Four puzzles, in English or French, with mouse, touch or keyboard.",
     "play": "Play",
+    "playDuo": "Play as a pair",
     "source": "Source code on GitHub",
-    "license": "MIT license"
+    "license": "MIT license",
+    "episodes": {
+      "01-undersong": {
+        "number": "Episode 1",
+        "story": "6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help."
+      }
+    }
   }
 }

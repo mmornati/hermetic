@@ -4,7 +4,6 @@ import { PI, rnd } from '../../../../engine/core.js';
 import { scene } from '../../../../engine/render.js';
 import { mesh, box, cyl, halo, decal, pbr, tex, canvas } from '../../../../engine/build.js';
 import { t } from '../../../../engine/i18n.js';
-import '../../materials.js'; // indique où sont les textures
 
 const std = o => new T.MeshStandardMaterial({ metalness: .1, roughness: .8, ...o });
 const wood = canvas(512, 512, (g, w, h) => {

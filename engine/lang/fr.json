@@ -119,11 +119,16 @@
     "title": "Hermetic",
     "description": "Une série d'escape games 3D qui se jouent dans le navigateur, sans rien installer.",
     "intro": "Une série d'escape games en 3D, à jouer seul dans le navigateur. Une salle fermée par épisode, et rien à installer.",
-    "episode1": "Épisode 1",
-    "episode1Story": "6 200 mètres de fond. Le courant est coupé, la salle prend l'eau, et quelque chose chante dehors. L'intelligence de bord propose son aide.",
-    "episode1Info": "Quatre énigmes, en français ou en anglais, à la souris, au doigt ou au clavier.",
+    "info": "Quatre énigmes, en français ou en anglais, à la souris, au doigt ou au clavier.",
     "play": "Jouer",
+    "playDuo": "Jouer à deux",
     "source": "Code source sur GitHub",
-    "license": "Licence MIT"
+    "license": "Licence MIT",
+    "episodes": {
+      "01-undersong": {
+        "number": "Épisode 1",
+        "story": "6 200 mètres de fond. Le courant est coupé, la salle prend l'eau, et quelque chose chante dehors. L'intelligence de bord propose son aide."
+      }
+    }
   }
 }
