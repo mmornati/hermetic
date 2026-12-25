@@ -55,3 +55,4 @@ select.lang:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 #mind :is(input,select):focus-visible,#talk input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}#mind-test,#mind-forget{margin-bottom:14px}#mind button:disabled{opacity:.5}
 #talk{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(640px,calc(100vw - 24px));pointer-events:auto;background:#04161ae0;border:1px solid var(--line);border-radius:4px;padding:10px}
 #talk-log{max-height:min(150px,22vh);overflow:auto;font-size:15px}#talk p{margin:0 0 6px}#talk b{color:#7fe8d2;font-weight:600}#talk-status{font-size:14px;opacity:.85}#talk .row{display:flex;gap:8px;flex-wrap:wrap}#talk input{flex:1 1 200px;width:auto}
+#mind summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}#mind summary:focus-visible{outline:3px solid var(--coral)}#mind details{margin-bottom:14px}#mind details button{margin-bottom:12px;max-width:100%}

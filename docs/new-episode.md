@@ -24,7 +24,7 @@ Le joueur peut relier son propre modèle et parler avec l'IA de l'épisode. Un �
 - `scene()` : ce qu'elle perçoit maintenant, une phrase par ligne. N'y mets jamais une solution, ni une donnée qui permet de la calculer.
 - `secrets()` : la solution de chaque étape, dans l'ordre. Une réponse qui en contient une est remplacée par une réplique écrite.
 
-La clé vit dans `engine/mind/vault.worker.js`. Aucun message du coffre ne doit la rendre à la page, et le corps d'une erreur n'est jamais lu, car il peut la citer. Un nouveau fournisseur s'ajoute dans `engine/mind/providers.js`. `npm run play:mind` joue une conversation avec un faux fournisseur.
+La clé vit dans `engine/mind/vault.worker.js`. Le joueur peut la garder sur son appareil, chiffrée par `seal.js` avec une phrase ou une passkey, jamais en clair. Aucun message du coffre ne doit la rendre à la page, et le corps d'une erreur n'est jamais lu, car il peut la citer. Un nouveau fournisseur s'ajoute dans `engine/mind/providers.js`. `npm run play:mind` joue une conversation avec un faux fournisseur.
 
 ## Sécurité de la page
 

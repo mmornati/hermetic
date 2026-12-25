@@ -1,8 +1,12 @@
-// Le coffre. Il garde la clé en mémoire et appelle le fournisseur. La page lui parle, mais aucun message ne rend la clé :
+// Le coffre. Il garde la clé en mémoire, la chiffre si le joueur veut la garder, et appelle le fournisseur. La page lui parle, mais aucun message ne rend la clé :
 // les réponses ne contiennent qu'un texte, une liste de modèles, un nombre de jetons ou un code d'erreur.
 import { endpoint, isLocal, listRequest, askRequest, readModels, readReply, failure } from './dialects.js';
+import { seal, unseal } from './seal.js';
+import { load, save, erase } from './store.js';
 
 const TIMEOUT = 20000; let safe = null;
+// Ce que la page peut savoir d'une clé gardée : jamais le contenu chiffré.
+const card = k => k ? { kept: { how: k.how, name: k.name, tail: k.tail, model: k.model, passkey: k.passkey } } : {};
 
 async function call({ url, ...init }) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), TIMEOUT);
@@ -21,13 +25,22 @@ const ops = {
     if (check) good(await call(listRequest(next, check)));
     const models = readModels(good(await call(listRequest(next)))); safe = next; return { models };
   },
-  use({ model }) { if (safe) safe.model = String(model); return {}; },
+  async use({ model }) { if (safe) { safe.model = String(model); if (safe.kept) await save({ ...await load(), model: safe.model }); } return {}; },
+  async peek() { return card(await load().catch(() => null)); },
+  async keep({ how, secret, name, tail, passkey }) {
+    if (!safe) throw 'key'; const { url, dialect, limit, key, variant, model } = safe;
+    try { const k = { ...await seal(how, secret, { url, dialect, limit, key, variant }), name, tail, model, passkey }; await save(k); safe.kept = true; return card(k); } catch { throw 'store'; }
+  },
+  async unlock({ secret }) {
+    const k = await load().catch(() => null); if (!k) throw 'store'; let v; try { v = await unseal(k, secret); } catch { throw 'locked'; }
+    const next = { ...v, model: k.model, kept: true }, models = readModels(good(await call(listRequest(next)))); safe = next; return { models, ...card(k) };
+  },
   async ask({ system, messages }) {
     const s = safe; if (!s) throw 'key';
     let r = await call(askRequest(s, { system, messages }, s.variant)); if (r.status === 400) { r = await call(askRequest(s, { system, messages }, 1 - s.variant)); if (r.json) s.variant = 1 - s.variant; }
     const { text, tokens } = readReply(s.dialect, good(r)); return { text: s.key ? text.replaceAll(s.key, '…') : text, tokens };
   },
-  forget() { safe = null; return {}; }
+  async forget() { safe = null; try { await erase(); } catch { throw 'store'; } return {}; }
 };
 self.onmessage = async ({ data: { id, op, args } }) => {
   try { if (!Object.hasOwn(ops, op)) throw 'failed'; self.postMessage({ id, ok: true, ...await ops[op](args || {}) }); } catch (e) { self.postMessage({ id, ok: false, code: typeof e === 'string' ? e : 'failed' }); }

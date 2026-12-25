@@ -39,7 +39,7 @@
     "stateLocal": "Connecté à {name}.",
     "tokens": "{n} jetons utilisés.",
     "forget": "Oublier la clé",
-    "privacy": "La clé reste dans la mémoire de cet onglet et n'est envoyée qu'au fournisseur. Elle n'est jamais enregistrée, et fermer ou recharger la page l'efface.",
+    "privacy": "La clé n'est envoyée qu'au fournisseur. Fermer ou recharger la page l'efface, sauf si tu choisis de la garder chiffrée sur cet appareil.",
     "close": "Fermer",
     "talk": "Parler",
     "message": "Ton message",
@@ -47,6 +47,19 @@
     "settings": "Réglages de l'IA",
     "you": "Toi",
     "thinking": "{name} réfléchit…",
+    "silent": "Je n'ai rien à ajouter pour l'instant. Regarde autour de toi.",
+    "guarded": "Je préfère te laisser trouver cela par toi-même.",
+    "keep": "Garder la clé sur cet appareil",
+    "keepHow": "La clé est chiffrée, et ne s'ouvre qu'avec ta passkey ou ta phrase secrète. Si tu la perds, il suffira de saisir la clé à nouveau.",
+    "passkey": "Utiliser une passkey (empreinte, visage ou code de l'appareil)",
+    "phraseNew": "Ou choisis une phrase secrète, d'au moins 12 caractères",
+    "byPhrase": "Utiliser cette phrase",
+    "kept": "La clé est gardée chiffrée sur cet appareil.",
+    "saved": "La clé est maintenant gardée chiffrée sur cet appareil.",
+    "card": "Une clé pour {name}, finissant par {tail}, est gardée sur cet appareil.",
+    "cardLocal": "La connexion à {name} est gardée sur cet appareil.",
+    "phrase": "Phrase secrète",
+    "unlock": "Déverrouiller",
     "errors": {
       "url": "Cette adresse n'est pas valide. Elle doit commencer par https, sauf pour un serveur sur cet ordinateur.",
       "empty": "Colle d'abord ta clé.",
@@ -55,10 +68,13 @@
       "model": "Ce modèle n'est pas disponible avec cette clé.",
       "slow": "Le fournisseur a mis trop de temps à répondre.",
       "network": "Le fournisseur est injoignable depuis le navigateur. Il ne l'autorise peut-être pas.",
-      "failed": "Le fournisseur a renvoyé une erreur."
-    },
-    "silent": "Je n'ai rien à ajouter pour l'instant. Regarde autour de toi.",
-    "guarded": "Je préfère te laisser trouver cela par toi-même."
+      "failed": "Le fournisseur a renvoyé une erreur.",
+      "locked": "Cette phrase ou cette passkey n'ouvre pas la clé.",
+      "store": "Le navigateur n'a pas pu enregistrer ou effacer la clé.",
+      "short": "Choisis une phrase secrète d'au moins 12 caractères.",
+      "passkey": "La passkey n'a pas été utilisée. Tu peux réessayer ou choisir une phrase secrète.",
+      "noPrf": "Cette passkey ne sait pas chiffrer. Choisis plutôt une phrase secrète, et supprime la passkey Hermetic si tu veux."
+    }
   },
   "home": {
     "title": "Hermetic",

@@ -28,6 +28,21 @@ async function refuse() {
   const page = await browser.newPage({ locale: 'fr' }); await page.addInitScript(() => { window.__test = true; }); await page.route('http://hermetic.test/**', async r => r.fulfill({ response: await r.fetch({ url: r.request().url().replace('hermetic.test', `localhost:${port}`) }) }));
   await page.goto('http://hermetic.test/episodes/01-undersong/'); await page.click('#mind-open'); expect('sans https, pas de champ pour la clé', await page.isHidden('#mind-secret') && (await page.textContent('#mind-unsafe')).includes('https')); await page.close();
 }
+// Garder la clé chiffrée, recharger, la rouvrir, l'effacer. how : phrase ou passkey (authentificateur virtuel de Chrome).
+async function keep(how, prf = true) {
+  const ctx = await browser.newContext({ locale: 'fr' }), page = await ctx.newPage(); page.setDefaultTimeout(60000); page.on('pageerror', e => errors.push(`${how} : ${e}`)); await page.addInitScript(() => { window.__test = true; });
+  const cdp = await ctx.newCDPSession(page); await cdp.send('WebAuthn.enable'); await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', ctap2Version: 'ctap2_1', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true, hasPrf: prf } });
+  const url = `http://localhost:${port}/episodes/01-undersong/`, ok = (what, v) => expect(`${how} : ${what}`, v), msg = p => page.waitForFunction(p => document.getElementById('mind-msg').textContent.includes(p), p), start = async () => { await page.goto(url); await page.waitForFunction(() => window.G); await page.click('#mind-open'); };
+  await start(); await page.selectOption('#mind-who', 'other'); await page.fill('#mind-url', 'http://localhost:8134/a/v1'); await page.selectOption('#mind-dialect', 'anthropic'); await page.fill('#mind-secret', KEY); await page.click('#mind-test'); await msg('Connecté'); await page.click('#mind-keep summary');
+  if (!prf) { await page.click('#mind-passkey'); await msg('ne sait pas chiffrer'); ok('sans PRF, la phrase est proposée', await page.isVisible('#mind-new-phrase')); return ctx.close(); }
+  if (how === 'phrase') { await page.fill('#mind-new-phrase', 'court'); await page.click('#mind-by-phrase'); await msg('au moins 12'); await page.fill('#mind-new-phrase', 'les poissons chantent'); await page.screenshot({ path: root + 'shots/mind-garder.jpg', type: 'jpeg' }); await page.click('#mind-by-phrase'); } else await page.click('#mind-passkey');
+  await msg('maintenant gardée'); ok('la clé est gardée', await page.isHidden('#mind-keep'));
+  const raw = await page.evaluate(async () => { const db = await new Promise(r => { const o = indexedDB.open('hermetic.mind'); o.onsuccess = () => r(o.result); }), v = await new Promise(r => { const g = db.transaction('kept').objectStore('kept').get('key'); g.onsuccess = () => r(g.result); }); db.close(); return JSON.stringify(v, (k, x) => x instanceof ArrayBuffer ? new TextDecoder('latin1').decode(x) : x); }); ok('sur le disque, elle est illisible', raw.includes('7788') && !raw.includes('SECRET'));
+  await start(); await page.waitForSelector('#mind-locked:not([hidden])'); await page.screenshot({ path: `${root}shots/mind-verrou-${how}.jpg`, type: 'jpeg' });
+  if (how === 'phrase') { await page.fill('#mind-open-phrase', 'les poissons chantaient'); await page.click('#mind-unlock'); await msg('n\'ouvre pas'); ok('une mauvaise phrase est refusée', await page.isHidden('#mind-on')); await page.fill('#mind-open-phrase', 'les poissons chantent'); await page.keyboard.press('Enter'); } else await page.click('#mind-unlock');
+  await msg('Connecté'); ok('elle se rouvre après un rechargement', await page.isVisible('#mind-on') && await page.inputValue('#mind-model') === 'faux-1');
+  await page.click('#mind-forget'); await msg('effacée'); await start(); ok('effacée, elle ne revient pas', await page.isVisible('#mind-key') && await page.isHidden('#mind-locked')); await ctx.close();
+}
 async function play(dialect) {
   const page = await browser.newPage({ viewport: dialect === 'openai' ? { width: 1100, height: 680 } : { width: 390, height: 760 }, locale: 'fr' }); page.setDefaultTimeout(60000);
   const said = []; page.on('console', m => said.push(m.text())); page.on('pageerror', e => errors.push(`${dialect} : ${e}`)); await page.addInitScript(() => { window.__test = true; });
@@ -50,7 +65,7 @@ async function play(dialect) {
   ok('aucun référent ni cookie envoyé', seen.every(s => !s.headers.referer && !s.headers.cookie));
   await page.click('#talk-set'); await page.click('#mind-forget'); await msg('effacée'); await page.click('#mind-close'); const n = seen.length; await page.click('#ask'); ok('clé oubliée : « Parler » rouvre le réglage', await page.isVisible('#mind') && await page.isHidden('#talk') && seen.length === n); await page.close();
 }
-try { await refuse(); await play('openai'); await play('anthropic'); } catch (e) { errors.push(String(e)); }
+try { await refuse(); await keep('phrase'); await keep('passkey'); await keep('passkey sans PRF', false); await play('openai'); await play('anthropic'); } catch (e) { errors.push(String(e)); }
 await browser.close(); server.close(); provider.close();
 if (errors.length) { console.error('\n' + errors.join('\n')); process.exit(1); }
 console.log('\nConversation terminée sans erreur.');

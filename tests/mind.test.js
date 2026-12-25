@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { PROVIDERS } from '../engine/mind/providers.js';
 import { endpoint, askRequest, listRequest, readModels, readReply, failure } from '../engine/mind/dialects.js';
 import { leaks, kept, tidy, lines } from '../engine/mind/guard.js';
+import { seal, unseal } from '../engine/mind/seal.js';
 import * as rules from '../episodes/01-undersong/rules.js';
 
 const talk = { system: 'S', messages: [{ role: 'user', content: 'Q' }] }, conf = { url: 'https://x.test/v1', key: 'K', model: 'm' };
@@ -40,3 +41,11 @@ test('le texte devient des sous-titres', () => {
   assert.equal(lines('Un. Deux ! Trois ?').join(' '), 'Un. Deux ! Trois ?'); assert.deepEqual(lines('sans point'), ['sans point']);
 });
 test('les consignes d\'Undersong ne citent aucune solution', () => { assert.ok(!leaks(readFileSync(new URL('../episodes/01-undersong/mind.js', import.meta.url), 'utf8'), secrets)); });
+
+test('la clé gardée ne s\'ouvre qu\'avec le secret du joueur', async () => {
+  const prf = crypto.getRandomValues(new Uint8Array(32)), v = { key: 'sk-SECRET', url: 'https://a.test' };
+  for (const [how, good, bad] of [['phrase', 'une phrase assez longue', 'une phrase assez longuf'], ['passkey', prf, new Uint8Array(32)]]) {
+    const k = await seal(how, good, v), again = await seal(how, good, v); assert.deepEqual(await unseal(k, good), v); await assert.rejects(unseal(k, bad)); await assert.rejects(unseal({ ...k, how: how === 'phrase' ? 'passkey' : 'phrase' }, good));
+    assert.ok(!Buffer.from(k.data).includes('SECRET')); assert.notDeepEqual(k.iv, again.iv); assert.notDeepEqual(k.salt, again.salt);
+  }
+});

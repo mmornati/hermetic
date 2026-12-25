@@ -39,7 +39,7 @@
     "stateLocal": "Connected to {name}.",
     "tokens": "{n} tokens used.",
     "forget": "Forget the key",
-    "privacy": "The key stays in this tab's memory and is sent only to the provider. It is never saved, and closing or reloading the page erases it.",
+    "privacy": "The key is sent only to the provider. Closing or reloading the page erases it, unless you choose to keep it encrypted on this device.",
     "close": "Close",
     "talk": "Talk",
     "message": "Your message",
@@ -47,6 +47,19 @@
     "settings": "AI settings",
     "you": "You",
     "thinking": "{name} is thinking…",
+    "silent": "I have nothing to add for now. Look around the room.",
+    "guarded": "I would rather let you find that one yourself.",
+    "keep": "Keep the key on this device",
+    "keepHow": "The key is encrypted, and opens only with your passkey or passphrase. If you lose it, you will simply enter the key again.",
+    "passkey": "Use a passkey (fingerprint, face or device code)",
+    "phraseNew": "Or choose a passphrase, 12 characters or more",
+    "byPhrase": "Use this passphrase",
+    "kept": "The key is kept on this device, encrypted.",
+    "saved": "The key is now kept on this device, encrypted.",
+    "card": "A key for {name}, ending in {tail}, is kept on this device.",
+    "cardLocal": "The connection to {name} is kept on this device.",
+    "phrase": "Passphrase",
+    "unlock": "Unlock",
     "errors": {
       "url": "This address is not valid. It must start with https, except for a server on this computer.",
       "empty": "Paste your key first.",
@@ -55,10 +68,13 @@
       "model": "This model is not available with this key.",
       "slow": "The provider took too long to answer.",
       "network": "The provider cannot be reached from the browser. It may not allow it.",
-      "failed": "The provider returned an error."
-    },
-    "silent": "I have nothing to add for now. Look around the room.",
-    "guarded": "I would rather let you find that one yourself."
+      "failed": "The provider returned an error.",
+      "locked": "This passphrase or passkey does not open the key.",
+      "store": "The browser could not save or erase the key.",
+      "short": "Choose a passphrase of at least 12 characters.",
+      "passkey": "The passkey was not used. You can try again or choose a passphrase.",
+      "noPrf": "This passkey cannot encrypt. Choose a passphrase instead, and delete the Hermetic passkey if you like."
+    }
   },
   "home": {
     "title": "Hermetic",
