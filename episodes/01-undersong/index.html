@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<title>Undersong · Hermetic</title>
-<meta name="description" content="Escape game 3D dans le navigateur. Une station sous-marine prend l'eau, et quelque chose chante dehors.">
-<meta name="claude:search" content="Undersong, premier épisode de la série Hermetic, est un escape game 3D en français, jouable en solo dans le navigateur, à la souris ou au doigt. Le joueur est enfermé dans une station sous-marine qui prend l'eau et fouille la salle, ses fiches et ses carnets pour résoudre quatre énigmes.">
+<html lang="en" data-lang="lang/"><head><meta charset="utf-8">
+<title data-t="page.title">Undersong · Hermetic</title>
+<meta name="description" data-t="page.description" content="A 3D escape room in your browser. An undersea station is taking on water, and something is singing outside.">
+<meta name="claude:search" content="Undersong, the first episode of the Hermetic series, is a solo 3D escape game in the browser, in English and French, played with mouse or touch. The player is locked in an undersea station that is taking on water and searches the room, its sheets and its notebooks to solve four puzzles.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Undersong · Hermetic"><meta property="og:description" content="Une station sous-marine prend l'eau, et quelque chose chante dehors."><meta property="og:image" content="https://mmornati.github.io/hermetic/assets/banner.jpg">
+<meta property="og:title" content="Undersong · Hermetic"><meta property="og:description" content="An undersea station is taking on water, and something is singing outside."><meta property="og:image" content="https://mmornati.github.io/hermetic/assets/banner.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="../../engine/style.css">
 </head><body>
-<canvas id="c" aria-label="Vue 3D de la station sous-marine"></canvas>
-<section id="title"><small>Hermetic, épisode 1</small><h1>Undersong</h1>
-<p>6 200 mètres de fond. Le courant est coupé, la salle prend l'eau et l'équipage a disparu. Pour sortir, fouille la salle : les fiches et les carnets laissés sur place disent comment tout fonctionne.</p>
-<button class="go" id="play" disabled>Descendre</button><button id="fresh" hidden>Recommencer</button>
-<p id="load">Chargement de la station…</p></section>
-<section id="end" hidden><h2>Tu es dehors.</h2><p id="score"></p><p>Derrière toi, NÉRÉE a rallumé toutes les lampes de la station. Quelque chose d'immense lui répond, à rebours.</p><button class="go" id="again">Rejouer</button></section>
+<canvas id="c" data-t-label="page.canvas" aria-label="3D view of the undersea station"></canvas>
+<section id="title"><select class="lang" data-t-label="ui.language" aria-label="Language"></select><small data-t="title.episode">Hermetic, episode 1</small><h1>Undersong</h1>
+<p data-t="title.intro">6,200 metres down. The power is out, the room is taking on water and the crew is gone. To get out, search the room: the sheets and notebooks left behind explain how everything works.</p>
+<button class="go" id="play" data-t="title.play" disabled>Dive in</button><button id="fresh" data-t="ui.restart" hidden>Start over</button>
+<p id="load" data-t="title.loading">Loading the station…</p></section>
+<section id="end" hidden><h2 data-t="end.title">You are out.</h2><p id="score"></p><p data-t="end.text">Behind you, NEREUS has switched every light in the station back on. Something immense answers, in reverse.</p><button class="go" id="again" data-t="ui.again">Play again</button></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="main.js"></script>
+<!-- les textes d'abord : tout le reste s'en sert dès son chargement -->
+<script type="module">import { ready } from '../../engine/i18n.js'; await ready; import('./main.js');</script>
 </body></html>

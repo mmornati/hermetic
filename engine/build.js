@@ -28,7 +28,12 @@ export const txt = (g, s, x, y, px, col, w = 700) => { g.fillStyle = col; g.font
 export const halos = [];
 const glowT = tex(canvas(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(.25, '#ffffff66'); q.addColorStop(1, '#fff0'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }));
 export function halo(c, x, y, z, s) { const o = new T.Sprite(new T.SpriteMaterial({map: glowT, color: c, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending})); o.position.set(x, y, z); o.scale.setScalar(s); scene.add(o); halos.push(o); return o; }
-export function decal(w, h, px, draw, wear = 260) { const c = canvas(w * px, h * px, (g, W, H) => { draw(g, W, H); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < wear; i++) { g.globalAlpha = rnd(1, .3); g.beginPath(); g.arc(rnd(W), rnd(H), Math.pow(Math.random(), 5) * 13 + .7, 0, 7); g.fill(); } }); const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({map: tex(c), transparent: true, roughness: .7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2})); o.receiveShadow = true; scene.add(o); return o; }
+export function decal(w, h, px, draw, wear = 260) {
+  const c = canvas(w * px, h * px, () => {}), g = c.getContext('2d'), map = tex(c);
+  const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({map, transparent: true, roughness: .7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2}));
+  o.redraw = () => { g.save(); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < wear; i++) { g.globalAlpha = rnd(1, .3); g.beginPath(); g.arc(rnd(c.width), rnd(c.height), Math.pow(Math.random(), 5) * 13 + .7, 0, 7); g.fill(); } g.restore(); map.needsUpdate = true; };
+  o.redraw(); o.receiveShadow = true; scene.add(o); return o;
+}
 
 // Objets sur lesquels on peut agir : userData = {st: poste, f: action}.
 export const hits = [];

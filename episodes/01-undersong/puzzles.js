@@ -3,6 +3,7 @@ import { $, PI, time, later, clearTimers } from '../../engine/core.js';
 import { say, hush, goal } from '../../engine/hud.js';
 import { C, leave } from '../../engine/player.js';
 import { sound } from '../../engine/sound.js';
+import { t } from '../../engine/i18n.js';
 import { S, W } from './state.js';
 import { FUSES, FUSES_START, VALVES, VALVES_START, VALVE_STEPS, fusesOk, valvesOk, songAnswer, codeAnswer } from './rules.js';
 import { fuseObj, lever, spark, wheels, keys, disp } from './stations.js';
@@ -19,7 +20,7 @@ function advance(n) { S.stage = n; S.hintAt = 0; hush(); goal(); S.t = time.now;
   if (n === 2) { sound.pump(); say('dry'); later(1.6, () => { leave(); C.ty = Math.round(C.ty / (2 * PI)) * 2 * PI; C.tx = .05; }); }
   if (n === 3) { sound.whale(); say('eye'); }
   if (n === 4) { disp.redraw(); sound.pump(); sound.power(); C.tp.set(0, 1.5, 1.4); C.ty = Math.round((C.ty - PI) / (2 * PI)) * 2 * PI + PI; C.tx = 0; $('back').hidden = true; S.focus = null; say('out'); const s = Math.round((Date.now() - S.t0) / 1000);
-    $('score').textContent = `Temps : ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s, avec ${S.hints} indice${S.hints > 1 ? 's' : ''}${S.lied ? ', et un mensonge cru' : ''}.`; later(6.5, () => { $('fade').style.opacity = 1; }); later(7.4, () => { $('spots').hidden = true; $('end').hidden = false; $('fade').style.opacity = 0; $('hud').hidden = true; S.on = false; $('again').focus(); }); } }
+    $('score').textContent = t(S.lied ? 'end.scoreLied' : 'end.score', { min: Math.floor(s / 60), s: String(s % 60).padStart(2, '0'), hints: t('ui.hints', { n: S.hints }) }); later(6.5, () => { $('fade').style.opacity = 1; }); later(7.4, () => { $('spots').hidden = true; $('end').hidden = false; $('fade').style.opacity = 0; $('hud').hidden = true; S.on = false; $('again').focus(); }); } }
 export function reset(d = {}) { Object.assign(S, {stage: 0, fuses: [...FUSES_START], valves: [...VALVES_START], sel: -1, played: [], typed: '', hints: 0, hintAt: 0, lied: false, t0: Date.now()}, d); if (S.stage > 0) S.fuses = [...FUSES]; if (S.stage > 1) S.valves = [...VALVES]; lever.down = S.stage > 0 ? 1 : 0; fuseObj.forEach(f => f.tag.redraw()); wheels.forEach(w => w.cnt.redraw()); disp.redraw(); W.level = S.stage < 2 ? .2 : -.1; clearTimers(); hush(); leave(); C.ty = C.y = 0; C.tx = C.x = 0; goal(); }
 
 // Point de reprise, dans cet onglet seulement : un rechargement ne fait pas perdre la partie.

@@ -17,7 +17,7 @@ Hermetic is a series of escape rooms you play in a browser tab: one sealed room 
 
 > 6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help.
 
-Four puzzles, solo, currently **in French only**.
+Four puzzles, solo, in **English and French**.
 
 | | |
 |---|---|
@@ -32,6 +32,7 @@ Four puzzles, solo, currently **in French only**.
 - **Textures from code.** Paint, rust, rivets and tread plate come from [`tools/textures.py`](tools/textures.py). No downloaded art or sound: the audio is synthesised too.
 - **Adaptive quality.** When frames get slow, the game lowers resolution, then reflections, then shadows.
 - **Rules kept apart from the scene.** Whether a puzzle is solved is decided in one small file with no 3D in it, so tests can prove each solution exists and is unique.
+- **One text file per language.** The game follows the browser's language and can switch mid-game, down to the labels on the machines. Adding a language [takes two files and one line](docs/new-episode.md#ajouter-une-langue), and tests check that a translation keeps every puzzle solvable.
 - **No build step.** Plain ES modules and three.js from a CDN.
 
 ## Run it
@@ -45,7 +46,7 @@ Playing needs only Node. For the checks, run `npm ci` first:
 
 ```bash
 npm run lint
-npm test                                 # puzzle rules
+npm test                                 # puzzle rules and translations
 npx playwright install chromium          # once
 npm run play                             # plays the whole game, screenshots in shots/
 ```
@@ -58,7 +59,7 @@ CI runs all three on every push and pull request. When they pass on `main`, the 
 engine/                 shared by every episode: rendering, player, interface, sound
 episodes/01-undersong/
   rules.js              puzzles and solutions (spoilers!)
-  story.js              every line of text
+  lang/                 every line of text, one file per language
   room.js stations.js water.js abyss.js lights.js materials.js
   puzzles.js main.js    what happens when you touch things, and the animation
 tools/                  texture generator, local server
@@ -69,8 +70,7 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 
 ## Next
 
-- [ ] English version
-- [ ] NÉRÉE, the onboard AI, answering freely through an LLM (the code will still judge the puzzles)
+- [ ] NEREUS, the onboard AI, answering freely through an LLM (the code will still judge the puzzles)
 - [ ] Two players: one in the station, one at the surface
 - [ ] Episode 2
 

@@ -10,7 +10,7 @@ Hermetic est une série d'escape games à jouer dans le navigateur : une salle f
 
 > 6 200 mètres de fond. Le courant est coupé, la salle prend l'eau, et quelque chose chante dehors. L'intelligence de bord propose son aide.
 
-Quatre énigmes, en solo et en français.
+Quatre énigmes, en solo, en français ou en anglais. Le jeu suit la langue du navigateur, et un menu permet d'en changer, même en pleine partie.
 
 **Commandes.** Glisse pour regarder, clique ou touche pour agir. Au clavier : flèches pour regarder, `1` à `4` pour aller à un poste, `Échap` pour reculer, `S` pour les documents.
 

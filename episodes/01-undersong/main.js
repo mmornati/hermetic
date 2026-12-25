@@ -7,7 +7,7 @@ import { C, aim, setup, updatePlayer, focus, leave } from '../../engine/player.j
 import { setupHud, updateSpots, say } from '../../engine/hud.js';
 import { sound } from '../../engine/sound.js';
 import { S, W } from './state.js';
-import * as story from './story.js';
+import { t, translate, onLang } from '../../engine/i18n.js';
 import { SONG, pressures } from './rules.js';
 import { M, U } from './materials.js';
 import { crates, screens, warm, deskHalo } from './room.js';
@@ -28,12 +28,12 @@ setup({
   }
 });
 setupHud({
-  story, papers,
-  spots: [['Fusibles', 'fuse', V(-2.05, 2.12, -.67), 'Lire la fiche'], ['Vannes', 'valve', V(2.05, 2.12, -.67), 'Lire la fiche'], ['Sonar', 'sonar', V(0, 1.02, -3.2), 'Lire le journal', .2], ['Sas', 'hatch', V(-1.42, 2.0, 3.8), 'Lire la note']],
-  plan: stage => PLAN.replace('DOTS', [[380, 58], [380, 132], [185, 95], [610, 95]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="9" fill="${i < stage ? '#1c8a74' : i === stage ? '#d8431f' : '#9db3ad'}"/>`).join(''))
+  papers,
+  spots: [['fuse', V(-2.05, 2.12, -.67)], ['valve', V(2.05, 2.12, -.67)], ['sonar', V(0, 1.02, -3.2), .2], ['hatch', V(-1.42, 2.0, 3.8)]],
+  plan: stage => plan().replace('DOTS', [[380, 58], [380, 132], [185, 95], [610, 95]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="9" fill="${i < stage ? '#1c8a74' : i === stage ? '#d8431f' : '#9db3ad'}"/>`).join(''))
 });
-const PLAN = `<svg viewBox="0 0 760 190" role="img" aria-label="Plan de la station"><g fill="none" stroke="#0b2f35" stroke-width="3"><rect x="150" y="45" width="460" height="100" rx="50"/><circle cx="110" cy="95" r="34"/><path d="M144 95h6M610 95h30M640 60h70v70h-70z"/></g>
-<g font-family="Saira" font-size="16" fill="#0b2f35" text-anchor="middle"><text x="110" y="155">Hublot</text><text x="675" y="155">Sas</text><text x="380" y="34">Fusibles</text><text x="380" y="172">Ballasts</text><text x="225" y="101">Sonar</text></g>
+const plan = () => `<svg viewBox="0 0 760 190" role="img" aria-label="${t('plan.title')}"><g fill="none" stroke="#0b2f35" stroke-width="3"><rect x="150" y="45" width="460" height="100" rx="50"/><circle cx="110" cy="95" r="34"/><path d="M144 95h6M610 95h30M640 60h70v70h-70z"/></g>
+<g font-family="Saira" font-size="16" fill="#0b2f35" text-anchor="middle"><text x="110" y="155">${t('plan.window')}</text><text x="675" y="155">${t('plan.hatch')}</text><text x="380" y="34">${t('plan.fuse')}</text><text x="380" y="172">${t('plan.valve')}</text><text x="225" y="101">${t('plan.sonar')}</text></g>
 DOTS</svg>`;
 
 const BEAT = .85, BIO = new T.Color(0x2a7dff), off = V(0, 0, 0), look = new T.Vector2(); let frames = 0;
@@ -73,11 +73,13 @@ function start(d) {
 }
 
 try { await Promise.race([document.fonts.load('700 40px "Saira Condensed"'), new Promise(r => setTimeout(r, 2500))]); } catch { /* police de secours */ }
-await texturesReady(k => { $('load').textContent = `Chargement de la station… ${Math.round(k * 100)} %`; });
+let ready = false, loaded = 0; const status = () => { $('load').textContent = ready ? t(touch ? 'ui.controlsTouch' : 'ui.controlsMouse') : `${t('title.loading')} ${t('ui.loading', { percent: Math.round(loaded * 100) })}`; };
+onLang(() => { status(); scene.traverse(o => o.redraw?.()); });
+await texturesReady(k => { loaded = k; status(); });
 scene.traverse(o => o.redraw?.()); resize(); step(.016);
-const resume = saved(); if (resume) { $('play').textContent = 'Reprendre'; $('fresh').hidden = false; }
+const resume = saved(); if (resume) { $('play').dataset.t = 'ui.resume'; translate(); $('fresh').hidden = false; }
 $('play').onclick = () => start(resume); $('fresh').onclick = $('again').onclick = () => start();
-$('play').disabled = false; $('load').textContent = `Glisse pour regarder, ${touch ? 'touche' : 'clique'} pour agir.`;
+$('play').disabled = false; ready = true; status();
 
 if (window.__test) window.G = { S, C, W, step, focus, leave, tapFuse, pull, turn, sing, press, comp, lit: () => Math.max(...CU.lit.value.toArray()) };
 else loop(step, {

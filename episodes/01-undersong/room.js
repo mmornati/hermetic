@@ -3,6 +3,7 @@ import * as T from 'three';
 import { V, PI, rnd } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
 import { canvas, tex, mesh, cyl, box, label, halo, decal } from '../../engine/build.js';
+import { t } from '../../engine/i18n.js';
 import { M } from './materials.js';
 
 export const RR = 2.6, CY = 1.3, L = 8;
@@ -44,8 +45,8 @@ export const crates = [[-1.35, 2.9, .3], [-1.2, 1.95, -.2], [1.4, 3, .15]].map((
 export const screens = [];
 const onWall = (o, deg, z, r = RR - .02) => { const a = deg * PI / 180; o.position.set(Math.cos(a) * r, CY + Math.sin(a) * r, z); o.lookAt(0, CY, z); return o; };
 {
-  const sten = (s, w, col = '#e9e4d2') => decal(w, .3, 340, (g, W, H) => { g.fillStyle = col; g.font = `700 ${H * .92}px "Saira Condensed",Arial Narrow,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, W / 2, H * .55, W * .96); });
-  onWall(sten('MODULE 03', 1.1, '#17353a'), 153, .67); onWall(sten('MODULE 03', 1.1, '#17353a'), 27, .67); onWall(sten('BALLASTS', .9, '#17353a'), 26, -.67); onWall(sten('RÉSEAU 24 V', .95, '#17353a'), 154, -.67);
+  const sten = (key, w, col = '#e9e4d2') => decal(w, .3, 340, (g, W, H) => { g.fillStyle = col; g.font = `700 ${H * .92}px "Saira Condensed",Arial Narrow,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t(key), W / 2, H * .55, W * .96); });
+  onWall(sten('room.module', 1.1, '#17353a'), 153, .67); onWall(sten('room.module', 1.1, '#17353a'), 27, .67); onWall(sten('room.ballastSign', .9, '#17353a'), 26, -.67); onWall(sten('room.network', .95, '#17353a'), 154, -.67);
   const band = decal(2.62, 2.62, 380, (g, W) => { g.translate(W / 2, W / 2); for (let i = 0; i < 44; i++) { g.fillStyle = i % 2 ? '#131a1a' : '#e2a81c'; g.beginPath(); const a = i * PI / 22, k = .1; g.arc(0, 0, W * .5, a + k, a + PI / 22 + k); g.arc(0, 0, W * .402, a + PI / 22, a, true); g.fill(); } g.setTransform(1, 0, 0, 1, 0, 0); }, 900); band.position.set(0, CY + .05, 3.944); band.rotation.y = PI;
   // baie électronique, à gauche du hublot
   const rack = new T.Group(); rack.position.set(-1.88, 0, -2.0); rack.rotation.y = PI / 2 - .25; scene.add(rack); mesh(box(.98, 1.72, .5, .03), M.dark, 0, .9, 0, rack);

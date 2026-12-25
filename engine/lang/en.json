@@ -1,0 +1,31 @@
+{
+  "ui": {
+    "language": "Language",
+    "resume": "Resume",
+    "restart": "Start over",
+    "again": "Play again",
+    "loading": "{percent}%",
+    "controlsMouse": "Drag to look around, click to act.",
+    "controlsTouch": "Drag to look around, tap to act.",
+    "sound": "Sound",
+    "back": "Step back",
+    "documents": "Documents",
+    "document": "Document",
+    "hint": "Hint",
+    "putDown": "Put down",
+    "documentsIntro": "A copy of everything useful so far. The originals are in the room, next to each station.",
+    "backToRoom": "Back to the room",
+    "hints": { "one": "{n} hint", "other": "{n} hints" }
+  },
+  "home": {
+    "title": "Hermetic",
+    "description": "A series of 3D escape rooms you play in the browser, with nothing to install.",
+    "intro": "A series of 3D escape rooms to play solo in your browser. One sealed room per episode, and nothing to install.",
+    "episode1": "Episode 1",
+    "episode1Story": "6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help.",
+    "episode1Info": "Four puzzles, in English or French, with mouse, touch or keyboard.",
+    "play": "Play",
+    "source": "Source code on GitHub",
+    "license": "MIT license"
+  }
+}

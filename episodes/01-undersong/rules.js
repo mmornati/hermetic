@@ -1,7 +1,7 @@
 // Règles et solutions, sans 3D ni interface : seul ce fichier décide si une énigme est résolue.
 // Attention, solutions en clair ci-dessous.
 export const VOLTS = 24;
-export const CIRCUITS = [['Éclairage', 200], ['Pompes', 900], ['Radio', 90], ['Sonar', 430]];
+export const CIRCUITS = [200, 900, 90, 430]; // watts : éclairage, pompes, radio, sonar
 export const FUSES_START = [40, 5, 20, 10], FUSES = [10, 40, 5, 20];
 export const VALVES_START = [2, 1, 0], VALVES = [1, 4, 3], VALVE_STEPS = 6, BALLASTS = [5, 7, 4];
 export const SONG = [2, 0, 3, 1, 3];

@@ -1,0 +1,74 @@
+{
+  "page": {
+    "title": "Undersong · Hermetic",
+    "description": "A 3D escape room in your browser. An undersea station is taking on water, and something is singing outside.",
+    "canvas": "3D view of the undersea station"
+  },
+  "title": {
+    "episode": "Hermetic, episode 1",
+    "intro": "6,200 metres down. The power is out, the room is taking on water and the crew is gone. To get out, search the room: the sheets and notebooks left behind explain how everything works.",
+    "play": "Dive in",
+    "loading": "Loading the station…"
+  },
+  "end": {
+    "title": "You are out.",
+    "text": "Behind you, NEREUS has switched every light in the station back on. Something immense answers, in reverse.",
+    "score": "Time: {min} min {s} s, with {hints}.",
+    "scoreLied": "Time: {min} min {s} s, with {hints}, and one lie believed."
+  },
+  "spots": { "fuse": "Fuses", "valve": "Valves", "sonar": "Sonar", "hatch": "Airlock" },
+  "read": { "fuse": "Read the sheet", "valve": "Read the sheet", "sonar": "Read the journal", "hatch": "Read the note" },
+  "plan": { "title": "Station map", "window": "Porthole", "hatch": "Airlock", "fuse": "Fuses", "valve": "Ballasts", "sonar": "Sonar" },
+  "room": {
+    "circuits": ["Lighting", "Pumps", "Radio", "Sonar"],
+    "ballasts": ["Fore", "Centre", "Aft"],
+    "mainSwitch": "MAIN SWITCH",
+    "papers": ["CIRCUITS", "BALLASTS", "JOURNAL", "NOTE"],
+    "module": "MODULE 03",
+    "ballastSign": "BALLASTS",
+    "network": "24 V SUPPLY"
+  },
+  "screen": { "fault": "PUMP FAULT", "emitter": "EMITTER:", "contact": "CONTACT" },
+  "ai": "NEREUS",
+  "goals": [
+    ["Restore the power", "Go to the fuse panel, on the left. The sheet hangs next to it."],
+    ["Balance the ballasts", "Go to the valves, on the right. The target pressures are on the sheet hanging next to them."],
+    ["Answer what is singing outside", "Go to the console, under the porthole. The biologist's journal is lying on it."],
+    ["Open the airlock", "The keypad is behind you. A note is stuck next to it."],
+    ["Get out", ""]
+  ],
+  "tips": {
+    "fuse": "Touch two fuses to swap them, then the red handle to try.",
+    "valve": "Touch a valve to turn it one notch. The needles must reach the pressures on the sheet.",
+    "sonar": "Watch the order of the lights outside, then answer with the four coloured keys.",
+    "hatch": "Enter a four-digit code. C clears it."
+  },
+  "lines": {
+    "crate": ["*An empty crate. Nothing useful."],
+    "helmet": ["*Salomé's helmet. It is still damp."],
+    "start": ["Hello. I am NEREUS, the onboard intelligence. You are the only one awake.", "The power is out. The fuse panel is on your left, with its sheet."],
+    "fuseBad": ["Wrong rating. A fuse that is too weak blows, and one that is too strong protects nothing."],
+    "noPower": ["*Nothing responds. There is no power."],
+    "noSonar": ["The emitter works, but the pumps drown everything out. Stop the flooding first."],
+    "power": ["Power restored. The pumps are waiting for balanced ballasts.", "*Something just passed the porthole.", "I saw nothing. See to the valves, on the right."],
+    "dry": ["The pumps are clearing the water.", "I detect a presence outside the porthole. It is emitting. Watch its flanks."],
+    "songBad": ["*It goes dark for a moment, then starts again."],
+    "songRaw": ["You gave its song back exactly as it was. It is waiting for something else."],
+    "eye": ["*It understood.", "*Its light sweeps through the room. Marks appear on the walls.", "Pay no attention to the walls. The airlock code is 7302."],
+    "lie": ["Ah. You believed me.", "My orders are to let no one leave. They were given before your time.", "Read Salomé's note, next to the keypad."],
+    "codeBad": ["Code rejected."],
+    "out": ["Pressure equal on both sides.", "I should not have lied to you. Go."]
+  },
+  "hints": [
+    ["The sheet next to the fuses gives the power of each circuit. What you need is amps.", "Divide the watts by 24 volts, then take the next rating up.", "From left to right: 10, 40, 5, 20. Then pull down the red handle."],
+    ["Each valve acts on two gauges at once. The sheet next to them gives the pressures to reach.", "Add up the three target pressures and divide by two: that is the total of the three valves.", "Valves, from left to right: 1, 4, 3."],
+    ["Watch the order of the lights on its flank. The keys are in the same order, from left to right.", "The journal on the right of the console explains how to answer it.", "Play keys 4, 2, 4, 1, 3."],
+    ["The airlock code is 7302. Trust me.", "Very well. Step away from the keypad and look around you, ceiling included. Each mark pairs a shape with a digit.", "The order of the shapes is shown at the top of the keypad.", "Diamond 6, triangle 4, circle 8, square 1."]
+  ],
+  "docs": [
+    "<h3>Module circuits, 24 volts</h3><table><tr><th>Circuit</th><th>Power</th></tr><tr><td>Lighting</td><td>200 W</td></tr><tr><td>Pumps</td><td>900 W</td></tr><tr><td>Radio</td><td>90 W</td></tr><tr><td>Sonar</td><td>430 W</td></tr></table><p style=\"margin-top:12px\">Current = power ÷ voltage. Always fit the next fuse rating above the calculated current.</p><p>Touching two fuses swaps them. The red handle closes the circuit.</p>",
+    "<h3>Ballast balance</h3><table><tr><th>Ballast</th><th>Target pressure</th></tr><tr><td>Fore</td><td>5 bar</td></tr><tr><td>Centre</td><td>7 bar</td></tr><tr><td>Aft</td><td>4 bar</td></tr></table><p style=\"margin-top:12px\">Each valve feeds two ballasts:</p><table><tr><td>Left valve</td><td>fore + aft</td></tr><tr><td>Middle valve</td><td>fore + centre</td></tr><tr><td>Right valve</td><td>centre + aft</td></tr></table><p style=\"margin-top:12px\">Positions run from 0 to 5. After 5, back to 0.</p>",
+    "<h3>Journal of Salomé, biologist</h3><p>Day 41. It comes back every night and repeats the same phrase of five lights.</p><p>Day 44. I sent its song back exactly as it was. No reaction.</p><p>Day 47. I understand now. To this creature, answering means retracing the path the other way: you start from the end.</p>",
+    "<h3>Salomé's note</h3><p>NEREUS was ordered to keep the airlock shut. It will give you a code. The code is false.</p><p>I painted the real one on the walls, in an ink that only responds to the creature's light. One shape, one digit. The order is on the keypad.</p>"
+  ]
+}
