@@ -78,6 +78,14 @@ En solo, et à fouiller comme Vacancy. Chaque meuble a un devant, un derrière e
 
 À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/09-whiteout/) ou [à deux](https://hermetic.mornati.net/episodes/09-whiteout/duo.html). Les salles de la base sont reliées par des couloirs de neige et se rouvrent une à une, et le givre recule quand le chauffage revient. À deux, l'un est dedans et l'autre dehors, dans la tempête, les réponses changent, et les objets passent par un tiroir dans la paroi.
 
+## Épisode 10 : Understudy
+
+<a href="https://hermetic.mornati.net/episodes/10-understudy/"><img src="episodes/10-understudy/card.jpg" alt="Une scène de théâtre dans son cadre doré, un bateau peint entre des vagues de bois" width="100%"></a>
+
+> Une scène vide, une ampoule allumée, et des fauteuils dans le noir. L'affiche annonce une première. Elle n'a jamais eu lieu.
+
+À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/10-understudy/) ou [à deux](https://hermetic.mornati.net/episodes/10-understudy/duo.html). Les décors descendent des cintres, montent du plancher en tournant et changent tout le lieu, et les trois couleurs de la régie se mélangent pour de vrai. À deux, l'un est sur scène et l'autre dans la salle, aux projecteurs, les réponses changent, et les objets passent dans un panier sur un fil.
+
 ## Lancer en local
 
 ```bash

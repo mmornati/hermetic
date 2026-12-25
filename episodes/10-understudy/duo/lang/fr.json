@@ -1,0 +1,156 @@
+{
+  "page": {
+    "title": "Understudy à deux · Hermetic",
+    "description": "Escape game 3D pour deux joueurs, dans le navigateur. Un vieux théâtre fermé : l'un sur la scène, l'autre dans la salle, aux projecteurs.",
+    "canvas": "Vue 3D du théâtre"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 10, à deux",
+    "intro": "Vous vouliez vous abriter de la pluie. L'un est entré par la porte des décors, l'autre par le grand hall, et les deux portes se sont refermées. Entre vous, une scène vide, une ampoule allumée, et une pièce qui n'a jamais été jouée."
+  },
+  "end": {
+    "title": "Rideau.",
+    "text": "Quand la lumière baisse, les fauteuils sont vides. Il reste des roses sur le plancher, et la porte du fond, grande ouverte. La pièce a été jouée. Le théâtre peut dormir."
+  },
+  "roles": {
+    "station": {
+      "name": "Sur la scène",
+      "short": "Scène",
+      "text": "Le plateau, les cordes, la loge, et des décors au-dessus de ta tête."
+    },
+    "surface": {
+      "name": "Dans la salle",
+      "short": "Salle",
+      "text": "Les fauteuils rouges, la régie, les projecteurs et le rideau."
+    }
+  },
+  "docs": {
+    "page": "<h3>De la main de l'auteur</h3><p>J'ai rayé l'ordre des actes. Il était sage, et faux.</p><p>Elle se perd <b>d'abord</b>. On ne commence pas une histoire par un trône, on la commence dans les arbres.</p><p>On la couronne <b>au milieu</b>, quand elle ne s'y attend plus.</p><p>Et elle s'en va. Le rideau tombe sur <b>le bateau</b>, minuscule, et personne ne sait où il va.</p><p class=\"gap\">Voilà. C'est cette pièce-là que j'ai écrite. Que quelqu'un la joue.</p>",
+    "cues": "<h3>Conduite lumière</h3><p>Trois projecteurs, trois décors, <b>une seule couleur à la fois</b>. Mes toiles ont été peintes pour ça : elles gardent des choses qui ne sortent que sous leur lumière à elles.</p><ul><li><b>La forêt</b> est sous la lune : <b>bleu</b>.</li><li><b>La mer</b> avale le soleil couchant : <b>rouge</b>.</li><li><b>Le palais</b> crève de jalousie : <b>vert</b>.</li></ul><p>Au tableau : pour chaque acte, le décor, puis sa couleur. Quand les trois actes sont bons, le levier du rideau.</p><p class=\"gap\">L'ordre des actes ? Demandez à l'auteur. Il change d'avis tous les soirs.</p>"
+  },
+  "lines": {
+    "start": [
+      "*Deux portes claquent, à deux bouts du théâtre. Entre vous, une seule ampoule.",
+      "Deux. On m'en promettait un, et j'en ai deux. Je suis le souffleur. Parlez-vous : d'ici, je n'entends que des murmures."
+    ],
+    "look": {
+      "basket": [
+        "*Un panier sur un fil, tendu entre la scène et la régie. On peut y mettre un objet pour l'autre."
+      ],
+      "yonder": [
+        "*C'est du côté de l'autre. Il faudra lui demander."
+      ]
+    },
+    "pass": {
+      "fuse": [
+        "*Tu poses le gros fusible dans le panier. Il file au-dessus des fauteuils."
+      ],
+      "key": [
+        "*Tu poses la clé dorée dans le panier. Il file au-dessus des fauteuils."
+      ],
+      "pulley": [
+        "*Tu poses la poulie dans le panier. Il file au-dessus des fauteuils."
+      ],
+      "crown": [
+        "*Tu poses la couronne dans le panier. Il file au-dessus des fauteuils."
+      ]
+    },
+    "far": {
+      "pass": {
+        "fuse": [
+          "*Le fil grince. Dans le panier, l'autre t'envoie le gros fusible."
+        ],
+        "key": [
+          "*Le fil grince. Dans le panier, l'autre t'envoie la clé dorée."
+        ],
+        "pulley": [
+          "*Le fil grince. Dans le panier, l'autre t'envoie la poulie."
+        ],
+        "crown": [
+          "*Le fil grince. Dans le panier, l'autre t'envoie la couronne."
+        ]
+      },
+      "raise": [
+        "*Le décor remonte dans les cintres."
+      ],
+      "scene": {
+        "0": [
+          "*L'autre a tiré une corde. Une forêt descend sur la scène."
+        ],
+        "1": [
+          "*La mer descend sur la scène, et ses vagues se mettent à bouger."
+        ],
+        "2": [
+          "*Un palais tombe des cintres, et une reine sans visage monte du plancher."
+        ]
+      },
+      "trunk": [
+        "*Un déclic, loin derrière la scène. L'autre a ouvert quelque chose."
+      ],
+      "power": [
+        "*Au fond de la salle, trois faisceaux s'allument d'un coup et se mélangent en blanc sur la scène.",
+        "Oh. Pardon. Je ne pleure pas, c'est la poussière."
+      ],
+      "chest": [
+        "*Sur le bateau, un couvercle grince. L'autre a ouvert le coffre."
+      ],
+      "pulley": [
+        "*Une poulie grince au-dessus de la scène."
+      ],
+      "queen": [
+        "*Sur la scène, la reine porte sa couronne, et le trône s'ouvre."
+      ],
+      "boo": [
+        "*Le rideau frémit, puis se rouvre. L'autre a essayé quelque chose.",
+        "Non, non, non. Ce n'est pas la pièce."
+      ],
+      "leave": [
+        "*Le rideau se ferme devant toi. Trois coups frappent le plancher.",
+        "Mesdames, messieurs : La Traversée."
+      ]
+    }
+  },
+  "hints": {
+    "forest": [
+      "La scène est vide, mais tout est pendu au-dessus de toi.",
+      "Dans les coulisses, à droite de la scène quand tu regardes le fond, il y a trois cordes.",
+      "Tire la corde qui porte un arbre."
+    ],
+    "fuse": [
+      "Ce fusible alimentait quelque chose de puissant, chez toi.",
+      "Utilise-le sur le coffret, à gauche dans la régie."
+    ],
+    "seat": [
+      "Quelqu'un avait toujours la même place dans la salle. L'autre a peut-être vu un billet.",
+      "Demande ce qui est coincé dans le miroir de la loge.",
+      "Ouvre le fauteuil 2 du rang D."
+    ],
+    "weights": [
+      "La corde de la mer a besoin d'un contrepoids. La régie a une fiche là-dessus : l'autre peut la lire.",
+      "Un demi-kilo par mètre de toile, plus 4 kilos. Le métrage est au pied des cordes.",
+      "Il faut 18 kilos : monte les sacs de 2, 6 et 10, puis tire la corde de la vague."
+    ],
+    "light": [
+      "L'autre a une malle à trois chiffres, avec un petit arbre dessus.",
+      "Ta fiche donne la couleur de chaque décor. Demande la forêt, et n'allume que sa couleur.",
+      "Ne laisse que le bleu sur la forêt, et lis les lucioles à l'autre."
+    ],
+    "trunk": [
+      "La malle de la loge porte un petit arbre. La forêt sait peut-être quelque chose.",
+      "Fais descendre la forêt, et demande à l'autre d'allumer sa couleur, une seule.",
+      "Sous le bleu, les lucioles dessinent 8, 3, 6. C'est le code de la malle."
+    ],
+    "board": [
+      "Vous avez les trois décors, leurs couleurs, et la page de l'auteur. Il est temps de jouer.",
+      "Au tableau, règle chaque acte : le décor, puis sa couleur. L'autre a trouvé l'ordre sur le trône.",
+      "Acte I, forêt bleue. Acte II, palais vert. Acte III, mer rouge. Puis le levier du rideau."
+    ],
+    "pass": [
+      "Tu as quelque chose qui servirait à l'autre.",
+      "Prends l'objet en main, et touche le panier. Il est au bord de la scène d'un côté, dans la régie de l'autre."
+    ],
+    "wait": [
+      "Pour l'instant, c'est l'autre qui a de quoi avancer. Racontez-vous ce que vous voyez, et lisez-vous vos documents."
+    ]
+  }
+}

@@ -90,6 +90,14 @@ To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/08-nig
 
 To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/09-whiteout/) or [for two](https://hermetic.mornati.net/episodes/09-whiteout/duo.html), in English and French. The rooms of the base are linked by snow tunnels and open up again one by one, and the frost draws back when the heating does its work. For two, one player is inside and the other is out in the storm, with different answers, and objects go through a drawer in the wall.
 
+## Episode 10: Understudy
+
+<a href="https://hermetic.mornati.net/episodes/10-understudy/"><img src="episodes/10-understudy/card.jpg" alt="A theatre stage in its golden frame, a painted ship between wooden waves" width="100%"></a>
+
+> An empty stage, one lit bulb, and rows of seats in the dark. The poster announces a first night. It never happened.
+
+To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/10-understudy/) or [for two](https://hermetic.mornati.net/episodes/10-understudy/duo.html), in English and French. The sets drop from the flies, rise turning through the boards and change the whole place, and the three colours of the booth really mix. For two, one player is on the stage and the other in the house, at the spotlights, with different answers, and objects travel in a basket on a wire.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.

@@ -18,6 +18,7 @@
     "play:curio": "node tests/curio-play.js",
     "play:nightwatch": "node tests/nightwatch-play.js",
     "play:whiteout": "node tests/whiteout-play.js",
+    "play:understudy": "node tests/understudy-play.js",
     "play:mind": "node tests/mind-play.js",
     "play:duo": "node tests/duo-play.js",
     "vendor": "node tools/vendor.js"
