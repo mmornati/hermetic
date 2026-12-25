@@ -44,3 +44,11 @@ export function mergeStatic(materials, moving) {
   for (const o of still) { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld); for (const k in g.attributes) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); g.clearGroups(); const k = o.material.uuid + o.castShadow; if (!by.has(k)) by.set(k, [o, []]); by.get(k)[1].push(g); o.removeFromParent(); }
   for (const [o, l] of by.values()) { const m = new T.Mesh(mergeGeometries(l), o.material); m.castShadow = o.castShadow; m.receiveShadow = true; scene.add(m); }
 }
+
+// Même chose à l'intérieur d'un seul groupe, sans toucher à ce qui bouge. Le groupe peut ensuite être déplacé, ou retourné comme dans un miroir.
+export function mergeInto(group, moving = []) {
+  group.updateWorldMatrix(true, true); const inv = group.matrixWorld.clone().invert(), by = new Map(), still = [];
+  (function walk(o) { if (moving.includes(o) || o.redraw || hits.includes(o)) return; if (o.isMesh && !o.isInstancedMesh && o.material.isMeshStandardMaterial && !o.material.transparent) still.push(o); [...o.children].forEach(walk); })(group);
+  for (const o of still) { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld).applyMatrix4(inv); for (const k in g.attributes) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); g.clearGroups(); const k = o.material.uuid + o.castShadow; if (!by.has(k)) by.set(k, [o, []]); by.get(k)[1].push(g); if (o.children.length) o.geometry = new T.BufferGeometry(); else o.removeFromParent(); }
+  for (const [o, l] of by.values()) { const m = new T.Mesh(mergeGeometries(l), o.material); m.castShadow = o.castShadow; m.receiveShadow = true; group.add(m); }
+}

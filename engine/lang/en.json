@@ -132,6 +132,10 @@
       "02-afterglow": {
         "number": "Episode 2",
         "story": "A greenhouse circles a giant planet. The crew is gone, the plants have taken over, and the artificial gardener thinks you would make a lovely cutting."
+      },
+      "03-tain": {
+        "number": "Episode 3",
+        "story": "Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right."
       }
     }
   }

@@ -1,0 +1,290 @@
+{
+  "page": {
+    "title": "Tain · Hermetic",
+    "description": "Escape game 3D pour deux joueurs, dans le navigateur. Le même salon, deux époques, et un miroir qui ne montre jamais ton reflet.",
+    "canvas": "Vue 3D du salon et de son miroir"
+  },
+  "title": {
+    "episode": "Hermetic, épisode 3, à deux",
+    "intro": "Deux personnes entrent dans la même pièce, chacune de son côté du miroir. L'une est en 1923, l'autre en 1983. Une seule date est la bonne, et il faudra vous parler pour la trouver.",
+    "loading": "Chargement du salon…"
+  },
+  "roles": {
+    "station": {
+      "name": "En 1923",
+      "short": "1923",
+      "text": "Le feu, les bougies, une fête qui n'a pas eu lieu. Ce que tu touches durera soixante ans."
+    },
+    "surface": {
+      "name": "En 1983",
+      "short": "1983",
+      "text": "La lune, la poussière, une lampe de poche. Tu vois ce que le temps a fait de tout le reste."
+    }
+  },
+  "ai": "ARGENTINE",
+  "end": {
+    "title": "Le verre est vide.",
+    "text": "Le jour se lève sur le salon, le 29 février 1948. Il n'y a plus deux époques, plus deux salles, et personne de l'autre côté du miroir. Vous êtes tous les deux du bon côté.",
+    "score": "Temps : {min} min {s} s, avec {hints}."
+  },
+  "spots": {
+    "candle": "Bougies",
+    "clock": "Horloge",
+    "hide": "Guéridon",
+    "date": "Calendrier"
+  },
+  "read": {
+    "candle": "Lire la carte",
+    "clock": "Lire la note",
+    "hide": "Lire la liste",
+    "date": "Lire les papiers"
+  },
+  "tools": {
+    "chimney": "Cheminée",
+    "piano": "Piano",
+    "frame": "Tableau",
+    "floor": "Latte",
+    "hand": "Poser la main"
+  },
+  "room": {
+    "months": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "papers": [
+      "FLAMMES",
+      "HORLOGE",
+      "OBJETS",
+      "DATES"
+    ],
+    "picked": [
+      "*La lettre est dans ta main. Choisis une cachette dans la salle.",
+      "*La plaque est dans ta main. Choisis une cachette dans la salle.",
+      "*Le sceau est dans ta main. Choisis une cachette dans la salle."
+    ]
+  },
+  "look": [
+    "*Le foyer est noir jusqu'au plafond. Le conduit a pris feu, il y a longtemps.",
+    "*Des souris ont fait leur nid dans le piano, avec tout ce qu'elles ont pu ronger.",
+    "*Le tableau est tombé face à la fenêtre. Le soleil l'a presque effacé.",
+    "*La latte est gonflée, et le bois dessous est encore humide."
+  ],
+  "lost": [
+    "*Dans le foyer, tu ne trouves que de la cendre.",
+    "*Dans le piano, il ne reste que des miettes, et des traces de petites dents.",
+    "*Derrière le tableau, tu trouves une chose pâle et déformée, que le soleil a perdue.",
+    "*Sous la latte, tu ne trouves qu'une bouillie grise. L'eau est passée par là."
+  ],
+  "lines": {
+    "clear": [
+      "*Le voile noir brûle sur le verre, comme du papier.",
+      "*Derrière, ce n'est pas ton reflet. C'est le même salon, et quelqu'un d'autre.",
+      "Bonsoir. Je suis ARGENTINE. Je suis ce qu'il y a derrière le verre."
+    ],
+    "strikeBad": [
+      "*L'horloge hoquette, sans sonner."
+    ],
+    "strikeMirror": [
+      "*L'horloge hoquette. Tu as bien lu, mais dans un miroir."
+    ],
+    "struck": [
+      "*Les deux horloges sonnent ensemble, à soixante ans d'écart."
+    ],
+    "hideGood": [
+      "*Quelque chose a tenu bon, de l'autre côté."
+    ],
+    "hideBad": [
+      "*De l'autre côté, soixante ans passent d'un coup. L'objet n'a pas tenu."
+    ],
+    "hideFull": [
+      "*Cette cachette est déjà prise."
+    ],
+    "pickFirst": [
+      "*Tu as les mains vides. Prends d'abord un objet sur le guéridon."
+    ],
+    "cold": [
+      "*Le verre reste froid. Ce n'est pas la bonne date."
+    ],
+    "coldOther": [
+      "*Une main se pose en face, puis se retire. Le verre est resté froid."
+    ],
+    "handMine": [
+      "*Le verre tiédit sous ta main. Il en manque une, en face."
+    ],
+    "handTheirs": [
+      "*Une main se pose de l'autre côté du verre. Vite, pose la tienne en face."
+    ],
+    "through": [
+      "*Deux mains, un seul verre. Il devient tiède, puis liquide.",
+      "Attendez. Si vous sortez tous les deux, je n'aurai plus personne à montrer.",
+      "…Allez. Je garderai la lumière."
+    ]
+  },
+  "station": {
+    "goals": [
+      [
+        "Percer le voile du miroir",
+        "Va aux bougies, devant toi. L'autre a la moitié des règles."
+      ],
+      [
+        "Remettre l'horloge à l'heure",
+        "Elle est derrière toi, à gauche de la porte. Tu ne commandes que la petite aiguille."
+      ],
+      [
+        "Cacher les trois objets pour soixante ans",
+        "Prends-les sur le guéridon. L'autre sait ce que chaque cachette est devenue."
+      ],
+      [
+        "Régler la bonne date",
+        "Le calendrier est sur le bureau. Tu règles le jour et le mois. Puis posez la main sur le verre, ensemble."
+      ],
+      [
+        "Traverse",
+        ""
+      ]
+    ],
+    "tips": {
+      "candle": "Touche une bougie : sa flamme passe de l'autre côté du verre, ou en revient.",
+      "clock": "Touche le cadran pour avancer la petite aiguille. Tire la chaîne, à côté, pour faire sonner.",
+      "hide": "Touche un objet pour le prendre, puis choisis une cachette dans la salle.",
+      "date": "Touche un chiffre ou le mois pour le changer."
+    },
+    "lines": {
+      "start": [
+        "*31 décembre 1923. La table est mise, le feu est allumé, et personne n'est venu.",
+        "*Le grand miroir est noir. Derrière, quelque chose bouge."
+      ],
+      "struck": [
+        "*Les deux horloges sonnent ensemble, à soixante ans d'écart.",
+        "La personne en face n'est qu'une image, tu sais. Je les fais très ressemblantes.",
+        "*Trois objets sont apparus sur le guéridon."
+      ],
+      "kept": [
+        "*De l'autre côté, trois objets attendent, intacts. L'encre a eu le temps d'apparaître.",
+        "Le calendrier est juste, crois-moi. Nous sommes le 31 décembre 1923, et nous y resterons."
+      ]
+    },
+    "hints": [
+      [
+        "La carte ne donne que deux règles. L'autre joueur en a trois.",
+        "Une flamme ne brûle que d'un côté à la fois. Notez cinq places, et cherchez qui a chacune.",
+        "Celle du milieu est chez toi, celle de gauche est en face. Celle de droite est donc chez toi.",
+        "Chez toi doivent brûler la deuxième, la troisième et la cinquième, en partant de la gauche."
+      ],
+      [
+        "Ta note parle de la grande aiguille, mais c'est l'autre qui la commande. Et la sienne parle de la petite.",
+        "L'aiguille a été vue dans un miroir : la gauche et la droite sont échangées. Le haut et le bas ne changent pas.",
+        "Vingt minutes dans un miroir, c'est quarante minutes. Dis-le à l'autre, et demande ce que dit sa note.",
+        "Il est 9 h 40. Avance la petite aiguille de neuf crans, puis tire la chaîne."
+      ],
+      [
+        "Ta liste dit ce que chaque objet craint. Demande à l'autre ce qui est arrivé à chaque cachette.",
+        "Il y a eu le feu dans la cheminée, des souris dans le piano, du soleil sur le tableau, de l'eau sous la latte.",
+        "Tous craignent le feu : la cheminée ne sert à rien. Chaque objet ne supporte qu'une seule des trois autres.",
+        "La lettre derrière le tableau, la plaque dans le piano, le sceau sous la latte."
+      ],
+      [
+        "Les trois objets sont arrivés en 1983. L'autre peut maintenant les lire.",
+        "Ta table donne un jour de la semaine pour chaque année bissextile. L'autre connaît ce jour, et une limite.",
+        "Le jour qui ne revient que tous les quatre ans est le 29 février.",
+        "Règle 2, 9 et février. L'autre règle 48. Puis posez tous les deux la main sur le verre."
+      ]
+    ],
+    "docs": [
+      "<h3>À qui allumera les bougies</h3><p>Cinq flammes pour deux salles. Chacune brûle d'un côté ou de l'autre, jamais des deux.</p><p><b>1.</b> J'en garde trois chez moi, en 1923.</p><p><b>2.</b> Les deux bouts de la rangée ne sont jamais du même côté.</p><p class=\"gap\">La gauche est la même pour nous deux. L'autre moitié des règles est en face. <i>Odile</i></p>",
+      "<h3>L'instant où tout s'est arrêté</h3><p>Le cadran n'a pas de chiffres, et je n'osais pas me retourner. J'ai regardé l'horloge dans le miroir.</p><p>La <b>grande</b> aiguille y était à la place de <b>vingt minutes</b>.</p><p class=\"gap\">Le mécanisme de cette salle n'entraîne plus que la petite aiguille. L'autre est restée de l'autre côté. <i>Odile</i></p>",
+      "<h3>Trois objets tombés du miroir</h3><p>Ils sont encore muets. L'encre et l'image mettront des années à venir. Il faut les cacher ici, chacun à sa place, et qu'ils tiennent.</p><table><tr><th>Objet</th><th>Craint</th></tr><tr><td>La lettre</td><td>les souris, l'eau, le feu</td></tr><tr><td>La plaque photo</td><td>le jour, l'eau, le feu</td></tr><tr><td>Le sceau de cire</td><td>le jour, les souris, le feu</td></tr></table><p class=\"gap\">Quatre cachettes : la cheminée, le piano, le dos du tableau, la latte du plancher.</p>",
+      "<h3>Table des années bissextiles</h3><p>Le jour de la semaine où tombe le jour en plus.</p><table><tr><td>1924</td><td>vendredi</td></tr><tr><td>1928</td><td>mercredi</td></tr><tr><td>1932</td><td>lundi</td></tr><tr><td>1936</td><td>samedi</td></tr><tr><td>1940</td><td>jeudi</td></tr><tr><td>1944</td><td>mardi</td></tr><tr><td>1948</td><td>dimanche</td></tr><tr><td>1952</td><td>vendredi</td></tr><tr><td>1956</td><td>mercredi</td></tr><tr><td>1960</td><td>lundi</td></tr><tr><td>1964</td><td>samedi</td></tr><tr><td>1968</td><td>jeudi</td></tr><tr><td>1972</td><td>mardi</td></tr><tr><td>1976</td><td>dimanche</td></tr><tr><td>1980</td><td>vendredi</td></tr></table><p class=\"gap\">Une seule date est la bonne : celle où ce miroir a été posé. Quand le calendrier la dira, posez la main sur le verre, l'un en face de l'autre. <i>Odile</i></p>"
+    ]
+  },
+  "surface": {
+    "goals": [
+      [
+        "Percer le voile du miroir",
+        "Va aux bougies, devant toi. L'autre a la moitié des règles."
+      ],
+      [
+        "Remettre l'horloge à l'heure",
+        "Elle est derrière toi, à gauche de la porte. Tu ne commandes que la grande aiguille."
+      ],
+      [
+        "Retrouver trois objets intacts",
+        "Ils viennent de 1923. Regarde ce que le temps a fait des cachettes, et raconte-le."
+      ],
+      [
+        "Régler la bonne date",
+        "Lis les trois objets, sur le bureau. Tu règles l'année. Puis posez la main sur le verre, ensemble."
+      ],
+      [
+        "Traverse",
+        ""
+      ]
+    ],
+    "tips": {
+      "candle": "Touche une bougie : sa flamme passe de l'autre côté du verre, ou en revient.",
+      "clock": "Touche le cadran pour avancer la grande aiguille de cinq minutes. Tire la chaîne, à côté, pour faire sonner.",
+      "hide": "Le guéridon est vide. Tout se joue dans les cachettes de la salle.",
+      "date": "Touche un des deux derniers chiffres de l'année pour le changer."
+    },
+    "lines": {
+      "start": [
+        "*1983. La maison est fermée depuis longtemps. Ta lampe est la seule lumière.",
+        "*Le grand miroir est noir. Derrière, quelque chose brille."
+      ],
+      "struck": [
+        "*Les deux horloges sonnent ensemble, à soixante ans d'écart.",
+        "La personne en face n'est qu'un souvenir, tu sais. Elle est partie depuis longtemps.",
+        "*De l'autre côté, trois objets sont apparus sur le guéridon."
+      ],
+      "hideGood": [
+        "*Un objet vient d'apparaître, vieilli mais entier."
+      ],
+      "kept": [
+        "*Trois objets t'attendent, intacts. L'encre a eu le temps d'apparaître. Leur contenu est noté au bureau.",
+        "Laisse ce calendrier. En face, rien ne bougera plus, je te l'assure."
+      ]
+    },
+    "hints": [
+      [
+        "La fiche ne donne que trois règles. L'autre joueur en a deux.",
+        "Une flamme ne brûle que d'un côté à la fois. Notez cinq places, et cherchez qui a chacune.",
+        "Celle de gauche est chez toi, celle du milieu est en face. Celle de droite est donc en face.",
+        "Chez toi doivent brûler la première et la quatrième, en partant de la gauche."
+      ],
+      [
+        "Ta note parle de la petite aiguille, mais c'est l'autre qui la commande. Et la sienne parle de la grande.",
+        "L'aiguille a été vue dans un miroir : la gauche et la droite sont échangées. Le haut et le bas ne changent pas.",
+        "Entre deux et trois heures dans un miroir, c'est entre neuf et dix heures. Dis-le à l'autre.",
+        "Il est 9 h 40. Avance la grande aiguille de huit crans, puis tire la chaîne."
+      ],
+      [
+        "Regarde les quatre cachettes. L'état des lieux aide à comprendre ce que tu vois.",
+        "Raconte à l'autre ce qui est arrivé à chacune : le feu, les souris, le soleil ou l'eau.",
+        "La cheminée a brûlé, le piano a des souris, le tableau a pris le soleil, la latte a pris l'eau.",
+        "La lettre derrière le tableau, la plaque dans le piano, le sceau sous la latte. C'est l'autre qui les place."
+      ],
+      [
+        "Lis les trois objets au bureau, puis dis à l'autre ce qu'ils racontent.",
+        "La lettre donne le jour et le mois, la plaque le jour de la semaine, le sceau une limite. L'autre a une table des années.",
+        "Deux années de sa table ont un 29 février qui tombe un dimanche. Le sceau élimine la plus récente.",
+        "Règle 4 et 8. L'autre règle 29 février. Puis posez tous les deux la main sur le verre."
+      ]
+    ],
+    "docs": [
+      "<h3>Au dos d'une carte, l'encre a pâli</h3><p>Cinq flammes pour deux salles. Voici le reste des règles.</p><p><b>3.</b> La première à gauche est chez toi, en 1983.</p><p><b>4.</b> Celle du milieu n'y est pas.</p><p><b>5.</b> Tes flammes ne sont jamais voisines.</p><p class=\"gap\">La gauche est la même pour nous deux. <i>Odile</i></p>",
+      "<h3>L'instant où tout s'est arrêté</h3><p>Cadran sans chiffres. Je l'ai vu dans le miroir, par-dessus mon épaule.</p><p>La <b>petite</b> aiguille y était <b>entre deux et trois heures</b>.</p><p class=\"gap\">Le mécanisme de cette salle n'entraîne plus que la grande aiguille. L'autre est restée de l'autre côté. <i>Odile</i></p>",
+      "<h3>État des lieux, 1983</h3><p><b>Cheminée.</b> Suie jusqu'au plafond. Condamnée.</p><p><b>Piano.</b> Touches manquantes. Des nids à l'intérieur.</p><p><b>Tableau.</b> Tombé, posé face à la fenêtre. Couleurs perdues.</p><p><b>Plancher.</b> Une latte gonflée, une tache sombre autour.</p><p class=\"gap\">La maison a été vidée. Si quelqu'un a caché quelque chose ici, il faut espérer qu'il ait bien choisi.</p>",
+      "<h3>Ce que disent les trois objets</h3><p><b>La lettre.</b> « On a posé le miroir un jour qui ne revient que tous les quatre ans. Ni en 1923, ni en 1983 : ce ne sont que ses deux reflets. »</p><p><b>La plaque photo.</b> Deux ouvriers portent un grand miroir. Au mur, derrière eux, un éphéméride : DIMANCHE.</p><p><b>Le sceau.</b> « Maison fermée en 1960. Personne n'y est entré depuis. »</p><p class=\"gap\">Quand le calendrier dira la bonne date, posez la main sur le verre, l'un en face de l'autre.</p>"
+    ]
+  }
+}

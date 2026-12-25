@@ -34,6 +34,14 @@ Four puzzles, solo, in **English and French**.
 
 Solo, in English and French. You steer the greenhouse to bring the sun, or the night: some clues only show by day, others only in the dark.
 
+## Episode 3: Tain
+
+<a href="https://hermetic.mornati.net/episodes/03-tain/duo.html"><img src="episodes/03-tain/card.jpg" alt="A dark, abandoned drawing room whose mirror shows the same room lit for a party" width="100%"></a>
+
+> Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right.
+
+For two, in English and French. The mirror never shows your reflection: it shows the other player's room, live, sixty years away. What one hides in the past, the other finds, or does not.
+
 ## What is under the hood
 
 - **A real mirror for the water**, with ripples and foam where the leaks land, plus caustics on every surface.
@@ -84,7 +92,7 @@ To start an episode, see [docs/new-episode.md](docs/new-episode.md).
 
 - [ ] Two players: one in the station, one at the surface
 - [x] Episode 2: Afterglow, a greenhouse in orbit
-- [ ] Episode 3: Tain, two rooms and one mirror, for two
+- [x] Episode 3: Tain, two rooms and one mirror, for two
 - [ ] Episode 4: Standstill, a clock tower where time has stopped
 - [ ] Episode 5: Sleeper, a night train, solo or for two
 

@@ -42,7 +42,9 @@ La clé vit dans `engine/mind/vault.worker.js`. Le joueur peut la garder sur son
 
 ## Jouer à deux
 
-Undersong sert d'exemple : `duo.html` et le dossier `duo/`. La page solo n'est pas touchée, et ne peut toujours joindre que son propre site.
+Tain est le modèle à suivre : une seule page `duo.html`, une seule salle construite selon le rôle, et `engine/game.js` qui partage l'état. `move(état, geste, valeur, rôle)` décide qui a le droit de faire quoi, `send()` transmet ce qui ne change pas les règles (la position de l'autre joueur), et la clé `station` ou `surface` des textes remplace les textes communs. Le relais n'a que ces deux noms de rôle : garde-les dans le code, et donne-leur un autre nom dans `roles`.
+
+Undersong, plus ancien, ajoute un mode à deux à un jeu solo : `duo.html` et le dossier `duo/`. La page solo n'est pas touchée, et ne peut toujours joindre que son propre site.
 
 1. Choisis qui décide. Un seul des deux joueurs, la station dans Undersong, juge les énigmes et partage l'état avec `session.room.share(état)`. L'autre affiche cet état et n'envoie que des gestes avec `session.room.send({ k: 'geste' })`.
 2. Répartis les informations : chaque énigme doit avoir besoin des deux. Prends d'autres solutions qu'en solo (`SETS` dans `rules.js`), et prouve-les dans un test comme `tests/duo.test.js`.

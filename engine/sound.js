@@ -23,5 +23,7 @@ export const sound = {
 // Sons d'action ajoutés par les épisodes suivants, à partir des mêmes briques.
 Object.assign(sound, {
   servo() { osc('sawtooth', 90, .04, .5, .05, 170); noise(1200, 6, .05, .45, .12, 700); }, water() { noise(700, 1.2, .3, 2.6, .45, 380, 'lowpass'); for (let i = 0; i < 6; i++) setTimeout(() => osc('sine', 420 + Math.random() * 500, .004, .1, .12, 900), 200 + i * 230); },
-  chime(i = 0) { const f = [523, 659, 784, 988, 1175][i % 5]; osc('sine', f, .005, 1.6, .2); osc('sine', f * 2.76, .005, .6, .05); }, bloom() { [0, 1, 2, 3, 4].forEach(i => setTimeout(() => sound.chime(i), i * 170)); }, drop() { osc('sine', 900, .003, .09, .16, 380); }
+  chime(i = 0) { const f = [523, 659, 784, 988, 1175][i % 5]; osc('sine', f, .005, 1.6, .2); osc('sine', f * 2.76, .005, .6, .05); }, bloom() { [0, 1, 2, 3, 4].forEach(i => setTimeout(() => sound.chime(i), i * 170)); }, drop() { osc('sine', 900, .003, .09, .16, 380); },
+  puff() { noise(1400, .8, .01, .3, .3, 260, 'lowpass'); }, ratchet() { for (let i = 0; i < 3; i++) setTimeout(() => noise(2600, 8, .001, .03, .3), i * 55); }, shine() { [0, 2, 3, 4, 2, 4].forEach((k, i) => setTimeout(() => sound.chime(k), i * 90)); noise(5200, 2, .5, 1.4, .06, 8000); },
+  bell(n = 1) { for (let i = 0; i < n; i++) setTimeout(() => { for (const [f, v] of [[196, .26], [392, .12], [523, .08], [784, .05]]) osc('sine', f, .004, 2.6, v); }, i * 900); }
 });
