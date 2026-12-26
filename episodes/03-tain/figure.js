@@ -24,5 +24,5 @@ export function makeFigure(old, parent, M) {
 // La lumière que ce joueur tient lui-même. Ses ombres suivent son regard.
 export function ownLight(old, scene) {
   const l = old ? new T.SpotLight(0xffeed2, 30, 13, .5, .6, 1.35) : new T.PointLight(0xffb060, 1.1, 4.5, 1.6); scene.add(l); if (old) { scene.add(l.target); l.castShadow = true; l.shadow.mapSize.setScalar(1024); l.shadow.bias = -.001; l.shadow.normalBias = .02; l.shadow.radius = 3; l.shadow.camera.near = .25; }
-  const side = V(0, 0, 0); l.follow = (cam, aim) => { side.set(.2, -.22, -.1).applyQuaternion(cam.quaternion); l.position.copy(cam.position).add(side); if (old) l.target.position.copy(cam.position).addScaledVector(aim, 4); }; return l;
+  const side = V(0, 0, 0); l.follow = (cam, aim, far) => { side.set(.2, -.22, -.1).applyQuaternion(cam.quaternion); l.position.copy(cam.position).add(side); if (old) l.target.position.copy(cam.position).addScaledVector(aim, far).addScaledVector(side.set(0, 1, 0).applyQuaternion(cam.quaternion), far < 3 ? .28 : 0); }; return l;
 }

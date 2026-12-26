@@ -5,13 +5,14 @@ import { mesh, box, cyl, label, txt, canvas, tex } from '../../engine/build.js';
 import { t, lang } from '../../engine/i18n.js';
 import { SIZE, AT } from './size.js';
 import { flameTo, flicker } from './room.js';
-import { ITEMS, lit, safe, DATE_START } from './rules.js';
+import { ITEMS, lit, safe, inside, DATE_START } from './rules.js';
+import { dress } from './props.js';
 
 const { W, Z0, Z1, H, MB } = SIZE, lathe = (pts, n = 32) => new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), n);
 export const candleAt = i => V(-1.3 + i * .65, MB, Z0 + .17);
 // Où se glisse un objet dans chaque cachette, avant et après soixante ans : position, puis inclinaison.
 const SLOT = [[[-3.02, .2, -.02], [-1.2, .4, 0]], [[2.98, 1.31, 1.05], [-PI / 2, 0, .3]], [[1.95, 1.2, 3.3], [.1, PI, .12]], [[1.25, .035, -1.75], [-PI / 2, 0, .5]]];
-const SLOT_OLD = [SLOT[0], SLOT[1], [[1.75, .93, 3.06], [.2, PI, .1]], SLOT[3]];
+const SLOT_OLD = [SLOT[0], [[2.93, 1.335, 1.2], [-PI / 2, 0, .3]], [[1.5, .14, 2.78], [.35, PI, .1]], [[1.25, .06, -1.75], [-PI / 2, 0, .5]]];
 
 export function furnish(R, group) {
   const { root, M, old } = R, face = (p, o) => { o.castShadow = false; p.add(o); return o; };
@@ -50,15 +51,16 @@ export function furnish(R, group) {
     const g = group(root); g.keep = []; if (i === 0) { mesh(box(.17, .115, .006, .002), M.sheet, 0, 0, 0, g); const f = mesh(new T.CircleGeometry(.075, 3), M.ivory, 0, .012, .0045, g); f.rotation.z = -PI / 2; f.scale.x = .62; mesh(cyl(.014, .006, 18), M.red, 0, .005, .007, g).rotation.x = PI / 2; }
     if (i === 1) { mesh(box(.13, .165, .005, .002), M.ebony, 0, 0, 0, g); face(g, new T.Mesh(new T.PlaneGeometry(.115, .15), new T.MeshStandardMaterial({ color: 0x8fa3b5, metalness: .9, roughness: .16 }))).position.z = .003; }
     if (i === 2) { mesh(cyl(.05, .016, 28), M.red, 0, 0, .006, g).rotation.x = PI / 2; mesh(new T.TorusGeometry(.032, .005, 8, 28), M.red, 0, 0, .015, g); for (const s of [-1, 1]) mesh(box(.024, .11, .003, .001), M.gold, s * .018, -.07, 0, g).rotation.z = s * .2; }
-    const dust = group(root); for (let k = 0; k < 14; k++) { const o = mesh(new T.PlaneGeometry(.03, .024), i === 2 ? M.red : M.ebony, rnd(.09, -.09), rnd(.015), rnd(.07, -.07), dust); o.rotation.set(-PI / 2 + rnd(.6), 0, rnd(6)); } dust.visible = false; R.moving.push(g, dust); g.dust = dust; g.goal = V(0, 0, 0); g.turn = new T.Euler(); g.lift = 0; return g;
+    const dust = group(root); for (let k = 0; k < 14; k++) { const o = mesh(new T.PlaneGeometry(.03, .024), i === 2 ? M.red : M.ebony, rnd(.09, -.09), rnd(.015), rnd(.07, -.07), dust); o.rotation.set(-PI / 2 + rnd(.6), 0, rnd(6)); } if (i === 3) { mesh(new T.TorusGeometry(.021, .006, 8, 24), M.gold, 0, .045, .006, g); mesh(cyl(.0055, .09, 10), M.gold, 0, -.02, .006, g); for (const [y, w] of [[-.058, .026], [-.042, .018]]) mesh(box(w, .01, .007, .002), M.gold, w / 2, y, .006, g); }
+    if (i === 3) g.scale.setScalar(1.5); dust.visible = false; R.moving.push(g, dust); g.dust = dust; g.goal = V(0, 0, 0); g.turn = new T.Euler(); g.lift = 0; return g;
   });
-  R.put = (hidden, now, picked = null, here = true) => R.items.forEach((g, i) => {
-    const p = hidden[i]; if (p === null) { const o = R.trays[i].position; g.goal.set(AT.table[0] + o.x, .785 + (picked === i ? .16 : 0), AT.table[1] + o.z); g.turn.set(-PI / 2 + (picked === i ? .9 : 0), 0, .1 - i * .12); } else { const [q, r] = (old ? SLOT_OLD : SLOT)[p]; g.goal.set(...q); g.turn.set(...r); }
-    const lost = old && p !== null && !safe(i, p); g.visible = here && !lost; g.dust.visible = lost; if (lost) g.dust.position.copy(g.goal).add(V(0, .01, 0)); if (now) { g.position.copy(g.goal); g.rotation.copy(g.turn); }
+  R.put = (s, now) => R.items.forEach((g, i) => {
+    const p = s.hidden[i], id = ITEMS[i]; if (p === null) { const o = R.trays[i]?.position; if (o) g.goal.set(AT.table[0] + o.x, .785, AT.table[1] + o.z); else g.goal.set(-3.05, 1.225, .02); g.turn.set(-PI / 2, 0, .1 - i * .12); } else { const [q, r] = (old ? SLOT_OLD : SLOT)[p]; g.goal.set(...q); g.turn.set(...r); }
+    const lost = old && p !== null && !safe(i, p), first = (i < 3 ? s.struck : s.vase) && !s.took[0].includes(id); g.visible = p === null ? !old && !!first : old ? !lost && !s.took[1].includes(id) : !s.took[1].includes(id) || inside(s, p) < 0; g.dust.visible = lost; if (lost) g.dust.position.copy(g.goal).add(V(0, .01, 0)); if (now || !g.shown) { g.position.copy(g.goal); g.rotation.copy(g.turn); } g.shown = g.visible;
   });
 
   // le bureau et son calendrier
-  const B = group(root, AT.desk[0], 0, AT.desk[1], -PI / 2); mesh(box(1.5, .05, .72), M.wood, 0, .745, 0, B); for (const s of [-1, 1]) { mesh(box(.38, .7, .62), M.dark, s * .54, .36, 0, B); for (let k = 0; k < 3; k++) { mesh(box(.32, .18, .03), M.wood, s * .54, .16 + k * .215, .31, B); mesh(cyl(.014, .05, 12), M.gold, s * .54, .16 + k * .215, .34, B).rotation.x = PI / 2; } } mesh(box(.7, .006, .42), M.green, 0, .773, .12, B);
+  const B = group(root, AT.desk[0], 0, AT.desk[1], -PI / 2); mesh(box(1.5, .05, .72), M.wood, 0, .745, 0, B); for (const s of [-1, 1]) { if (s < 0) mesh(box(.38, .7, .62), M.dark, s * .54, .36, 0, B); else { mesh(box(.38, .49, .62), M.dark, .54, .255, 0, B); for (const q of [-.18, .18]) mesh(box(.02, .22, .62, .004), M.dark, .54 + q, .61, 0, B); mesh(box(.36, .22, .02, .004), M.dark, .54, .61, -.3, B); } for (let k = 0; k < 3; k++) { if (s > 0 && k === 2) continue; mesh(box(.32, .18, .03), M.wood, s * .54, .16 + k * .215, .31, B); mesh(cyl(.014, .05, 12), M.gold, s * .54, .16 + k * .215, .34, B).rotation.x = PI / 2; } } mesh(box(.7, .006, .42), M.green, 0, .773, .12, B); R.desk = B;
   R.date = [...DATE_START]; const C = group(B, 0, .78, -.08); C.rotation.x = -.12; mesh(box(1.22, .36, .13, .02), M.dark, 0, .19, -.03, C); mesh(box(1.28, .035, .18, .01), M.gold, 0, .02, -.02, C); mesh(box(1.28, .035, .18, .01), M.gold, 0, .37, -.02, C);
   const TILE = [[-.49, .15], [-.335, .15], [-.075, .33], [.35, .15], [.505, .15]]; R.wheels = TILE.map(([x, w], i) => {
     const g = group(C, x, .2, .045), show = () => i === 2 ? (t('room.months')[R.date[2]] || '').toLocaleUpperCase(lang) : String(R.date[i]);
@@ -68,9 +70,9 @@ export function furnish(R, group) {
   { const l = group(B, -.6, .77, -.12); mesh(cyl(.08, .02, 28), M.gold, 0, .01, 0, l); mesh(cyl(.01, .32, 10), M.gold, 0, .17, 0, l); const sh = mesh(lathe([[.05, .1], [.12, 0], [.125, 0], [.055, .1]], 32), old ? M.green : new T.MeshStandardMaterial({ color: 0x0f7a5a, emissive: 0x1f9a6a, emissiveIntensity: .5, roughness: .25, side: T.DoubleSide }), 0, .32, 0, l); sh.castShadow = false; if (old) l.rotation.z = .5; mesh(cyl(.035, .05, 20), M.ebony, .6, .795, .22, B); }
 
   // deux fauteuils, sous des draps en 1983
-  for (const [x, z, ry] of [[-2.05, .95, 2.2], [2.3, 2.75, .7]]) {
+  for (const [x, z, ry] of [[-2.05, .95, 2.2], [2.72, 2.7, .7 + PI]]) {
     const a = group(root, x, 0, z, ry); if (!old) { mesh(box(.72, .24, .68, .08), M.green, 0, .32, 0, a); mesh(box(.72, .74, .2, .09), M.green, 0, .68, -.3, a).rotation.x = -.14; for (const s of [-1, 1]) { mesh(box(.17, .42, .7, .08), M.green, s * .37, .42, 0, a); mesh(cyl(.02, .2, 10), M.gold, s * .3, .1, .28, a); mesh(cyl(.02, .2, 10), M.gold, s * .3, .1, -.28, a); } mesh(box(.5, .13, .5, .06), M.velvet, 0, .48, .04, a); }
-    else { const g = new T.PlaneGeometry(1.7, 1.7, 46, 46); g.rotateX(-PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { let px = p.getX(i), pz = p.getZ(i); const m = (v, a, b, s) => T.MathUtils.smoothstep(v, a, a + s) * (1 - T.MathUtils.smoothstep(v, b - s, b)); const seat = m(px, -.56, .56, .14) * m(pz, -.56, .5, .14), back = m(px, -.5, .5, .12) * m(pz, -.56, -.1, .13), arm = Math.max(m(px, -.56, -.22, .1), m(px, .22, .56, .1)) * m(pz, -.5, .5, .12); let y = .02 + seat * .44 + back * .5 + arm * .16 * (1 - back); y += (1 - seat) * .03 * Math.abs(Math.sin(px * 15) * Math.cos(pz * 13)) + .008 * Math.sin(px * 31 + pz * 17); if (seat < .5) { const k = .8 + .06 * Math.sin((px + pz) * 21); px *= k; pz *= k; } p.setXYZ(i, px, y, pz); } g.computeVertexNormals(); mesh(g, M.sheet, 0, 0, 0, a); }
+    else { const g = new T.PlaneGeometry(1.7, 1.7, 46, 46); g.rotateX(-PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { let px = p.getX(i), pz = p.getZ(i); const m = (v, a, b, s) => T.MathUtils.smoothstep(v, a, a + s) * (1 - T.MathUtils.smoothstep(v, b - s, b)); const seat = m(px, -.56, .56, .14) * m(pz, -.56, .5, .14), back = m(px, -.5, .5, .12) * m(pz, -.56, -.1, .13), arm = Math.max(m(px, -.56, -.22, .1), m(px, .22, .56, .1)) * m(pz, -.5, .5, .12); let y = .02 + seat * .44 + back * .5 + arm * .16 * (1 - back); y += (1 - seat) * .03 * Math.abs(Math.sin(px * 15) * Math.cos(pz * 13)) + .008 * Math.sin(px * 31 + pz * 17); if (seat < .5) { const k = .8 + .06 * Math.sin((px + pz) * 21); px *= k; pz *= k; } p.setXYZ(i, px, y, pz); } g.computeVertexNormals(); const v = mesh(g, M.sheet, 0, 0, 0, a); if (x > 0) { R.veil = v; a.keep = [v]; R.moving.push(a); } }
   }
   // la bibliothèque, à gauche au fond
   const L = group(root, -W + .17, 0, 1.95, PI / 2); mesh(box(1.7, .1, .34), M.dark, 0, .05, 0, L); for (const s of [-1, 1]) mesh(box(.06, 2.3, .34), M.dark, s * .85, 1.15, 0, L); mesh(box(1.8, .08, .38), M.wood, 0, 2.33, 0, L); mesh(new T.PlaneGeometry(1.7, 2.3), M.dark, 0, 1.15, -.15, L);
@@ -83,8 +85,8 @@ export function furnish(R, group) {
 
   if (!old) {
     // la fête : fleurs, gramophone, coupes, guirlande
-    const v = group(root, -3.18, 1.215, .35); mesh(lathe([[0, 0], [.06, 0], [.09, .1], [.05, .2], [.07, .26]]), M.green, 0, 0, 0, v); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = .04 + Math.sqrt(i) * .03, y = .5 - i * .008; mesh(cyl(.004, .3, 5), M.leaf, Math.cos(a) * r * .6, .34, Math.sin(a) * r * .6, v).castShadow = false; for (let k = 0; k < 5; k++) { const p = mesh(new T.CircleGeometry(.032, 8), i % 3 ? M.petal : M.red, Math.cos(a) * r + Math.cos(k * 1.26) * .02, y, Math.sin(a) * r + Math.sin(k * 1.26) * .02, v); p.rotation.set(-1.1, k * 1.26, 0); } }
-    const gr = group(root, 2.75, 0, 2.75, -PI * .75); mesh(box(.5, .72, .5), M.wood, 0, .36, 0, gr); mesh(box(.56, .04, .56), M.dark, 0, .74, 0, gr); R.disc = group(gr, 0, .775, 0); mesh(cyl(.17, .012, 48), M.ebony, 0, 0, 0, R.disc); mesh(cyl(.05, .014, 24), M.red, 0, .001, 0, R.disc); mesh(box(.09, .002, .02), M.gold, .1, .008, 0, R.disc); R.moving.push(R.disc); const horn = mesh(lathe([[.02, 0], [.025, .14], [.05, .3], [.11, .43], [.22, .51], [.3, .53], [.215, .5], [.1, .41], [.04, .28], [.015, .1]], 40), M.gold, -.05, .9, -.14, gr); horn.rotation.set(.85, 0, 0); mesh(cyl(.013, .24, 10), M.gold, -.05, .85, -.16, gr);
+    const v = R.vase = group(root, -3.18, 1.215, .35); R.moving.push(v); mesh(lathe([[0, 0], [.06, 0], [.09, .1], [.05, .2], [.07, .26]]), M.green, 0, 0, 0, v); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = .04 + Math.sqrt(i) * .03, y = .5 - i * .008; mesh(cyl(.004, .3, 5), M.leaf, Math.cos(a) * r * .6, .34, Math.sin(a) * r * .6, v).castShadow = false; for (let k = 0; k < 5; k++) { const p = mesh(new T.CircleGeometry(.032, 8), i % 3 ? M.petal : M.red, Math.cos(a) * r + Math.cos(k * 1.26) * .02, y, Math.sin(a) * r + Math.sin(k * 1.26) * .02, v); p.rotation.set(-1.1, k * 1.26, 0); } }
+    const gr = group(root, -2.96, 0, 3.0, PI * .75); mesh(box(.5, .72, .5), M.wood, 0, .36, 0, gr); mesh(box(.56, .04, .56), M.dark, 0, .74, 0, gr); R.disc = group(gr, 0, .775, 0); mesh(cyl(.17, .012, 48), M.ebony, 0, 0, 0, R.disc); mesh(cyl(.05, .014, 24), M.red, 0, .001, 0, R.disc); mesh(box(.09, .002, .02), M.gold, .1, .008, 0, R.disc); R.moving.push(R.disc); const horn = mesh(lathe([[.02, 0], [.025, .14], [.05, .3], [.11, .43], [.22, .51], [.3, .53], [.215, .5], [.1, .41], [.04, .28], [.015, .1]], 40), M.gold, -.05, .9, -.14, gr); horn.rotation.set(.85, 0, 0); mesh(cyl(.013, .24, 10), M.gold, -.05, .85, -.16, gr);
     for (const [x, z] of [[-2.74, -2.06], [-2.68, -1.86]]) { const c = mesh(lathe([[0, 0], [.035, 0], [.004, .012], [.004, .09], [.05, .125], [.055, .14]]), M.glass, x, .76, z, root); c.castShadow = false; }
     const lamps = new T.InstancedMesh(new T.SphereGeometry(.022, 10, 8), new T.MeshBasicMaterial({ color: new T.Color(2.2, 1.4, .6) }), 60), q = new T.Matrix4(); let n = 0; for (const [a, b] of [[V(-W + .1, 3.05, Z1 - .1), V(0, 3.1, Z1 - .1)], [V(0, 3.1, Z1 - .1), V(W - .1, 3.05, Z1 - .1)], [V(-W + .1, 3.05, Z1 - .1), V(-W + .1, 3.05, Z0 + .1)]]) for (let i = 0; i < 20; i++) { const k = i / 19, p = a.clone().lerp(b, k); p.y -= Math.sin(k * PI) * .34; lamps.setMatrixAt(n++, q.makeTranslation(p.x, p.y, p.z)); } root.add(lamps);
   } else {
@@ -96,15 +98,16 @@ export function furnish(R, group) {
     for (let i = 0; i < 26; i++) mesh(box(rnd(.16, .03), rnd(.03, .01), rnd(.12, .03), .004), M.plaster, .1 + rnd(1, -1) * .8, .012, .35 + rnd(1, -1) * .8, root).rotation.y = rnd(3);
   }
 
-  R.show = (s, now, picked) => { R.state = s; R.put(s.hidden, now, picked, s.stage > 1); s.date.forEach((v, i) => { if (R.date[i] !== v) { R.date[i] = v; if (now) R.wheels[i].label.redraw(); else { R.wheels[i].flip = 1; } } }); if (now) { R.wheels.forEach(w => w.label.redraw()); K.h = s.clock[0]; K.m = s.clock[1]; } };
+  dress(R, group);
+  R.show = (s, now) => { R.state = s; R.put(s, now); R.props(s, now); s.date.forEach((v, i) => { if (R.date[i] !== v) { R.date[i] = v; if (now) R.wheels[i].label.redraw(); else { R.wheels[i].flip = 1; } } }); if (now) { R.wheels.forEach(w => w.label.redraw()); K.h = s.clock[0]; K.m = s.clock[1]; } };
   R.motion = (d, now) => {
     const s = R.state; if (!s) return;
-    R.candles.forEach((c, i) => { const on = s.stage === 0 ? lit(s.flames, i) !== old : true; flicker(c.f, on ? 1 : 0, now, d); c.l.intensity = c.f.v * .3 * (1 + .1 * Math.sin(now * 12 + i * 2)); });
+    R.candles.forEach((c, i) => { const on = s.clear || lit(s.flames, i) !== old; flicker(c.f, on ? 1 : 0, now, d); c.l.intensity = c.f.v * .3 * (1 + .1 * Math.sin(now * 12 + i * 2)); });
     // chaque aiguille avance dans le sens des aiguilles, jamais à rebours
     const go = (v, to) => { const gap = ((to - v) % 12 + 12) % 12; return gap > 11.9 || gap < .001 ? to : v + gap * (1 - Math.exp(-7 * d)); }; K.h = go(K.h ?? 0, s.clock[0]); K.m = go(K.m ?? 0, s.clock[1]); K.hour.rotation.z = -(K.h + s.clock[1] / 12) * PI / 6; K.minute.rotation.z = -K.m * PI / 6;
-    K.pend.rotation.z = damp(K.pend.rotation.z, s.stage > 1 ? Math.sin(now * 3.1) * .13 : 0, s.stage > 1 ? 20 : 3, d); K.pull = damp(K.pull, 0, 3, d); K.chain.position.y = 1.62 - K.pull * .07;
+    K.pend.rotation.z = damp(K.pend.rotation.z, s.struck ? Math.sin(now * 3.1) * .13 : 0, s.struck ? 20 : 3, d); R.moveProps(d, s); K.pull = damp(K.pull, 0, 3, d); K.chain.position.y = 1.62 - K.pull * .07;
     for (const g of R.items) { g.position.lerp(g.goal, 1 - Math.exp(-6 * d)); g.rotation.x = damp(g.rotation.x, g.turn.x, 6, d); g.rotation.y = damp(g.rotation.y, g.turn.y, 6, d); g.rotation.z = damp(g.rotation.z, g.turn.z, 6, d); }
     R.wheels.forEach(w => { if (!w.flip) return; const was = w.flip; w.flip = Math.max(0, w.flip - d * 4); if (was > .5 && w.flip <= .5) w.label.redraw(); w.rotation.x = (w.flip > .5 ? 1 - w.flip : -w.flip) * PI; });
-    if (R.disc) R.disc.rotation.y -= d * 3.4;
+    if (R.disc && !s.took[0].includes('crank')) R.disc.rotation.y -= d * 3.4;
   };
 }

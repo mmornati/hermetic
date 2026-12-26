@@ -3,7 +3,7 @@
 export const EPISODES = [
   { id: '01-undersong', name: 'Undersong', modes: ['solo', 'duo'] },
   { id: '02-afterglow', name: 'Afterglow', modes: ['solo'], info: 'home.infoSearch' },
-  { id: '03-tain', name: 'Tain', modes: ['duo'] },
+  { id: '03-tain', name: 'Tain', modes: ['duo'], info: 'home.infoSearch' },
   { id: '04-standstill', name: 'Standstill', modes: ['solo'], info: 'home.infoSearch' },
   { id: '05-sleeper', name: 'Sleeper', modes: ['solo', 'duo'], info: 'home.infoSearch' },
   { id: '06-vacancy', name: 'Vacancy', modes: ['solo'], info: 'home.infoSearch' },

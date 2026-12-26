@@ -28,7 +28,7 @@ En solo, et à fouiller comme Vacancy. Tu orientes la serre pour amener le solei
 
 > Deux personnes entrent dans la même pièce, chacune de son côté du miroir. L'une est en 1923, l'autre en 1983. Une seule date est la bonne.
 
-À deux. Le miroir ne montre jamais ton reflet : il montre la salle de l'autre joueur, en direct, à soixante ans d'écart. Ce que l'un cache dans le passé, l'autre le retrouve, ou pas.
+À deux, et à fouiller comme Vacancy. Le miroir ne montre jamais ton reflet : il montre la salle de l'autre joueur, en direct, à soixante ans d'écart. Ce que l'un cache dans le passé, l'autre le retrouve, ou pas.
 
 ## Épisode 4 : Standstill
 
