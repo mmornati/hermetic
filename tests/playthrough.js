@@ -1,49 +1,35 @@
-// Joue Undersong du début à la fin dans un vrai navigateur, au clavier et à la souris, et garde des captures dans shots/.
-import { chromium } from 'playwright';
-import { mkdir, readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { serve } from '../tools/serve.js';
+// Joue Undersong, seul, du début à la fin dans un vrai navigateur, en touchant la 3D comme le ferait un joueur, et garde des captures dans shots/.
+import { open, expect, errors, search, PC, PHONE } from './driver.js';
+import { FUSES, FOUND, VALVES, VALVES_START, VALVE_STEPS, SONG, CODE, LIE } from '../episodes/01-undersong/rules.js';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), port = 8123, server = await serve(port), errors = [];
-await mkdir(root + 'shots', { recursive: true });
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const expect = (what, ok) => { console.log(ok ? 'ok   ' : 'ÉCHEC', what); if (!ok) errors.push(what); };
-
+const only = process.argv[2], { player, close } = await open(only === 'mobile' ? 8124 : 8123), PADS = '123456789C0';
 async function play(name, lang, other, viewport) {
-  const [T, O] = await Promise.all([lang, other].map(async l => Object.assign({}, ...await Promise.all(['engine/', 'episodes/01-undersong/'].map(async d => JSON.parse(await readFile(`${root}${d}lang/${l}.json`, 'utf8')))))));
-  const page = await browser.newPage({ viewport, locale: lang }); page.setDefaultTimeout(120000);
-  let blocked = false; page.on('pageerror', e => errors.push(`${name} : ${e}`)); page.on('console', m => m.type() === 'error' && !blocked && errors.push(`${name} : ${m.text()}`));
-  // rien ne doit partir ailleurs que sur le site du jeu
-  await page.route(u => u.protocol.startsWith('http') && u.port !== String(port), r => { errors.push(`${name} : appel extérieur vers ${r.request().url()}`); return r.abort(); });
-  await page.addInitScript(() => { window.__test = true; });
-  await page.goto(`http://localhost:${port}/episodes/01-undersong/`); await page.waitForFunction(() => window.G);
-  const run = s => page.evaluate(n => { for (let i = 0; i < n; i++) window.G.step(1 / 30); }, s * 30);
-  const shot = async n => { await page.evaluate(() => window.G.comp.render()); await page.screenshot({ path: `${root}shots/${name}-${n}.jpg`, type: 'jpeg', quality: 88 }); };
-  const keys = async k => { for (const c of k) { await page.keyboard.press(c); await run(.2); } };
-  const spot = async t => { await page.locator('#spots button:visible', { hasText: t }).first().click(); await run(2.5); };
-  const stage = async (n, what) => expect(`${name} : ${what}`, await page.evaluate(() => window.G.S.stage) === n);
-
-  const reads = async (what, sel, text) => expect(`${name} : ${what}`, (await page.textContent(sel)).startsWith(text));
-
-  await reads('la langue du navigateur est suivie', '#play', T.title.play); await run(1); await shot('0-titre'); await page.click('#play'); await run(2); await shot('1-noir');
-  await spot(T.spots.fuse); await spot(T.read.fuse); await shot('2-fusibles'); await page.click('#shut');
-  await keys('l'); await run(2); await stage(0, 'un mauvais montage est refusé');
-  await keys('142434l'); await run(9); await stage(1, 'le courant revient'); await shot('3-courant');
-  await spot(T.spots.valve); await keys('11111222333'); await run(2); await stage(2, 'les ballasts sont équilibrés'); await run(12); await shot('4-sec');
-  await spot(T.spots.sonar); await keys('31424'); await run(2); await stage(2, 'le chant répété tel quel est refusé');
-  await keys('42413'); await run(9); await stage(3, 'elle a compris'); await keys(['Escape']);
-  await page.reload(); await page.waitForFunction(() => window.G); expect(`${name} : la partie reprend après un rechargement`, await page.textContent('#play') === T.ui.resume); await page.click('#play'); await run(6); await stage(3, 'à la bonne étape');
+  const p = await player(name, '01-undersong', lang, { viewport }), { page, T, run, shot, state, says } = p, ok = (what, v) => expect(`${name} : ${what}`, v), { tap, at, item, use, visible, reachable } = search(p, ok), has = async i => (await state()).bags[0].includes(i);
+  const read = async k => { ok(`« ${k} » se lit`, (await state()).docs[0].includes(k)); await page.click('#shut'); await run(.4); }, O = JSON.parse(await (await page.request.get(`${p.url}lang/${other}.json`)).text());
+  await page.goto(p.url); await p.ready(); ok('la langue du navigateur est suivie', (await p.text('#play')) === T.title.play); await run(1); await shot('0-titre'); await page.click('#play'); await run(2); await shot('1-noir'); ok('aucun objectif affiché', !await page.locator('#goal:visible').count() || !(await p.text('#goal')).trim());
+  await reachable(['fuse', 'valve', 'sonar', 'hatch', 'helmet', 'bench', 'crate', 'bunk', 'poster']);
+  // ce qui résiste au début
+  await at('fuse'); await shot('1-fusibles'); await tap('fuse', 1); ok('deux places sont vides', await says(T.lines.look.socket[0])); await tap('fuse', 4); ok('le contact ne prend pas', await says(T.lines.gap[0])); await run(1); await at('hatch'); await tap('hatch', 0); ok('le clavier est éteint', await says(T.lines.look.noPower[0])); await at('valve'); await tap('valve', 0); ok('les vannes aussi', await says(T.lines.noPower[0])); await at('bunk'); await tap('bunk', 4); ok('la mallette est fermée', await says(T.lines.look.locked[0]));
+  // 1. les fusibles cachés, les plaques, la règle
+  await at('helmet'); await shot('2-casque'); await tap('helmet', 0); ok('le casque bascule', (await state()).helmet === 1); await run(1.5); await visible('helmet'); await shot('2-dessous'); await tap('helmet', 1); ok('un fusible', await has('f' + FOUND[0])); await at('bench'); await tap('bench', 0); await run(1.5); await visible('tools'); await shot('2-outils'); await tap('bench', 0); ok('un autre', await has('f' + FOUND[1]));
+  await page.click('#back'); await run(1.5); const plates = { 0: [1, .25], 1: [-1, -.3], 2: [.72, .02], 3: [0, -.15] }; for (const i in plates) { await page.evaluate(([y, x]) => { const { C } = window.G; C.ty = C.y = y; C.tx = C.x = x; }, plates[i]); await run(.4); await visible('plate' + i); await tap('decor', +i + 1); ok(`la plaque ${+i + 1} se lit`, await says(T.lines.plate[['light', 'pump', 'radio', 'sonar'][i]][0])); await shot('2-plaque' + i); }
+  await at('fuse'); await tap('fuse', 5); await read('fuses'); await page.click('#hint'); ok('l\'indice suit la partie', await says(T.hints.fuses[0])); for (const i of [0, 1, 2, 3]) if ((await state()).fuses[i]) await tap('fuse', i); await use('f' + FUSES[1]); await tap('fuse', 0); for (const a of [FUSES[0], FUSES[2], FUSES[3]]) { await use('f' + a); await tap('fuse', FUSES.indexOf(a) || 1); } await tap('fuse', 4); await run(2); ok('un mauvais montage est refusé', (await state()).stage === 0 && await says(T.lines.fuseBad[0]));
+  for (const i of [0, 1]) await tap('fuse', i); for (const i of [0, 1]) { await use('f' + FUSES[i]); await tap('fuse', i); } await shot('2-montage'); await tap('fuse', 4); ok('le courant revient', (await state()).stage === 1); await run(9); await shot('3-courant');
+  // 2. le volant, les liaisons, les pressions sous l'oreiller
+  await at('valve'); await tap('valve', 1); ok('la vanne du milieu n\'a pas de volant', await says(T.lines.noWheel[0])); await at('crate'); await tap('crate', 0); await run(1.5); await visible('wheel'); await shot('3-caisse'); await tap('crate', 0); ok('le volant', await has('wheel')); await at('valve'); await use('wheel'); await tap('valve', 1); ok('il s\'emboîte', (await state()).wheel === 1); await shot('3-vannes'); await tap('valve', 3); await read('ballasts');
+  await at('bunk'); await tap('bunk', 0); await run(1.5); await visible('sheet'); await shot('3-couchette'); await tap('bunk', 1); await read('targets'); await at('valve'); for (const [i, v] of VALVES.entries()) for (let k = VALVES_START[i]; k !== v; k = (k + 1) % VALVE_STEPS) await tap('valve', i); ok('les ballasts sont équilibrés', (await state()).stage === 2); await run(12); await shot('4-sec');
+  // 3. la clé que l'eau cachait, la mallette, le chant
+  await reachable(['floor']); await at('floor'); await visible('key'); await shot('4-cle'); await tap('floor', 0); ok('la clé', await has('key')); await at('bunk'); await use('key'); await tap('bunk', 4); ok('la mallette s\'ouvre', (await state()).case === 1); await run(1.5); await visible('journal'); await visible('note'); await shot('4-mallette'); await tap('bunk', 2); await read('journal'); await tap('bunk', 3); await read('note');
+  await at('sonar'); await shot('4-chant'); for (const k of SONG) await tap('sonar', k); ok('le chant répété tel quel est refusé', (await state()).stage === 2 && await says(T.lines.songRaw[0])); await run(2); for (const k of [...SONG].reverse()) await tap('sonar', k); ok('elle a compris', (await state()).stage === 3); await run(9); await shot('5-oeil');
+  await page.reload(); await p.ready(); ok('la partie se reprend', (await p.text('#play')) === T.ui.resume); await page.click('#play'); await run(6); ok('là où elle en était', (await state()).stage === 3 && (await state()).case === 1);
   // changer de langue en pleine partie, et revenir
-  await page.click('#all'); await page.selectOption('#docs-all select', other); await page.waitForFunction(l => document.documentElement.lang === l, other);
-  await reads('les documents changent de langue', '#docs article:last-child h3', O.docs[0].match(/<h3>(.*?)</)[1]); await page.click('#down'); await reads('l\'objectif aussi', '#goal', O.goals[3][0]); await stage(3, 'sans perdre la partie'); await run(1); await shot('5-autre-langue');
-  await page.click('#all'); await page.selectOption('#docs-all select', lang); await page.waitForFunction(l => document.documentElement.lang === l, lang); await page.click('#down');
-  await spot(T.spots.hatch); await keys('7302'); await run(2); await stage(3, 'le faux code est refusé'); await shot('5-sas');
-  await keys('6481'); await run(9); await stage(4, 'le sas s\'ouvre'); expect(`${name} : écran de fin`, await page.isVisible('#end')); await reads('dans la bonne langue', '#end h2', T.end.title); expect(`${name} : score complet`, !/undefined|[{}]/.test(await page.textContent('#score'))); await shot('6-fin');
-  await page.click('#again'); await run(1); await stage(0, 'on peut rejouer');
-  blocked = true; const out = await page.evaluate(async () => { const no = []; addEventListener('securitypolicyviolation', e => no.push(e.effectiveDirective)); await fetch('https://example.com/').catch(() => {}); try { document.createElement('div').innerHTML = '<b>'; } catch { /* attendu */ } await new Promise(r => setTimeout(r, 50)); return no; });
-  expect(`${name} : la page ne peut ni appeler l'extérieur ni injecter du HTML`, out.includes('connect-src') && out.includes('require-trusted-types-for')); await page.close();
+  await page.click('#all'); ok('le carnet garde les feuilles lues', await page.locator('#docs .doc').count() === 5); await page.selectOption('#docs-all select', other); await page.waitForFunction(l => document.documentElement.lang === l, other); ok('les documents changent de langue', (await p.text('#docs')).includes(O.docs.fuses.match(/<h3>(.*?)</)[1])); await page.selectOption('#docs-all select', lang); await page.waitForFunction(l => document.documentElement.lang === l, lang); await page.click('#down');
+  // 4. l'affiche, les marques, le code
+  await at('poster'); await shot('5-affiche'); await tap('poster', 0); ok('l\'affiche tombe', (await state()).poster === 1); await run(3); await shot('5-marque'); await at('hatch'); await shot('5-sas'); const type = async c => { for (const k of c) await tap('hatch', PADS.indexOf(k)); await run(1); }; await type(LIE); ok('le faux code est refusé', (await state()).stage === 3 && await says(T.lines.lie[0])); await run(1.5); await type(CODE); ok('le sas s\'ouvre', (await state()).stage === 4); await run(4); await shot('6-sas'); await run(6);
+  ok('écran de fin', await page.isVisible('#end') && (await p.text('#end h2')).startsWith(T.end.title) && !/undefined|[{}]/.test(await p.text('#score'))); await shot('6-fin'); await page.click('#again'); await run(1); ok('on peut rejouer', (await state()).stage === 0 && !(await state()).bags[0].length && await item('key').count() === 0);
+  const seen = errors.length, out = await page.evaluate(async () => { const no = []; addEventListener('securitypolicyviolation', e => no.push(e.effectiveDirective)); await fetch('https://example.com/').catch(() => {}); try { document.createElement('div').innerHTML = '<b>'; } catch { /* attendu */ } await new Promise(r => setTimeout(r, 50)); return no; }); errors.length = seen; // ces deux refus sont voulus
+  ok('la page ne peut ni appeler l\'extérieur ni injecter du HTML', out.includes('connect-src') && out.includes('require-trusted-types-for')); await p.context.close();
 }
-try { await play('pc-en', 'en', 'fr', { width: 1100, height: 680 }); await play('mobile-fr', 'fr', 'en', { width: 390, height: 760 }); } catch (e) { errors.push(String(e)); }
-await browser.close(); server.close();
-if (errors.length) { console.error('\n' + errors.join('\n')); process.exit(1); }
-console.log('\nPartie terminée sans erreur.');
+const games = { pc: () => play('undersong-pc', 'en', 'fr', PC), mobile: () => play('undersong-mobile', 'fr', 'en', PHONE) };
+try { for (const k in games) if (!only || only === k) await games[k](); } catch (e) { errors.push(String(e)); }
+await close();

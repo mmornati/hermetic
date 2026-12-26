@@ -17,14 +17,14 @@ Hermetic is a series of escape rooms you play in a browser tab: one sealed room 
 
 > 6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help.
 
-Four puzzles, solo or [as a pair](https://hermetic.mornati.net/episodes/01-undersong/duo.html), in **English and French**. As a pair, one player is in the station and the other on the ship above, each with half of the clues.
+A station to search, solo or [as a pair](https://hermetic.mornati.net/episodes/01-undersong/duo.html), in **English and French**. As a pair, one player is in the station and the other on the ship above, each with half of the clues.
 
 | | |
 |---|---|
 | ![Fuse panel and electronics rack](assets/left.jpg) | ![Workbench and airlock](assets/bench.jpg) |
 | ![Valves, oxygen tanks and a leaking pipe](assets/right.jpg) | ![Reading a document while turning the valves](assets/ui.jpg) |
 
-**Controls.** Drag to look around, click or tap to act. On a keyboard: arrows to look, `1` to `4` to walk to a station, `Esc` to step back, `S` for the documents.
+**Controls.** Drag to look around, click or tap to act. On a keyboard: arrows to look, `Esc` to step back, `S` for the documents.
 
 ## Episode 2: Afterglow
 
@@ -139,8 +139,9 @@ episodes/01-undersong/
   rules.js              puzzles and solutions (spoilers!)
   lang/                 every line of text, one file per language
   room.js stations.js water.js abyss.js lights.js materials.js
-  puzzles.js main.js    what happens when you touch things, and the animation
-  duo/                  the two-player version: the ship's cabin and each role's text
+  props.js bag.js       what you search, and what you carry
+  main.js               the animation, and what each event sets off
+  duo/                  the ship's cabin, for the second player, and each role's text
 server/                 the relay between two players
 tools/                  texture generator, local server
 tests/                  rules, and a full playthrough in a real browser

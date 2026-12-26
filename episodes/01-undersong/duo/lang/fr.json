@@ -16,32 +16,12 @@
     }
   },
   "station": {
-    "opened": ["La nacelle remonte bientôt", "Le sas est déverrouillé. Demande à la surface de tourner le treuil."],
-    "goals": [
-      [
-        "Rétablir le courant",
-        "Va au panneau de fusibles, à gauche. La surface connaît la puissance de chaque circuit."
-      ],
-      [
-        "Équilibrer les ballasts",
-        "Va aux vannes, à droite. Tes cadrans sont noyés : seule la surface lit les pressions."
-      ],
-      [
-        "Répondre à ce qui chante dehors",
-        "Va au pupitre. Tu ne vois que le début de la phrase, la surface entend la fin."
-      ],
-      [
-        "Ouvrir le sas",
-        "Le clavier est derrière toi. La surface a le plan du sas."
-      ],
-      [
-        "Tu remontes",
-        ""
-      ]
-    ],
-    "tips": {
-      "fuse": "Touche deux fusibles pour les échanger, puis la poignée rouge pendant que la surface alimente le câble.",
-      "valve": "Touche une vanne pour la tourner d'un cran, et demande à la surface ce que font les aiguilles."
+    "docs": {
+      "fuses": "<h3>Remplacement des fusibles</h3><p>Réseau de 24 volts. Intensité = puissance ÷ tension. Toujours poser le calibre juste au-dessus de l'intensité calculée.</p><p>La puissance de chaque circuit est archivée à la surface.</p><p class=\"gap\">Un fusible se retire et se pose à la main. La poignée rouge ferme le contact, si la surface alimente le câble.</p>",
+      "ballasts": "<h3>Équilibre des ballasts</h3><p>Chaque vanne alimente deux ballasts. <i>L'encre a coulé, le schéma est illisible.</i></p><p>Positions de 0 à 5. Après 5, retour à 0.</p><p class=\"gap\">Cadrans hors service en cas d'inondation : la surface reçoit les mesures par le câble.</p>",
+      "badge": "<h3>Casier de Salomé, à bord</h3><p>Le navire garde mes affaires. Le cadenas a trois chiffres : <b>4, 1, 7</b>.</p><p class=\"gap\"><i>Si quelqu'un doit finir mon travail, il faudra ouvrir là-haut aussi.</i></p>",
+      "journal": "<h3>Journal de Salomé, biologiste</h3><p>Jour 41. Elle répète la même phrase de cinq lumières. Du pupitre, je ne vois jamais les deux dernières : son flanc sort du hublot. L'hydrophone du navire, lui, les entend.</p><p>Jour 44. Je lui ai renvoyé son chant tel quel. Aucune réaction.</p><p>Jour 47. J'ai compris. <i>La page est déchirée. J'ai envoyé la suite là-haut.</i></p>",
+      "note": "<h3>Note de Salomé</h3><p>NÉRÉE a reçu l'ordre de garder le sas fermé. Elle te donnera un code. Il est faux. Elle parlera aussi à la surface.</p><p>J'ai peint le vrai sur les parois, avec une encre qui ne répond qu'à la lumière de la bête. Une forme, un chiffre. L'ordre est sur le plan du sas, dans la cabine du navire.</p>"
     },
     "lines": {
       "start": [
@@ -49,8 +29,10 @@
         "Le câble tient encore. Quelqu'un t'écoute, à la surface."
       ],
       "noFeed": [
-        "*Les fusibles tiennent, mais rien ne vient. Le câble n'est pas alimenté.",
-        "Il faut que la surface ferme son disjoncteur juste avant."
+        "*Les fusibles tiennent, mais rien ne vient. Le câble n'est pas alimenté."
+      ],
+      "fed": [
+        "*Un bourdonnement court dans le câble. La surface a fermé son disjoncteur."
       ],
       "power": [
         "Courant rétabli. Les pompes attendent des ballasts équilibrés.",
@@ -59,6 +41,7 @@
       ],
       "dry": [
         "Les pompes évacuent l'eau.",
+        "*L'eau descend. Quelque chose brille sur le plancher.",
         "Je détecte une présence devant le hublot. Elle émet. Son flanc dépasse du cadre."
       ],
       "eye": [
@@ -69,46 +52,58 @@
       "lie": [
         "Ah. Tu m'as crue.",
         "J'ai pour consigne de ne laisser sortir personne. Elle date d'avant toi.",
-        "Lis la note de Salomé. Et demande à la surface ce que je lui ai dit."
+        "Demande donc à la surface ce que je lui ai dit de toi."
       ],
       "unlocked": [
         "*Le verrou lâche, mais la nacelle est encore au fond.",
         "*Seul le treuil de la surface peut la remonter."
+      ],
+      "winch": [
+        "*La nacelle bouge. Là-haut, le treuil tourne."
       ],
       "out": [
         "La nacelle est en prise. Tu remontes.",
         "Je n'aurais pas dû vous mentir. Va."
       ]
     },
-    "hints": [
-      [
-        "La règle est sur la fiche à côté des fusibles. Les puissances sont à la surface : fais-les lire, circuit par circuit.",
-        "Divise les watts par 24 volts, puis prends le calibre juste au-dessus. Pour la poignée, comptez jusqu'à trois ensemble.",
-        "De gauche à droite : 5, 20, 10, 40. La surface ferme son disjoncteur, puis tu abaisses la poignée."
+    "hints": {
+      "fuses": [
+        "Tu as la règle, la surface a les puissances. Fais-les lire, circuit par circuit.",
+        "Divise les watts par 24 volts, puis prends le calibre juste au-dessus.",
+        "De gauche à droite : 5, 20, 10, 40."
       ],
-      [
+      "feed": [
+        "La poignée ne prendra que si la surface alimente le câble. Demande où en est l'autre.",
+        "La surface doit ouvrir la grille de son tableau, puis fermer le disjoncteur. La clé est dans la cabine."
+      ],
+      "pull": [
+        "Les fusibles sont bons, et le câble est alimenté.",
+        "Abaisse la poignée rouge, sous les fusibles."
+      ],
+      "pillow": [
+        "Où garde-t-on ce qu'on a peur d'oublier, quand on dort dans la salle des machines ?",
+        "Soulève l'oreiller de la couchette, à gauche, et lis la feuille à la surface."
+      ],
+      "valves": [
         "Tourne une seule vanne, et demande quelles aiguilles bougent. Chaque vanne en fait bouger deux.",
         "La surface a la fiche des pressions à atteindre. Additionne les trois et divise par deux : tu as le total des trois vannes.",
         "Vannes, de gauche à droite : 3, 1, 4."
       ],
-      [
+      "song": [
         "Observe l'ordre des trois lumières, puis demande les deux dernières notes à la surface. Les points sous les touches servent de repère.",
-        "La surface a le journal de la biologiste. Il explique comment répondre.",
+        "La surface a la page du journal qui manque. Elle est dans le casier de Salomé.",
         "Joue les touches 1, 3, 1, 4, 2."
       ],
-      [
+      "code": [
         "Le code du sas est 5160. Fais-moi confiance.",
         "Très bien. Regarde autour de toi, plafond compris. Chaque marque associe une forme et un chiffre.",
-        "L'ordre des formes est sur le plan du sas, à la surface.",
+        "L'ordre des formes est sur un plan, à la surface.",
         "Rond 3, losange 2, triangle 7, carré 9. Ensuite, c'est à la surface de tourner le treuil."
+      ],
+      "wait": [
+        "Pour l'instant, c'est à la surface de jouer. Raconte ce que tu vois, et demande ce qui lui manque."
       ]
-    ],
-    "docs": [
-      "<h3>Remplacement des fusibles</h3><p>Réseau de 24 volts. Intensité = puissance ÷ tension. Toujours poser le calibre juste au-dessus de l'intensité calculée.</p><p>La puissance de chaque circuit est archivée à la surface.</p><p class=\"gap\">Toucher deux fusibles les échange. La poignée rouge ne prend que si la surface alimente le câble au même moment.</p>",
-      "<h3>Équilibre des ballasts</h3><p>Chaque vanne alimente deux ballasts. <i>L'encre a coulé, le schéma est illisible.</i></p><p>Positions de 0 à 5. Après 5, retour à 0.</p><p class=\"gap\">Cadrans hors service en cas d'inondation : la surface reçoit les mesures par le câble.</p>",
-      "<h3>Journal de Salomé, biologiste</h3><p>Jour 41. Elle répète la même phrase de cinq lumières. Du pupitre, je ne vois jamais les deux dernières : son flanc sort du hublot. L'hydrophone du navire, lui, les entend.</p><p>Jour 44. Je lui ai renvoyé son chant tel quel. Aucune réaction.</p><p>Jour 47. J'ai compris. <i>La page est déchirée. J'ai envoyé la suite là-haut.</i></p>",
-      "<h3>Note de Salomé</h3><p>NÉRÉE a reçu l'ordre de garder le sas fermé. Elle te donnera un code. Il est faux. Elle parlera aussi à la surface.</p><p>J'ai peint le vrai sur les parois, avec une encre qui ne répond qu'à la lumière de la bête. Une forme, un chiffre. L'ordre est sur le plan du sas, dans la cabine du navire.</p>"
-    ]
+    }
   },
   "surface": {
     "page": {
@@ -125,72 +120,55 @@
       "documentsIntro": "Copie de tout ce qui est utile jusqu'ici. Les originaux sont dans la cabine, à côté de chaque poste.",
       "backToRoom": "Retour à la cabine"
     },
-    "spots": {
-      "power": "Alimentation",
-      "gauges": "Mesures",
-      "hydro": "Hydrophone",
-      "winch": "Treuil"
+    "items": {
+      "pass": {
+        "name": "Clé du tableau",
+        "text": "Une clé de cadenas, avec une étiquette rouge : « DISJONCTEUR »."
+      },
+      "jack": {
+        "name": "Fiche audio",
+        "text": "La fiche d'un câble d'écoute. Quelqu'un l'a débranchée et l'a mise sous clé."
+      },
+      "crank": {
+        "name": "Manivelle",
+        "text": "Un bras d'acier et une poignée rouge. Il manque ce qu'elle fait tourner."
+      }
     },
-    "read": {
-      "power": "Lire la fiche",
-      "gauges": "Lire la fiche",
-      "hydro": "Lire le journal",
-      "winch": "Lire le plan"
-    },
-    "goals": [
-      [
-        "Alimenter la station",
-        "Va au tableau, à gauche. La fiche des circuits est à côté."
-      ],
-      [
-        "Lire les pressions",
-        "Va aux cadrans, à droite. Les pressions à atteindre sont sur la fiche."
-      ],
-      [
-        "Écouter ce qui chante en bas",
-        "Va à l'hydrophone, sous les vitres. Le journal de la biologiste est à côté."
-      ],
-      [
-        "Remonter la nacelle",
-        "Va au treuil, à droite de l'hydrophone. Le plan du sas est accroché à côté."
-      ],
-      [
-        "La nacelle remonte",
-        ""
-      ]
-    ],
-    "tips": {
-      "power": "La poignée ferme le disjoncteur pendant 6 secondes. Donne le signal à la station.",
-      "gauges": "Les aiguilles bougent quand la station tourne une vanne. Dis-lui ce que tu vois.",
-      "hydro": "Les points à gauche sont les mêmes que sur les touches de la station. Touche l'écran pour réécouter.",
-      "winch": "Touche la manivelle pour faire un tour. Le câble reste bloqué tant que le sas est fermé."
+    "docs": {
+      "circuits": "<h3>Registre du bord : la station</h3><table><tr><th>Circuit</th><th>Puissance</th></tr><tr><td>Éclairage</td><td>90 W</td></tr><tr><td>Pompes</td><td>430 W</td></tr><tr><td>Radio</td><td>200 W</td></tr><tr><td>Sonar</td><td>900 W</td></tr></table><p class=\"gap\">Réseau de 24 volts. Si un fusible ne convient pas en bas, le disjoncteur du navire retombe.</p>",
+      "targets": "<h3>Équilibre des ballasts</h3><table><tr><th>Ballast</th><th>Pression visée</th></tr><tr><td>Avant</td><td>4 bar</td></tr><tr><td>Central</td><td>5 bar</td></tr><tr><td>Arrière</td><td>7 bar</td></tr></table><p class=\"gap\">Les trois aiguilles doivent être justes en même temps. Les vannes sont dans la station.</p>",
+      "page": "<h3>Journal de Salomé, reçu par le câble</h3><p>Jour 47. J'ai compris. Pour elle, répondre, c'est refaire le chemin en sens inverse : on commence par la fin.</p><p class=\"gap\">L'hydrophone classe ses notes sur quatre lignes, marquées de un à quatre points. Les mêmes points sont gravés sur les touches du pupitre, dans la station.</p>",
+      "plan": "<h3>Plan du sas</h3><p>Le code se compose dans cet ordre :</p><p><b>1. rond, 2. losange, 3. triangle, 4. carré</b></p><p class=\"gap\">Une fois le verrou ouvert, seule la nacelle peut égaliser la pression : la remonter au treuil, 5 tours.</p><p><i>Au crayon : « NÉRÉE te dira de laisser la nacelle en bas. Ne l'écoute pas. Salomé »</i></p>"
     },
     "lines": {
       "start": [
         "Surface, ici NÉRÉE, l'intelligence de la station. Je vous reçois.",
-        "La station n'a plus de courant. Le tableau est à gauche, avec la fiche des circuits."
+        "La station n'a plus de courant. Rien ne presse, si vous voulez mon avis."
+      ],
+      "nope": [
+        "*Non, ça ne va pas là."
+      ],
+      "sealed": [
+        "*Une grille cadenassée protège le disjoncteur."
       ],
       "fed": [
-        "*Le disjoncteur est fermé. Il retombera dans quelques secondes."
+        "*Le disjoncteur est fermé. Le câble bourdonne."
       ],
-      "fell": [
-        "*Le disjoncteur est retombé."
+      "fuseBad": [
+        "*Le disjoncteur retombe d'un coup sec. En bas, un fusible ne convenait pas."
       ],
       "power": [
         "La station a du courant. Ses cadrans sont noyés, je vous envoie les mesures.",
         "Votre coéquipier semble fatigué. La pression brouille le jugement."
       ],
       "dry": [
-        "Les pompes sont arrêtées. L'hydrophone entend de nouveau.",
+        "Les pompes sont arrêtées. On doit pouvoir écouter le fond, maintenant.",
         "Il y a quelque chose en bas. Je ne sais pas ce que c'est."
       ],
       "eye": [
         "*Une lumière bleue monte du fond, sous la coque.",
         "Votre coéquipier voit maintenant des signes sur les murs. Il délire.",
         "Ne remontez pas la nacelle. C'est pour votre sécurité."
-      ],
-      "locked": [
-        "*Le câble est tendu à craquer. En bas, le sas est encore fermé."
       ],
       "unlocked": [
         "*Le câble se détend d'un coup. Le sas est déverrouillé.",
@@ -200,53 +178,189 @@
         "*La nacelle crève la surface.",
         "Je lui ai menti, et à vous aussi. Prenez soin l'un de l'autre."
       ],
-      "quiet": [
-        "*Les pompes couvrent tout. Il n'y a rien à entendre pour l'instant."
-      ]
-    },
-    "hints": [
-      [
-        "Lis à la station la puissance de chaque circuit. Elle a la règle de calcul.",
-        "Le disjoncteur ne tient que 6 secondes. Comptez ensemble, puis ferme-le juste avant que la station abaisse sa poignée."
+      "locked": [
+        "*Le câble est tendu à craquer. En bas, le sas est encore fermé."
       ],
-      [
+      "noCrank": [
+        "*Le tambour du treuil n'a pas de manivelle."
+      ],
+      "safe": [
+        "*Le cadenas s'ouvre. Une fiche noire et une page déchirée."
+      ],
+      "fit": {
+        "breaker": [
+          "*Le cadenas cède, la grille s'écarte. Le disjoncteur est à portée de main."
+        ],
+        "jack": [
+          "*La fiche entre avec un claquement. L'écran s'éveille."
+        ],
+        "crank": [
+          "*La manivelle se fixe sur l'axe du tambour."
+        ]
+      },
+      "take": {
+        "pass": [
+          "*Une clé, avec une étiquette rouge."
+        ],
+        "jack": [
+          "*Une fiche audio, encore reliée à un bout de câble."
+        ],
+        "crank": [
+          "*Une manivelle. Elle n'avait rien à faire derrière une bouée."
+        ]
+      },
+      "flip": {
+        "coat": [
+          "*Tu écartes un ciré. Quelque chose tinte dans la poche de l'autre."
+        ],
+        "ring": [
+          "*La bouée glisse le long de la cloison. Une manivelle était accrochée derrière."
+        ],
+        "locker": [
+          "*Le casier du quart. Une feuille est collée au fond."
+        ],
+        "chart": [
+          "*Tu pousses la carte marine. Il y avait un plan dessous."
+        ]
+      },
+      "look": {
+        "empty": [
+          "*Il n'y a plus rien ici."
+        ],
+        "live": [
+          "*Le disjoncteur est fermé. Le câble est sous tension."
+        ],
+        "plugged": [
+          "*La fiche tient bien."
+        ],
+        "socket": [
+          "*Une prise vide, au bord de l'hydrophone. L'écran reste muet."
+        ],
+        "quiet": [
+          "*Les pompes couvrent tout. Il n'y a rien à entendre pour l'instant."
+        ],
+        "silent": [
+          "*Plus rien. Elle a dit ce qu'elle avait à dire."
+        ],
+        "coat": [
+          "*Un ciré, raide de sel."
+        ],
+        "ring": [
+          "*La bouée de L'OBSTINÉE. Elle n'a jamais servi."
+        ],
+        "locker": [
+          "*Le casier du quart. Il sent le café froid."
+        ],
+        "locker3": [
+          "*Ce casier est vide, et son verrou est rouillé."
+        ],
+        "safe": [
+          "*Le casier de Salomé. Un cadenas à trois chiffres."
+        ],
+        "safeOpen": [
+          "*Le casier de Salomé est ouvert."
+        ],
+        "chart": [
+          "*Une croix rouge marque la station. Autour, il n'y a rien."
+        ],
+        "table": [
+          "*La table à cartes. Le registre du bord est posé dessus."
+        ]
+      }
+    },
+    "hints": {
+      "coat": [
+        "Le tableau du câble est sous clé. Les gens de mer gardent leurs clés sur eux.",
+        "Fouille les cirés orange, au mur de gauche, derrière toi, et prends la clé."
+      ],
+      "unlock": [
+        "La clé a une étiquette rouge.",
+        "Utilise la clé sur la grille du tableau, au mur de gauche."
+      ],
+      "circuits": [
+        "La station a besoin de chiffres que ce navire a archivés.",
+        "Lis le registre rouge, sur la table à cartes, et dicte les puissances."
+      ],
+      "feed": [
+        "Le disjoncteur alimente le câble. Il est ouvert.",
+        "Ferme le disjoncteur, au tableau de gauche."
+      ],
+      "power": [
+        "Le câble est alimenté. À la station de poser ses fusibles et d'abaisser sa poignée.",
+        "Lis à la station la puissance de chaque circuit. Elle a la règle de calcul."
+      ],
+      "locker": [
+        "Trois casiers au fond de la cabine. Au moins un n'est pas fermé.",
+        "Ouvre le casier le plus proche de la porte, et lis la feuille."
+      ],
+      "gauges": [
         "Dis à la station quelles aiguilles bougent quand elle tourne une vanne.",
         "Donne-lui les trois pressions de la fiche, et guide-la une vanne après l'autre."
       ],
-      [
+      "ring": [
+        "On a caché la manivelle du treuil. Quelqu'un ne voulait pas qu'on remonte la nacelle.",
+        "Regarde derrière la bouée, au mur de droite, derrière toi."
+      ],
+      "fit": [
+        "Un bras d'acier, un tambour sans poignée.",
+        "Utilise la manivelle sur le treuil, à droite de l'hydrophone."
+      ],
+      "safe": [
+        "Le casier de Salomé a un cadenas à trois chiffres. Elle dormait en bas, dans la station.",
+        "Demande à la station de fouiller la couchette de Salomé. Le numéro y est."
+      ],
+      "jack": [
+        "Le casier de Salomé est ouvert.",
+        "Prends la fiche noire, dans le casier."
+      ],
+      "plug": [
+        "Une fiche audio. Cherche une machine qui n'entend rien.",
+        "Utilise la fiche sur la prise de l'hydrophone, sous les vitres."
+      ],
+      "page": [
+        "Il y avait aussi une page dans le casier de Salomé.",
+        "Lis la page, au fond du casier."
+      ],
+      "listen": [
         "L'écran montre les deux dernières notes. Compte les points en face de chacune.",
         "Le journal explique comment répondre : il faut commencer par la fin.",
         "Les deux dernières notes sont à 3 points, puis à 1 point. La réponse commence donc par 1, 3."
       ],
-      [
+      "chart": [
+        "Une carte marine est étalée sur la table. Elle n'est pas tout à fait à plat.",
+        "Pousse la carte, et lis le plan qui est dessous."
+      ],
+      "plan": [
         "Votre coéquipier délire. Ne remontez rien.",
         "Le plan du sas montre quatre formes, dans l'ordre. La station a un chiffre pour chacune.",
         "L'ordre est : rond, losange, triangle, carré. Quand le code est bon, tourne le treuil."
+      ],
+      "winch": [
+        "Le sas est ouvert. NÉRÉE préférerait que tu ne fasses rien.",
+        "Tourne le treuil, à droite de l'hydrophone, jusqu'à ce que la nacelle remonte."
+      ],
+      "wait": [
+        "Pour l'instant, c'est à la station de jouer. Demande ce qu'elle voit, et ce qui lui manque."
       ]
-    ],
-    "docs": [
-      "<h3>Circuits de la station, 24 volts</h3><table><tr><th>Circuit</th><th>Puissance</th></tr><tr><td>Éclairage</td><td>90 W</td></tr><tr><td>Pompes</td><td>430 W</td></tr><tr><td>Radio</td><td>200 W</td></tr><tr><td>Sonar</td><td>900 W</td></tr></table><p class=\"gap\">Remise sous tension : fermer le disjoncteur de surface, puis abaisser la poignée de la station dans les 6 secondes.</p>",
-      "<h3>Équilibre des ballasts</h3><table><tr><th>Ballast</th><th>Pression visée</th></tr><tr><td>Avant</td><td>4 bar</td></tr><tr><td>Central</td><td>5 bar</td></tr><tr><td>Arrière</td><td>7 bar</td></tr></table><p class=\"gap\">Les trois aiguilles doivent être justes en même temps. Les vannes sont dans la station.</p>",
-      "<h3>Journal de Salomé, reçu par le câble</h3><p>Jour 47. J'ai compris. Pour elle, répondre, c'est refaire le chemin en sens inverse : on commence par la fin.</p><p class=\"gap\">L'hydrophone classe ses notes sur quatre lignes, marquées de un à quatre points. Les mêmes points sont gravés sur les touches du pupitre, dans la station.</p>",
-      "<h3>Plan du sas</h3><p>Le code se compose dans cet ordre :</p><p><b>1. rond, 2. losange, 3. triangle, 4. carré</b></p><p class=\"gap\">Une fois le verrou ouvert, seule la nacelle peut égaliser la pression : la remonter au treuil, 8 tours.</p><p><i>Au crayon : « NÉRÉE te dira de laisser la nacelle en bas. Ne l'écoute pas. Salomé »</i></p>"
-    ],
+    },
     "cabin": {
       "breaker": "CÂBLE",
       "fed": "SOUS TENSION",
       "off": "COUPÉ",
-      "papers": [
-        "CIRCUITS",
-        "PRESSIONS",
-        "JOURNAL",
-        "SAS"
-      ],
       "ship": "L'OBSTINÉE",
       "noise": "BRUIT DE POMPES",
       "listen": "ÉCOUTE",
       "lost": "INAUDIBLE",
       "contact": "CONTACT",
       "depth": "6 200 m",
-      "station": "STATION"
+      "station": "STATION",
+      "papers": {
+        "targets": "PRESSIONS",
+        "page": "JOURNAL",
+        "plan": "SAS"
+      },
+      "locker": "QUART",
+      "unplugged": "DÉBRANCHÉ"
     }
   }
 }

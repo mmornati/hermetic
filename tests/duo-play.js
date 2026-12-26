@@ -1,66 +1,47 @@
-// Joue Undersong à deux, du salon à la fin, dans deux navigateurs séparés reliés par le vrai relais. Captures dans shots/.
-import { chromium } from 'playwright';
-import { mkdir, readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { serve } from '../tools/serve.js';
+// Joue Undersong à deux, du salon à la fin, dans deux navigateurs séparés reliés par le vrai relais, en touchant la 3D. Captures dans shots/.
+import { open, expect, errors, search, PC, PHONE } from './driver.js';
 import { relay } from '../server/node.js';
+import { SETS, VALVE_STEPS, LOCKER, WINCH } from '../episodes/01-undersong/rules.js';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), port = 8143, errors = [], server = await serve(port), hub = relay(server);
-await mkdir(root + 'shots', { recursive: true });
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const expect = (what, ok) => { console.log(ok ? 'ok   ' : 'ÉCHEC', what); if (!ok) errors.push(what); };
-const json = async p => JSON.parse(await readFile(root + p, 'utf8')), PAGE = `http://localhost:${port}/episodes/01-undersong/duo.html`;
-
-async function player(name, lang, viewport) {
-  const context = await browser.newContext({ viewport, locale: lang }), page = await context.newPage(); page.setDefaultTimeout(60000);
-  page.on('pageerror', e => errors.push(`${name} : ${e}`)); page.on('console', m => m.type() === 'error' && errors.push(`${name} : ${m.text()}`));
-  await page.route(u => u.protocol.startsWith('http') && u.port !== String(port), r => { errors.push(`${name} : appel extérieur vers ${r.request().url()}`); return r.abort(); });
-  await page.addInitScript(() => { window.__test = true; });
-  const run = s => page.evaluate(n => { for (let i = 0; i < n; i++) window.G.step(1 / 30); }, Math.round(s * 30));
-  return {
-    name, page, run, T: { ...await json(`engine/lang/${lang}.json`), ...await json(`episodes/01-undersong/lang/${lang}.json`), duo: await json(`episodes/01-undersong/duo/lang/${lang}.json`) },
-    shot: async n => { await page.evaluate(() => window.G?.comp.render()); await page.screenshot({ path: `${root}shots/duo-${name}-${n}.jpg`, type: 'jpeg', quality: 88 }); },
-    keys: async k => { for (const c of k) { await page.keyboard.press(c); await run(.2); } },
-    spot: async t => { await page.locator('#spots button:visible', { hasText: t }).first().click(); await run(2.5); },
-    stage: () => page.evaluate(() => window.G.S.stage), at: async n => { try { await page.waitForFunction(n => window.G.S.stage === n, n, { timeout: 8000 }); return true; } catch { return false; } },
-    says: async s => { try { await page.waitForFunction(s => document.getElementById('say').textContent.includes(s), s.replace(/^\*/, ''), { timeout: 8000 }); return true; } catch { return false; } }
-  };
-}
-const together = async (list, s) => Promise.all(list.map(p => p.run(s)));
-
-async function game(langA, langB) {
-  const a = await player(`station-${langA}`, langA, { width: 1100, height: 680 }), b = await player(`surface-${langB}`, langB, langB === 'fr' ? { width: 1100, height: 680 } : { width: 390, height: 760 }), both = [a, b];
-  // le salon
-  await a.page.goto(PAGE); await a.page.waitForSelector('[data-role=station]'); await a.shot('0-salon'); await a.page.click('[data-role=station]'); await a.page.waitForSelector('#lob-wait:visible'); const link = await a.page.inputValue('#lob-url');
-  expect('le lien contient le code après le #', /duo\.html#[A-Z2-9]{8}$/.test(link)); await a.page.waitForFunction(() => window.G); await a.run(.5); await a.shot('1-attente');
-  await b.page.goto(link); await b.page.click('#lob-join'); await b.page.waitForFunction(() => window.G); await Promise.all(both.map(p => p.page.waitForSelector('#title', { state: 'hidden' })));
-  expect('la partie commence pour les deux', await a.page.isVisible('#hud') && await b.page.isVisible('#hud')); await together(both, 2); await b.shot('1-cabine');
-  // courant : les deux gestes ensemble
-  await a.spot(a.T.spots.fuse); await a.shot('2-fusibles'); await a.keys('123414l'); await a.run(1.5); expect('sans la surface, la poignée ne prend pas', await a.stage() === 0 && await a.says(a.T.duo.station.lines.noFeed[0]));
-  await b.spot(b.T.duo.surface.spots.power); await b.shot('2-tableau'); await b.spot(b.T.duo.surface.read.power); await b.shot('2-fiche'); await b.page.click('#shut'); await b.keys('l'); await a.page.waitForFunction(() => window.G.duo.fed > 0); await a.keys('l'); await a.run(2);
-  expect('le courant revient des deux côtés', await a.at(1) && await b.at(1)); await together(both, 9);
-  // ballasts : la surface lit ce que la station tourne
-  await b.spot(b.T.duo.surface.spots.gauges); await a.spot(a.T.spots.valve); await a.shot('3-vannes'); await a.keys('1'); await b.page.waitForFunction(() => window.G.S.valves[0] === 1); await b.run(2); await b.shot('3-cadrans');
-  await a.keys('11222233'); await a.run(2); expect('les ballasts sont équilibrés', await a.at(2) && await b.at(2)); await together(both, 7);
-  // radio
-  await b.page.keyboard.press('r'); await b.page.fill('#radio-text', '3 points <b>puis</b> 1 point'); await b.page.keyboard.press('Enter'); expect('la radio passe, en texte simple', await a.says('3 points <b>puis</b> 1 point')); await b.page.keyboard.press('Escape');
-  await b.spot(b.T.duo.surface.spots.hydro); await b.shot('4-hydrophone'); await a.spot(a.T.spots.sonar); await a.shot('4-chant'); await a.keys('13142'); await a.run(2); expect('elle a compris', await a.at(3) && await b.at(3)); await together(both, 9);
-  // la surface recharge la page, puis la station
-  await b.page.reload(); await a.page.waitForSelector('#away:visible'); expect('pause quand l\'autre part', (await a.page.textContent('#away-title')) === a.T.net.waiting.title); await b.page.click('#lob-join'); await a.page.waitForSelector('#away', { state: 'hidden' }); await b.page.waitForFunction(() => window.G?.S.stage === 3); expect('la surface retrouve la partie', await b.page.isHidden('#title'));
-  await a.page.reload(); await a.page.click('#lob-join'); await a.page.waitForFunction(() => window.G?.S.stage === 3 && window.G.S.on); await b.page.waitForSelector('#away', { state: 'hidden' }); expect('la station aussi', await a.page.isHidden('#title')); await together(both, 6); await b.shot('5-lueur'); await a.shot('5-marques');
-  // sas et treuil
-  await b.spot(b.T.duo.surface.spots.winch); await b.keys('l'); expect('le treuil est bloqué avant le code', await b.says(b.T.duo.surface.lines.locked[0])); await b.shot('6-treuil');
-  await a.spot(a.T.spots.hatch); await a.keys('5160'); await a.run(2); expect('le faux code est refusé', await a.stage() === 3); await a.keys('3279'); await a.run(1); expect('la station sait qu\'elle doit attendre', (await a.page.textContent('#goal')).includes(a.T.duo.station.opened[1])); expect('le bon code ne suffit pas', await a.stage() === 3 && await a.says(a.T.duo.station.lines.unlocked[0])); await a.shot('6-sas');
-  await b.page.waitForFunction(() => window.G.duo.open); for (let i = 0; i < 8; i++) { await b.keys('l'); await b.run(1.6); } expect('la nacelle remonte', await a.at(4) && await b.at(4)); await b.run(5.5); await b.shot('7-nacelle'); await a.run(9); await b.run(6);
-  expect('écran de fin pour les deux', await a.page.isVisible('#end') && await b.page.isVisible('#end')); const score = await b.page.textContent('#score'); expect('même temps et score complet', score && !/undefined|[{}]/.test(score)); expect('la fin de la surface est la sienne', (await b.page.textContent('#end h2')) === b.T.duo.surface.end.title); await b.shot('8-fin');
-  await b.page.click('#again'); expect('la surface peut relancer', await a.at(0) && await b.at(0)); await Promise.all(both.map(p => p.page.context().close()));
+const only = process.argv[2], { player, close } = await open({ mobile: 8144, refus: 8145 }[only] || 8143, relay), { FUSES, FOUND, VALVES, VALVES_START, SONG, SEEN, CODE, LIE } = SETS.duo, PADS = '123456789C0', EP = '01-undersong';
+async function play(name, langA, langB, view) {
+  const a = await player(`${name}-station`, EP, langA, { duo: true, role: 'station', viewport: view }), b = await player(`${name}-surface`, EP, langB, { duo: true, role: 'surface', viewport: view }), both = s => Promise.all([a.run(s), b.run(s)]);
+  const ok = (what, v) => expect(`${name} : ${what}`, v), A = search(a, ok), Z = search(b, ok);
+  const is = (p, k, v) => p.until(([k, v]) => JSON.stringify(window.G.game.state[k]) === v, [k, JSON.stringify(v)]), flag = async (what, k) => ok(what, await is(a, k, 1) && await is(b, k, 1)), holds = async (what, p, i) => { ok(what, await p.until(i => !!document.querySelector(`#bag button[data-item=${i}]`), i)); await p.run(.3); };
+  const read = async (p, k) => { ok(`« ${k} » se lit`, await p.until(([i, k]) => window.G.game.state.docs[i].includes(k), [p === a ? 0 : 1, k])); await p.page.click('#shut'); await p.run(.4); };
+  await a.page.goto(a.url); await a.page.waitForSelector('[data-role=station]'); await a.shot('0-salon'); await a.page.click('[data-role=station]'); await a.page.waitForSelector('#lob-wait:visible'); const link = await a.page.inputValue('#lob-url'); ok('le lien contient le code après le #', /duo\.html#[A-Z2-9]{8}$/.test(link));
+  await b.page.goto(link); await b.page.click('#lob-join'); await Promise.all([a, b].map(p => p.ready())); await Promise.all([a, b].map(p => p.page.waitForSelector('#title', { state: 'hidden' }))); await both(2); await a.shot('1-station'); await b.shot('1-cabine');
+  await Promise.all([A.reachable(['fuse', 'valve', 'sonar', 'hatch', 'helmet', 'bench', 'crate', 'bunk', 'poster']), Z.reachable(['power', 'gauges', 'hydro', 'winch', 'coat', 'ring', 'locker', 'safe', 'chart'])]);
+  // ce qui résiste au début
+  await Z.at('power'); await b.shot('1-tableau'); await Z.tap('power', 0); ok('la grille protège le disjoncteur', await b.says(b.T.lines.sealed[0])); await Z.at('winch'); await Z.tap('winch', 0); ok('le treuil n\'a pas de manivelle', await b.says(b.T.lines.noCrank[0])); await Z.at('hydro'); await Z.tap('hydro', 1); ok('la prise est vide', await b.says(b.T.lines.look.socket[0]));
+  // 1. les fusibles d'un côté, les puissances et le disjoncteur de l'autre
+  await A.at('helmet'); await A.tap('helmet', 0); await is(a, 'helmet', 1); await a.run(1.5); await A.visible('helmet'); await A.tap('helmet', 1); await holds('un fusible', a, 'f' + FOUND[0]); await A.at('bench'); await A.tap('bench', 0); await is(a, 'tools', 1); await a.run(1.5); await A.visible('tools'); await a.shot('2-outils'); await A.tap('bench', 0); await holds('un autre', a, 'f' + FOUND[1]); await A.at('fuse'); await A.tap('fuse', 5); await read(a, 'fuses');
+  await Z.at('chart'); await Z.visible('book'); await Z.tap('chart', 1); await read(b, 'circuits'); for (const i of [0, 1, 2, 3]) if ((await a.state()).fuses[i]) { await A.tap('fuse', i); await a.until(i => !window.G.game.state.fuses[i], i); } for (const [i, k] of FUSES.entries()) { await A.use('f' + k); await A.tap('fuse', i); await a.until(([i, k]) => window.G.game.state.fuses[i] === k, [i, k]); } await A.tap('fuse', 4); ok('sans la surface, la poignée ne prend pas', await a.says(a.T.lines.noFeed[0])); await a.run(1.5);
+  await Z.at('coat'); await Z.tap('coat', 1); ok('l\'un des cirés est vide', await b.says(b.T.lines.look.coat[0])); await Z.tap('coat', 0); await is(b, 'coat', 1); await b.run(2); await Z.visible('pass'); await b.shot('2-cires'); await Z.tap('coat', 0); await holds('la clé du tableau', b, 'pass'); await Z.at('power'); await Z.use('pass'); await Z.tap('power', 0); await flag('la grille s\'ouvre', 'breaker'); await b.run(2); await Z.tap('power', 0); await flag('le câble est alimenté', 'fed'); await b.shot('2-tableau');
+  await A.tap('fuse', 4); ok('le courant revient des deux côtés', await a.at(1) && await b.at(1)); await both(9); await a.shot('3-courant');
+  // 2. le volant, les cadrans lus à la surface
+  await A.at('crate'); await A.tap('crate', 0); await is(a, 'crate', 1); await a.run(1.5); await A.visible('wheel'); await A.tap('crate', 0); await holds('le volant', a, 'wheel'); await A.at('valve'); await a.shot('3-vannes'); await A.tap('valve', 3); await read(a, 'ballasts'); await A.use('wheel'); await A.tap('valve', 1); await flag('il s\'emboîte', 'wheel');
+  await Z.at('locker'); await Z.tap('locker', 0); await is(b, 'locker', 1); await b.run(2); await Z.visible('targets'); await b.shot('3-casier'); await Z.tap('locker', 1); await read(b, 'targets'); await Z.at('gauges'); await A.tap('valve', 0); await b.until(v => window.G.game.state.valves[0] !== v, VALVES_START[0]); await b.run(2); await b.shot('3-cadrans');
+  for (const [i, v] of VALVES.entries()) for (let k = (await a.state()).valves[i]; k !== v;) { k = (k + 1) % VALVE_STEPS; await A.tap('valve', i); await a.until(([i, k]) => window.G.game.state.valves[i] === k, [i, k]); } ok('les ballasts sont équilibrés', await a.at(2) && await b.at(2)); await both(7);
+  // 3. la clé, la mallette, le casier de Salomé et la fiche
+  await A.at('floor'); await A.visible('key'); await A.tap('floor', 0); await holds('la petite clé', a, 'key'); await A.at('bunk'); await A.use('key'); await A.tap('bunk', 4); await flag('la mallette s\'ouvre', 'case'); await a.run(1.5); await A.visible('journal'); await A.visible('note'); await A.tap('bunk', 2); await read(a, 'journal'); await A.tap('bunk', 3); await read(a, 'note'); await A.tap('bunk', 0); await is(a, 'pillow', 1); await a.run(1.5); await A.visible('sheet'); await a.shot('4-couchette'); await A.tap('bunk', 1); await read(a, 'badge');
+  await Z.at('safe'); await b.shot('4-cadenas'); for (const [i, n] of LOCKER.entries()) for (let k = 1; k <= n; k++) { await Z.tap('safe', 3 + i); await b.until(([i, k]) => window.G.game.state.dials[i] === k, [i, k]); } await flag('le casier s\'ouvre', 'safe'); await b.run(2); await Z.visible('jack'); await Z.visible('page'); await b.shot('4-casier'); await Z.tap('safe', 1); await read(b, 'page'); await Z.tap('safe', 2); await holds('la fiche', b, 'jack'); await Z.at('hydro'); await b.shot('4-muet'); await Z.use('jack'); await Z.tap('hydro', 1); await flag('l\'hydrophone écoute', 'jack'); await b.run(1); await b.shot('4-hydrophone');
+  // la radio, puis le chant : chacun en a une partie
+  await b.page.keyboard.press('r'); await b.page.fill('#radio-text', '3 points <b>puis</b> 1 point'); await b.page.keyboard.press('Enter'); ok('la radio passe, en texte simple', await a.says('3 points <b>puis</b> 1 point')); await b.page.keyboard.press('Escape');
+  await A.at('sonar'); await a.shot('4-chant'); ok('la station ne voit pas tout le chant', SEEN < SONG.length); for (const [n, k] of [...SONG].reverse().entries()) { await A.tap('sonar', k); await a.until(n => window.G.game.state.played.length === n || window.G.game.state.stage === 3, n + 1); } ok('elle a compris', await a.at(3) && await b.at(3)); await both(9);
+  // chacun recharge la page
+  await b.page.reload(); await a.page.waitForSelector('#away:visible'); ok('pause quand l\'autre part', (await a.text('#away-title')) === a.T.net.waiting.title); await b.page.click('#lob-join'); await a.page.waitForSelector('#away', { state: 'hidden' }); await b.ready(); ok('la surface retrouve la partie', await b.until(() => window.G.game.state.stage === 3 && window.G.S.on)); await a.page.reload(); await a.page.click('#lob-join'); await a.ready(); ok('la station aussi', await a.until(() => window.G.game.state.stage === 3 && window.G.S.on)); await b.page.waitForSelector('#away', { state: 'hidden' }); await both(6); await b.shot('5-lueur'); await a.shot('5-marques');
+  // 4. le plan, l'affiche, le code, le treuil
+  await Z.at('chart'); await Z.tap('chart', 0); await is(b, 'chart', 1); await b.run(2); await Z.visible('plan'); await b.shot('5-plan'); await Z.tap('chart', 3); await read(b, 'plan'); await A.at('poster'); await A.tap('poster', 0); await is(a, 'poster', 1); await a.run(3); await a.shot('5-affiche');
+  await Z.at('ring'); await b.shot('5-bouee'); await Z.tap('ring', 1); await is(b, 'ring', 1); await b.run(2); await Z.visible('crank'); await b.shot('5-manivelle'); await Z.tap('ring', 0); await holds('la manivelle', b, 'crank'); await Z.at('winch'); await Z.use('crank'); await Z.tap('winch', 0); await flag('elle se fixe', 'crank'); await Z.tap('winch', 0); ok('le treuil est bloqué avant le code', await b.says(b.T.lines.locked[0])); await b.shot('6-treuil');
+  const type = async c => { for (const [n, k] of [...c].entries()) { await A.tap('hatch', PADS.indexOf(k)); if (n < 3) await a.until(n => window.G.W.typed.length === n, n + 1); } await a.run(1); }; await A.at('hatch'); await type(LIE); await is(a, 'lied', 1); ok('le faux code est refusé', (await a.state()).stage === 3); await a.run(1.5); await type(CODE); await flag('le sas est prêt', 'open'); ok('mais le code ne suffit pas', (await a.state()).stage === 3 && await a.says(a.T.lines.unlocked[0])); await a.page.click('#hint'); await a.run(.5); ok('la station sait qu\'elle doit attendre', await a.says(a.T.hints.wait[0])); await a.shot('6-sas');
+  for (let i = 1; i <= WINCH; i++) { await Z.tap('winch', 0); await b.until(i => window.G.game.state.turns === i, i); await b.run(.8); } ok('la nacelle remonte', await a.at(4) && await b.at(4)); await b.run(5.5); await b.shot('7-nacelle'); await a.run(9); await b.run(6);
+  ok('écran de fin pour les deux', await a.page.isVisible('#end') && await b.page.isVisible('#end') && !/undefined|[{}]/.test(await b.text('#score'))); ok('la fin de la surface est la sienne', (await b.text('#end h2')).startsWith(b.T.end.title)); await b.shot('8-fin'); await b.page.click('#again'); ok('la surface peut relancer', await a.at(0) && await b.at(0) && !(await b.state()).took.flat().length); await Promise.all([a, b].map(p => p.context.close()));
 }
 async function refusals() {
-  const c = await player('refus', 'fr', { width: 390, height: 760 }); await c.page.goto(PAGE + '#ABCDEFGH'); await c.page.click('#lob-join'); await c.page.waitForFunction(() => document.getElementById('lob-msg').textContent); expect('un salon inconnu est expliqué', (await c.page.textContent('#lob-msg')) === c.T.net.errors.gone); await c.shot('mobile-salon');
-  await c.page.fill('#lob-in', 'abc'); await c.page.keyboard.press('Enter'); expect('un mauvais code aussi', (await c.page.textContent('#lob-msg')) === c.T.net.errors.code); await c.page.context().close();
+  const c = await player('undersong-refus', EP, 'fr', { duo: true, viewport: PHONE }), why = () => c.text('#lob-msg'); await c.page.goto(c.url + '#ABCDEFGH'); await c.page.click('#lob-join'); await c.until(() => document.getElementById('lob-msg').textContent); expect('un salon inconnu est expliqué', (await why()) === c.T.net.errors.gone); await c.shot('salon');
+  await c.page.fill('#lob-in', 'abc'); await c.page.keyboard.press('Enter'); expect('un mauvais code aussi', (await why()) === c.T.net.errors.code); await c.context.close();
 }
-const only = process.argv[2]; // node tests/duo-play.js fr : une seule partie
-try { await refusals(); if (only !== 'en') await game('fr', 'fr'); if (only !== 'fr') await game('en', 'en'); } catch (e) { errors.push(String(e)); }
-await browser.close(); hub.close(); server.close();
-if (errors.length) { console.error('\n' + errors.join('\n')); process.exit(1); }
-console.log('\nPartie à deux terminée sans erreur.');
+const games = { refus: refusals, pc: () => play('undersong-duo', 'fr', 'fr', PC), mobile: () => play('undersong-duo-mobile', 'en', 'fr', PHONE) };
+try { for (const k in games) if (!only || only === k) await games[k](); } catch (e) { errors.push(String(e)); }
+await close();

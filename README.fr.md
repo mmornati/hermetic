@@ -10,9 +10,9 @@ Hermetic est une série d'escape games à jouer dans le navigateur : une salle f
 
 > 6 200 mètres de fond. Le courant est coupé, la salle prend l'eau, et quelque chose chante dehors. L'intelligence de bord propose son aide.
 
-Quatre énigmes, en solo ou [à deux](https://hermetic.mornati.net/episodes/01-undersong/duo.html), en français ou en anglais. À deux, l'un est dans la station, l'autre sur le navire, et chacun a la moitié des indices. Le jeu suit la langue du navigateur, et un menu permet d'en changer, même en pleine partie.
+Une station à fouiller, en solo ou [à deux](https://hermetic.mornati.net/episodes/01-undersong/duo.html), en français ou en anglais. À deux, l'un est dans la station, l'autre sur le navire, et chacun a la moitié des indices. Le jeu suit la langue du navigateur, et un menu permet d'en changer, même en pleine partie.
 
-**Commandes.** Glisse pour regarder, clique ou touche pour agir. Au clavier : flèches pour regarder, `1` à `4` pour aller à un poste, `Échap` pour reculer, `S` pour les documents.
+**Commandes.** Glisse pour regarder, clique ou touche pour agir. Au clavier : flèches pour regarder, `Échap` pour reculer, `S` pour les documents.
 
 ## Épisode 2 : Afterglow
 

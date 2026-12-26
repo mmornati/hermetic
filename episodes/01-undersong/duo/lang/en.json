@@ -16,32 +16,12 @@
     }
   },
   "station": {
-    "opened": ["The pod is on its way", "The airlock is unlocked. Ask the surface to turn the winch."],
-    "goals": [
-      [
-        "Restore the power",
-        "Go to the fuse panel, on the left. The surface knows the power of each circuit."
-      ],
-      [
-        "Balance the ballasts",
-        "Go to the valves, on the right. Your gauges are flooded: only the surface can read the pressures."
-      ],
-      [
-        "Answer what is singing outside",
-        "Go to the console. You only see the start of the phrase, the surface hears the end."
-      ],
-      [
-        "Open the airlock",
-        "The keypad is behind you. The surface has the plan of the airlock."
-      ],
-      [
-        "You are going up",
-        ""
-      ]
-    ],
-    "tips": {
-      "fuse": "Touch two fuses to swap them, then the red handle while the surface feeds the cable.",
-      "valve": "Touch a valve to turn it one notch, and ask the surface what the needles are doing."
+    "docs": {
+      "fuses": "<h3>Changing the fuses</h3><p>24-volt network. Current = power ÷ voltage. Always fit the rating just above the current you worked out.</p><p>The power of each circuit is on file at the surface.</p><p class=\"gap\">A fuse is pulled out and put in by hand. The red handle closes the contact, if the surface is feeding the cable.</p>",
+      "ballasts": "<h3>Ballast balance</h3><p>Each valve feeds two ballasts. <i>The ink has run, the diagram is unreadable.</i></p><p>Positions from 0 to 5. After 5, back to 0.</p><p class=\"gap\">Gauges out of order in case of flooding: the surface gets the readings through the cable.</p>",
+      "badge": "<h3>Salomé's locker, on board</h3><p>The ship is keeping my things. The padlock has three numbers: <b>4, 1, 7</b>.</p><p class=\"gap\"><i>If someone has to finish my work, they will need to open that one too.</i></p>",
+      "journal": "<h3>Journal of Salomé, biologist</h3><p>Day 41. It repeats the same phrase of five lights. From the console I never see the last two: its flank goes past the porthole. The ship's hydrophone does hear them.</p><p>Day 44. I sent its song back as it was. No reaction.</p><p>Day 47. I understand. <i>The page is torn. I sent the rest up there.</i></p>",
+      "note": "<h3>Salomé's note</h3><p>NEREUS was ordered to keep the airlock shut. It will give you a code. The code is false. It will talk to the surface too.</p><p>I painted the real one on the walls, with an ink that only responds to the creature's light. A shape, a digit. The order is on the airlock plan, in the ship's cabin.</p>"
     },
     "lines": {
       "start": [
@@ -49,16 +29,19 @@
         "The cable still holds. Someone is listening, at the surface."
       ],
       "noFeed": [
-        "*The fuses hold, but nothing happens. The cable has no power.",
-        "The surface has to close its breaker just before."
+        "*The fuses hold, but nothing happens. The cable has no power."
+      ],
+      "fed": [
+        "*A hum runs through the cable. The surface has closed its breaker."
       ],
       "power": [
-        "Power restored. The pumps are waiting for balanced ballasts.",
+        "Power restored. The pumps are waiting for balanced ballast tanks.",
         "*Something just went past the porthole.",
         "I saw nothing. The gauges in the room are flooded. I am sending the readings to the surface."
       ],
       "dry": [
         "The pumps are clearing the water.",
+        "*The water goes down. Something is shining on the floor.",
         "I detect a presence outside the porthole. It is emitting. Its flank goes past the frame."
       ],
       "eye": [
@@ -69,46 +52,58 @@
       "lie": [
         "Ah. You believed me.",
         "My orders are to let no one leave. They were given before your time.",
-        "Read Salomé's note. And ask the surface what I told them."
+        "Do ask the surface what I told them about you."
       ],
       "unlocked": [
         "*The lock gives way, but the pod is still at the bottom.",
         "*Only the winch at the surface can bring it up."
+      ],
+      "winch": [
+        "*The pod is moving. Up there, the winch is turning."
       ],
       "out": [
         "The pod is locked on. You are going up.",
         "I should not have lied to you both. Go."
       ]
     },
-    "hints": [
-      [
-        "The rule is on the sheet next to the fuses. The power figures are at the surface: have them read out, circuit by circuit.",
-        "Divide the watts by 24 volts, then take the next rating up. For the handle, count to three together.",
-        "From left to right: 5, 20, 10, 40. The surface closes its breaker, then you pull the handle."
+    "hints": {
+      "fuses": [
+        "You have the rule, the surface has the power figures. Have them read out, circuit by circuit.",
+        "Divide the watts by 24 volts, then take the rating just above.",
+        "From left to right: 5, 20, 10, 40."
       ],
-      [
+      "feed": [
+        "The handle will only catch if the surface feeds the cable. Ask how the other player is doing.",
+        "The surface has to open the guard on their panel, then close the breaker. The key is in the cabin."
+      ],
+      "pull": [
+        "The fuses are right, and the cable is live.",
+        "Pull down the red handle, under the fuses."
+      ],
+      "pillow": [
+        "Where do you keep what you are afraid to forget, when you sleep in the engine room?",
+        "Lift the pillow on the bunk, on the left, and read the sheet to the surface."
+      ],
+      "valves": [
         "Turn a single valve, and ask which needles move. Each valve moves two of them.",
         "The surface has the sheet with the target pressures. Add up all three and divide by two: that is the total of the three valves.",
         "Valves, from left to right: 3, 1, 4."
       ],
-      [
+      "song": [
         "Watch the order of the three lights, then ask the surface for the last two notes. The dots on the keys are your reference.",
-        "The surface has the biologist's journal. It explains how to answer.",
+        "The surface has the missing page of the journal. It is in Salomé's locker.",
         "Play keys 1, 3, 1, 4, 2."
       ],
-      [
+      "code": [
         "The airlock code is 5160. Trust me.",
         "Very well. Look around you, ceiling included. Each mark pairs a shape with a digit.",
-        "The order of the shapes is on the airlock plan, at the surface.",
+        "The order of the shapes is on a plan, at the surface.",
         "Circle 3, diamond 2, triangle 7, square 9. Then it is up to the surface to turn the winch."
+      ],
+      "wait": [
+        "For now, it is up to the surface. Tell them what you see, and ask what they are missing."
       ]
-    ],
-    "docs": [
-      "<h3>Replacing the fuses</h3><p>24-volt network. Current = power ÷ voltage. Always fit the rating just above the calculated current.</p><p>The power of each circuit is archived at the surface.</p><p class=\"gap\">Touching two fuses swaps them. The red handle only catches if the surface is feeding the cable at the same moment.</p>",
-      "<h3>Ballast balance</h3><p>Each valve feeds two ballasts. <i>The ink has run, the diagram is unreadable.</i></p><p>Positions from 0 to 5. After 5, back to 0.</p><p class=\"gap\">Gauges out of order in case of flooding: the surface gets the readings through the cable.</p>",
-      "<h3>Journal of Salomé, biologist</h3><p>Day 41. It repeats the same phrase of five lights. From the console I never see the last two: its flank goes past the porthole. The ship's hydrophone does hear them.</p><p>Day 44. I sent its song back as it was. No reaction.</p><p>Day 47. I understand. <i>The page is torn. I sent the rest up there.</i></p>",
-      "<h3>Salomé's note</h3><p>NEREUS was ordered to keep the airlock shut. It will give you a code. The code is false. It will talk to the surface too.</p><p>I painted the real one on the walls, with an ink that only responds to the creature's light. A shape, a digit. The order is on the airlock plan, in the ship's cabin.</p>"
-    ]
+    }
   },
   "surface": {
     "page": {
@@ -125,72 +120,55 @@
       "documentsIntro": "A copy of everything useful so far. The originals are in the cabin, next to each post.",
       "backToRoom": "Back to the cabin"
     },
-    "spots": {
-      "power": "Power supply",
-      "gauges": "Readings",
-      "hydro": "Hydrophone",
-      "winch": "Winch"
+    "items": {
+      "pass": {
+        "name": "Panel key",
+        "text": "A padlock key with a red tag: “BREAKER”."
+      },
+      "jack": {
+        "name": "Audio plug",
+        "text": "The plug of a listening cable. Someone pulled it out and locked it away."
+      },
+      "crank": {
+        "name": "Crank",
+        "text": "A steel arm and a red grip. What it turns is missing."
+      }
     },
-    "read": {
-      "power": "Read the sheet",
-      "gauges": "Read the sheet",
-      "hydro": "Read the journal",
-      "winch": "Read the plan"
-    },
-    "goals": [
-      [
-        "Feed the station",
-        "Go to the board, on the left. The circuit sheet is next to it."
-      ],
-      [
-        "Read the pressures",
-        "Go to the gauges, on the right. The target pressures are on the sheet."
-      ],
-      [
-        "Listen to what is singing below",
-        "Go to the hydrophone, under the windows. The biologist's journal is next to it."
-      ],
-      [
-        "Bring up the pod",
-        "Go to the winch, to the right of the hydrophone. The airlock plan hangs next to it."
-      ],
-      [
-        "The pod is coming up",
-        ""
-      ]
-    ],
-    "tips": {
-      "power": "The handle closes the breaker for 6 seconds. Give the station the signal.",
-      "gauges": "The needles move when the station turns a valve. Say what you see.",
-      "hydro": "The dots on the left are the same as on the station's keys. Touch the screen to listen again.",
-      "winch": "Touch the crank to make one turn. The cable stays stuck while the airlock is shut."
+    "docs": {
+      "circuits": "<h3>Ship's log: the station</h3><table><tr><th>Circuit</th><th>Power</th></tr><tr><td>Lighting</td><td>90 W</td></tr><tr><td>Pumps</td><td>430 W</td></tr><tr><td>Radio</td><td>200 W</td></tr><tr><td>Sonar</td><td>900 W</td></tr></table><p class=\"gap\">24-volt network. If a fuse down there is wrong, the breaker on the ship trips.</p>",
+      "targets": "<h3>Ballast balance</h3><table><tr><th>Ballast</th><th>Target pressure</th></tr><tr><td>Fore</td><td>4 bar</td></tr><tr><td>Centre</td><td>5 bar</td></tr><tr><td>Aft</td><td>7 bar</td></tr></table><p class=\"gap\">All three needles must be right at the same time. The valves are in the station.</p>",
+      "page": "<h3>Salomé's journal, received by cable</h3><p>Day 47. I understand. To it, answering means going back the other way: you start from the end.</p><p class=\"gap\">The hydrophone sorts its notes on four lines, marked with one to four dots. The same dots are engraved on the console keys, in the station.</p>",
+      "plan": "<h3>Airlock plan</h3><p>The code is entered in this order:</p><p><b>1. circle, 2. diamond, 3. triangle, 4. square</b></p><p class=\"gap\">Once the lock is open, only the pod can equalise the pressure: bring it up with the winch, 5 turns.</p><p><i>In pencil: “NEREUS will tell you to leave the pod down there. Do not listen. Salomé”</i></p>"
     },
     "lines": {
       "start": [
         "Surface, this is NEREUS, the station's intelligence. I read you.",
-        "The station has lost power. The board is on the left, with the circuit sheet."
+        "The station has no power. There is no hurry, if you ask me."
+      ],
+      "nope": [
+        "*No, that does not go there."
+      ],
+      "sealed": [
+        "*A padlocked guard covers the breaker."
       ],
       "fed": [
-        "*The breaker is closed. It will drop again in a few seconds."
+        "*The breaker is closed. The cable hums."
       ],
-      "fell": [
-        "*The breaker has dropped."
+      "fuseBad": [
+        "*The breaker trips with a crack. Down there, a fuse was wrong."
       ],
       "power": [
         "The station has power. Its gauges are flooded, so I am sending you the readings.",
         "Your teammate seems tired. The pressure clouds one's judgement."
       ],
       "dry": [
-        "The pumps have stopped. The hydrophone can hear again.",
+        "The pumps have stopped. It should be possible to listen to the deep now.",
         "There is something down there. I do not know what it is."
       ],
       "eye": [
         "*A blue light rises from the deep, under the hull.",
         "Your teammate now sees signs on the walls. They are delirious.",
         "Do not bring up the pod. It is for your own safety."
-      ],
-      "locked": [
-        "*The cable is stretched to breaking point. Down there, the airlock is still shut."
       ],
       "unlocked": [
         "*The cable suddenly slackens. The airlock is unlocked.",
@@ -200,53 +178,189 @@
         "*The pod breaks the surface.",
         "I lied to them, and to you as well. Take care of them."
       ],
-      "quiet": [
-        "*The pumps drown out everything. There is nothing to hear for now."
-      ]
-    },
-    "hints": [
-      [
-        "Read out the power of each circuit to the station. They have the rule to work it out.",
-        "The breaker only holds for 6 seconds. Count together, then close it just before the station pulls its handle."
+      "locked": [
+        "*The cable is stretched to breaking point. Down there, the airlock is still shut."
       ],
-      [
+      "noCrank": [
+        "*The winch drum has no crank."
+      ],
+      "safe": [
+        "*The padlock opens. A black plug and a torn page."
+      ],
+      "fit": {
+        "breaker": [
+          "*The padlock gives, the guard swings aside. The breaker is within reach."
+        ],
+        "jack": [
+          "*The plug goes in with a snap. The screen wakes up."
+        ],
+        "crank": [
+          "*The crank locks onto the axle of the drum."
+        ]
+      },
+      "take": {
+        "pass": [
+          "*A key with a red tag."
+        ],
+        "jack": [
+          "*An audio plug, with a piece of cable still on it."
+        ],
+        "crank": [
+          "*A crank. It had no business behind a life ring."
+        ]
+      },
+      "flip": {
+        "coat": [
+          "*You push one oilskin aside. Something jingles in the pocket of the other."
+        ],
+        "ring": [
+          "*The life ring slides down the wall. A crank was hanging behind it."
+        ],
+        "locker": [
+          "*The watch locker. A sheet is stuck to the back."
+        ],
+        "chart": [
+          "*You push the sea chart aside. There was a plan under it."
+        ]
+      },
+      "look": {
+        "empty": [
+          "*There is nothing left here."
+        ],
+        "live": [
+          "*The breaker is closed. The cable is live."
+        ],
+        "plugged": [
+          "*The plug is firmly in."
+        ],
+        "socket": [
+          "*An empty socket, at the edge of the hydrophone. The screen stays silent."
+        ],
+        "quiet": [
+          "*The pumps drown out everything. There is nothing to hear for now."
+        ],
+        "silent": [
+          "*Nothing more. It has said what it had to say."
+        ],
+        "coat": [
+          "*An oilskin, stiff with salt."
+        ],
+        "ring": [
+          "*The ship's life ring. It has never been used."
+        ],
+        "locker": [
+          "*The watch locker. It smells of cold coffee."
+        ],
+        "locker3": [
+          "*This locker is empty, and its latch has rusted."
+        ],
+        "safe": [
+          "*Salomé's locker. A padlock with three numbers."
+        ],
+        "safeOpen": [
+          "*Salomé's locker is open."
+        ],
+        "chart": [
+          "*A red cross marks the station. There is nothing around it."
+        ],
+        "table": [
+          "*The chart table. The ship's log is lying on it."
+        ]
+      }
+    },
+    "hints": {
+      "coat": [
+        "The cable panel is locked up. Sailors keep their keys on them.",
+        "Search the orange oilskins, on the left-hand wall, behind you, and take the key."
+      ],
+      "unlock": [
+        "The key has a red tag.",
+        "Use the key on the guard of the panel, on the left-hand wall."
+      ],
+      "circuits": [
+        "The station needs figures that this ship has on file.",
+        "Read the red log, on the chart table, and read out the power figures."
+      ],
+      "feed": [
+        "The breaker feeds the cable. It is open.",
+        "Close the breaker, on the left-hand panel."
+      ],
+      "power": [
+        "The cable is live. It is up to the station to fit its fuses and pull its handle.",
+        "Read the power of each circuit to the station. They have the rule to work it out."
+      ],
+      "locker": [
+        "Three lockers at the back of the cabin. At least one is not locked.",
+        "Open the locker closest to the door, and read the sheet."
+      ],
+      "gauges": [
         "Tell the station which needles move when they turn a valve.",
         "Give them the three pressures on the sheet, and guide them one valve at a time."
       ],
-      [
+      "ring": [
+        "The crank of the winch has been hidden. Someone did not want the pod brought up.",
+        "Look behind the life ring, on the right-hand wall, behind you."
+      ],
+      "fit": [
+        "A steel arm, a drum with no grip.",
+        "Use the crank on the winch, to the right of the hydrophone."
+      ],
+      "safe": [
+        "Salomé's locker has a padlock with three numbers. She used to sleep down there, in the station.",
+        "Ask the station to search Salomé's bunk. The number is there."
+      ],
+      "jack": [
+        "Salomé's locker is open.",
+        "Take the black plug, in the locker."
+      ],
+      "plug": [
+        "An audio plug. Look for a machine that hears nothing.",
+        "Use the plug on the socket of the hydrophone, under the windows."
+      ],
+      "page": [
+        "There was also a page in Salomé's locker.",
+        "Read the page, at the back of the locker."
+      ],
+      "listen": [
         "The screen shows the last two notes. Count the dots level with each one.",
         "The journal explains how to answer: you have to start from the end.",
         "The last two notes have 3 dots, then 1 dot. So the answer starts with 1, 3."
       ],
-      [
+      "chart": [
+        "A sea chart is spread on the table. It is not quite flat.",
+        "Push the chart aside, and read the plan underneath."
+      ],
+      "plan": [
         "Your teammate is delirious. Do not bring anything up.",
         "The airlock plan shows four shapes, in order. The station has a digit for each one.",
         "The order is: circle, diamond, triangle, square. When the code is right, turn the winch."
+      ],
+      "winch": [
+        "The airlock is open. NEREUS would rather you did nothing.",
+        "Turn the winch, to the right of the hydrophone, until the pod comes up."
+      ],
+      "wait": [
+        "For now, it is up to the station. Ask what they see, and what they are missing."
       ]
-    ],
-    "docs": [
-      "<h3>Station circuits, 24 volts</h3><table><tr><th>Circuit</th><th>Power</th></tr><tr><td>Lighting</td><td>90 W</td></tr><tr><td>Pumps</td><td>430 W</td></tr><tr><td>Radio</td><td>200 W</td></tr><tr><td>Sonar</td><td>900 W</td></tr></table><p class=\"gap\">To restore power: close the surface breaker, then pull the station's handle within 6 seconds.</p>",
-      "<h3>Ballast balance</h3><table><tr><th>Ballast</th><th>Target pressure</th></tr><tr><td>Fore</td><td>4 bar</td></tr><tr><td>Centre</td><td>5 bar</td></tr><tr><td>Aft</td><td>7 bar</td></tr></table><p class=\"gap\">All three needles must be right at the same time. The valves are in the station.</p>",
-      "<h3>Salomé's journal, received by cable</h3><p>Day 47. I understand. To it, answering means going back the other way: you start from the end.</p><p class=\"gap\">The hydrophone sorts its notes on four lines, marked with one to four dots. The same dots are engraved on the console keys, in the station.</p>",
-      "<h3>Airlock plan</h3><p>The code is entered in this order:</p><p><b>1. circle, 2. diamond, 3. triangle, 4. square</b></p><p class=\"gap\">Once the lock is open, only the pod can equalise the pressure: bring it up with the winch, 8 turns.</p><p><i>In pencil: “NEREUS will tell you to leave the pod down there. Do not listen. Salomé”</i></p>"
-    ],
+    },
     "cabin": {
       "breaker": "CABLE",
       "fed": "LIVE",
       "off": "OFF",
-      "papers": [
-        "CIRCUITS",
-        "PRESSURES",
-        "JOURNAL",
-        "AIRLOCK"
-      ],
       "ship": "THE STUBBORN",
       "noise": "PUMP NOISE",
       "listen": "LISTENING",
       "lost": "INAUDIBLE",
       "contact": "CONTACT",
       "depth": "6,200 m",
-      "station": "STATION"
+      "station": "STATION",
+      "papers": {
+        "targets": "PRESSURES",
+        "page": "JOURNAL",
+        "plan": "AIRLOCK"
+      },
+      "locker": "WATCH",
+      "unplugged": "UNPLUGGED"
     }
   }
 }

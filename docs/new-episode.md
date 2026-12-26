@@ -7,7 +7,7 @@
 5. Dans `main.js`, dans cet ordre : construire la scène, `mergeStatic()`, `setup()` (postes et clavier), `setupHud()` (textes et repères), puis `launch()`.
 6. Ajoute l'épisode à `episodes/list.js`, son image `card.jpg` (1280 × 720) dans son dossier, et ses textes d'accueil dans `engine/lang/`, sous `home.episodes`. `npm test` refuse un épisode oublié. Écris aussi un parcours complet avec `tests/driver.js`, et ajoute-le à `.github/workflows/ci.yml`.
 
-Afterglow est le modèle à suivre. Undersong est antérieur à `engine/game.js` et gère encore sa partie lui-même.
+Afterglow est le modèle à suivre.
 
 ## Le déroulement d'une partie
 
@@ -57,14 +57,14 @@ La clé vit dans `engine/mind/vault.worker.js`. Le joueur peut la garder sur son
 
 Tain est le modèle à suivre : une seule page `duo.html`, une seule salle construite selon le rôle, et `engine/game.js` qui partage l'état. `move(état, geste, valeur, rôle)` décide qui a le droit de faire quoi, `send()` transmet ce qui ne change pas les règles (la position de l'autre joueur), et la clé `station` ou `surface` des textes remplace les textes communs. Le relais n'a que ces deux noms de rôle : garde-les dans le code, et donne-leur un autre nom dans `roles`.
 
-Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.html` chargent le même `boot.js`, et `rules.js` donne un jeu de solutions par mode. Undersong, plus ancien, ajoute un mode à deux à un jeu solo : `duo.html` et le dossier `duo/`. La page solo n'est pas touchée, et ne peut toujours joindre que son propre site.
+Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.html` chargent le même `boot.js`, et `rules.js` donne un jeu de solutions par mode. Dans Undersong, les deux joueurs n'ont pas la même salle : la station est celle du jeu solo, et le navire a son dossier, `duo/surface/`. La page solo ne peut toujours joindre que son propre site.
 
 1. Choisis qui décide. Un seul des deux joueurs, la station dans Undersong, juge les énigmes et partage l'état avec `session.room.share(état)`. L'autre affiche cet état et n'envoie que des gestes avec `session.room.send({ k: 'geste' })`.
 2. Répartis les informations : chaque énigme doit avoir besoin des deux. Prends d'autres solutions qu'en solo (`SETS` dans `rules.js`), et prouve-les dans un test comme `tests/duo.test.js`.
 3. Copie `duo.html` : `data-mode="duo"`, `data-lang="lang/ duo/lang/"`, un `#lobby` dans l'écran de titre, et l'adresse du relais dans `connect-src`, à la suite de `'self'`.
 4. Dans `boot.js`, `lobby({ episode, roles })` attend que le joueur ait choisi sa place, puis `scope(rôle)` donne à chacun ses propres textes. Charge ensuite la salle de ce rôle, et seulement celle-là.
 5. Dans chaque salle, `play({ begin, pause, state, msg })` prévient du départ, des coupures et des messages. `setupRadio(autre)` ajoute la radio écrite. Donne `away()` à `loop()` pour figer la salle quand l'autre joueur n'est pas là.
-6. Vérifie tout ce qui arrive du réseau avant de t'en servir, comme `duo/shared.js`, et n'en fais jamais du HTML.
+6. Vérifie tout ce qui arrive du réseau avant de t'en servir, avec `valid` dans `rules.js`, et n'en fais jamais du HTML.
 
 `npm start` fait aussi le relais, donc deux onglets suffisent pour essayer. `npm run play:duo` joue la partie entière dans deux navigateurs. Le relais en ligne est décrit dans [server/README.md](../server/README.md).
 

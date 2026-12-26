@@ -3,7 +3,7 @@ import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { V, PI, touch } from '../../engine/core.js';
 import { scene } from '../../engine/render.js';
-import { W } from './state.js';
+import { W } from './world.js';
 import { U } from './materials.js';
 import { L } from './room.js';
 

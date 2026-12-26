@@ -1,0 +1,2 @@
+/* Undersong : le sac passe au-dessus d'une barre de cinq boutons, sur téléphone. */
+@media (max-width:520px){[data-mode=duo] #bag{bottom:124px}[data-mode=duo] #look,[data-mode=duo] #held{bottom:194px}[data-mode=duo] #read{bottom:194px;max-height:42vh}}
