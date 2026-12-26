@@ -132,6 +132,8 @@
     "playDuo": "Play as a pair",
     "source": "Source code on GitHub",
     "license": "MIT license",
+    "measure": "Measure visits",
+    "measureNote": "Which rooms are played, and which puzzle players stop at, sent to the author's own server. No cookie, and nothing you write.",
     "episodes": {
       "01-undersong": {
         "number": "Episode 1",

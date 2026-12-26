@@ -6,9 +6,10 @@ import { $, S, tick, time, later, clearTimers, touch } from './core.js';
 import { scene, comp, lens, resize, loop } from './render.js';
 import { texturesReady } from './build.js';
 import { C, updatePlayer, focus, leave } from './player.js';
-import { hush, goal, say, updateSpots } from './hud.js';
+import { hush, goal, say, updateSpots, hintKey } from './hud.js';
 import { sound } from './sound.js';
 import { t, translate, onLang } from './i18n.js';
+import { track, about, ready as opened } from './measure.js';
 
 const copy = o => JSON.parse(JSON.stringify(o)), root = document.documentElement;
 export const DUO = root.dataset.mode === 'duo';
@@ -24,6 +25,13 @@ function save() {
 }
 export function saved() { try { const d = JSON.parse(sessionStorage.getItem(KEY)); return d && R.valid(d.s) && d.s.stage < R.LAST ? d : null; } catch { return null; } }
 
+// La mesure suit la piste que donnerait le bouton Indice : la dernière d'une visite est l'endroit où le joueur s'est arrêté.
+const seconds = () => Math.round(elapsed() / 1000), lead = () => hintKey().replace('hints.', ''), leads = new Set();
+function follow() {
+  const step = lead(); if (S.stage >= R.LAST || step === 'wait' || leads.has(step)) return;
+  leads.add(step); track('step', { step, elapsed_s: seconds(), hints_used: S.hints });
+}
+
 // Un geste du joueur. on.change reçoit l'état, l'état d'avant, le nom de l'événement et le rôle de celui qui a agi.
 export function act(name, value) {
   if (!S.on || S.stage >= R.LAST) return;
@@ -38,17 +46,19 @@ function judge(name, value, who) {
 function apply(next, ev, who) {
   const prev = game.state; game.state = next; mirror(); const up = next.stage !== prev.stage;
   if (up) { S.hintAt = 0; S.t = time.now; hush(); goal(); }
-  save(); if (ev !== 'hint') on.change(next, prev, ev, who); if (up && next.stage >= R.LAST) finish();
+  save(); if (ev !== 'hint') on.change(next, prev, ev, who); follow(); if (up && next.stage >= R.LAST) finish();
 }
 
 function start(d) {
   S.on = true; S.moved = false; S.hintAt = 0; S.t = -99; S.t0 = Date.now() - (d?.spent || 0); game.state = copy(d?.s || R.fresh()); mirror();
   $('end').hidden = $('title').hidden = true; $('hud').hidden = $('spots').hidden = false; $('fade').style.opacity = 0;
   clearTimers(); hush(); leave(); C.ty = C.y = C.tx = C.x = 0; sound.start(); on.begin(game.state); goal(); if (!S.stage && !d) say('start');
+  leads.clear(); if (game.judge) track(d ? 'game_resume' : 'game_start', d ? { elapsed_s: seconds() } : {}); follow(); // une partie à deux ne compte qu'une fois
 }
 // L'écran de fin arrive après la scène finale, qui dure on.ending secondes.
 function finish() {
   const s = Math.round((net && !game.judge ? spent : elapsed()) / 1000), end = on.ending || 7; S.focus = null; $('back').hidden = true; goal();
+  if (game.judge) track('game_complete', { duration_s: s, hints_used: S.hints });
   later(end - .9, () => { $('fade').style.opacity = 1; });
   later(end, () => {
     $('score').textContent = t('end.score', { min: Math.floor(s / 60), s: String(s % 60).padStart(2, '0'), hints: t('ui.hints', { n: S.hints }) });
@@ -59,7 +69,7 @@ function finish() {
 // À deux : le salon est déjà ouvert (boot.js), on attend que l'autre salle soit prête.
 async function join() {
   net = { ...await import('./net/session.js'), ...await import('./net/radio.js') };
-  game.role = net.session.role; game.judge = game.role === 'station'; net.setupRadio(game.judge ? 'surface' : 'station');
+  game.role = net.session.role; game.judge = game.role === 'station'; about({ role: game.role }); net.setupRadio(game.judge ? 'surface' : 'station');
   const ok = d => d && Number.isInteger(d.g) && R.valid(d.s) && Number.isFinite(d.spent); let first = true, since = 0;
   const fresh = d => { number = ok(d) ? d.g : number; start(ok(d) && d.s.stage < R.LAST ? d : null); };
   const anew = () => { number = Math.floor(Math.random() * 1e9); start(); share(); };
@@ -90,7 +100,8 @@ export async function launch({ id, rules, change, begin, message, ending, step, 
   let ready = false, loaded = 0; const redraw = () => scene.traverse(o => o.redraw?.());
   const status = () => { $('load').textContent = ready ? t(touch ? 'ui.controlsTouch' : 'ui.controlsMouse') : `${t('title.loading')} ${t('ui.loading', { percent: Math.round(loaded * 100) })}`; };
   onLang(() => { status(); redraw(); }); await texturesReady(k => { loaded = k; status(); }); redraw(); resize(); begin(game.state); frame(.016);
-  $('hint').addEventListener('click', () => { if (S.hints > (game.state.hints || 0)) act('hint'); });
+  $('hint').addEventListener('click', () => { if (S.hints > (game.state.hints || 0)) { track('hint', { step: lead(), level: S.hintAt }); act('hint'); } });
+  opened({ touch, ...(DUO ? {} : { load_ms: Math.round(performance.now()) }) }); // à deux, le temps passé au salon fausserait le chargement
   let away = () => false;
   if (DUO) away = await join();
   else {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types hermetic">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rum.mornati.net; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types hermetic">
 <title data-t="home.title">Hermetic</title>
 <meta name="description" data-t="home.description" content="A series of 3D escape rooms you play in the browser, with nothing to install.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,6 +10,7 @@
 <header><select class="lang" data-t-label="ui.language" aria-label="Language"></select><h1>Hermetic</h1><p data-t="home.intro">A series of 3D escape rooms to play in your browser, solo or for two. One sealed room per episode, and nothing to install.</p></header>
 <main id="games">
 </main>
-<footer><a href="https://github.com/mmornati/hermetic" data-t="home.source">Source code on GitHub</a> · <span data-t="home.license">MIT license</span></footer>
+<footer><a href="https://github.com/mmornati/hermetic" data-t="home.source">Source code on GitHub</a> · <span data-t="home.license">MIT license</span>
+<p><label><input type="checkbox" id="measure"> <span data-t="home.measure">Measure visits</span></label><small data-t="home.measureNote">Which rooms are played, and which puzzle players stop at, sent to the author's own server. No cookie, and nothing you write.</small></p></footer>
 <script type="module" src="assets/home.js"></script>
 </body></html>

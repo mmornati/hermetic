@@ -108,7 +108,15 @@ To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/10-und
 - **An AI you can talk to, with your own key.** Optional. NEREUS answers through Anthropic, OpenAI or any compatible API that accepts browser calls. The key stays in a separate worker's memory and goes only to the provider. It can be kept on the device, encrypted with a passkey or a passphrase. The code still judges the puzzles.
 - **Two players through a tiny relay.** It pairs two browsers and remembers the last state, so a player can reload and carry on. It runs on Cloudflare for the site and on Node locally, and knows nothing about the puzzles. See [`server/`](server/README.md).
 - **No build step.** Plain ES modules, with three.js and the fonts in the repo.
-- **Nothing from elsewhere.** The page only talks to its own site (plus the relay, for two players), and a strict content security policy enforces it.
+- **Nothing from elsewhere.** The page only talks to its own site, the [measure of visits](#measure-of-visits), and the relay for two players. A strict content security policy enforces it.
+
+## Measure of visits
+
+To know which rooms are played and where players get stuck, the site uses [OpenObserve](https://openobserve.ai) RUM on the author's own server, `rum.mornati.net`.
+
+- **What is sent:** pages opened, errors (type and position in the code, not the message), and a few named steps: room opened or failed to open, game started, resumed or finished, puzzle reached, hint asked, image quality lowered, language changed. They carry names and numbers only: episode, solo or duo, role, language, time, hints.
+- **What is not:** anything you write to the AI or on the radio, your API key, the room code, your clicks, your screen. No cookie and no lasting visitor id.
+- **Your choice:** a box at the bottom of the home page switches it off. It never starts for robots, or when the browser sends Do Not Track or Global Privacy Control. A local copy or a fork measures nothing.
 
 ## Run it
 

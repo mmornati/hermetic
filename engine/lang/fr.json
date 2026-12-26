@@ -132,6 +132,8 @@
     "playDuo": "Jouer à deux",
     "source": "Code source sur GitHub",
     "license": "Licence MIT",
+    "measure": "Mesurer les visites",
+    "measureNote": "Quelles salles sont jouées, et à quelle énigme on s'arrête, envoyé au serveur de l'auteur. Aucun cookie, et rien de ce que tu écris.",
     "episodes": {
       "01-undersong": {
         "number": "Épisode 1",

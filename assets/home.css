@@ -12,3 +12,4 @@ main img{width:100%;height:auto;display:block}h2{font-size:clamp(44px,7vw,84px);
 .two{background:#08262b;color:#d9f4ec;outline:1px solid #2c5a5e;outline-offset:-1px}.two:hover{background:#0f3a40}.modes{display:flex;flex-wrap:wrap;gap:10px}
 select.lang{position:absolute;top:16px;right:16px;font:600 16px Saira,system-ui,sans-serif;color:#d9f4ec;background:#08262bdd;border:1px solid #2c5a5e;border-radius:4px;min-height:44px;padding:8px 12px}select.lang:focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
 footer{padding:0 clamp(20px,5vw,72px) 40px}
+footer p{margin:18px 0 0}footer label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}footer input{width:22px;height:22px;accent-color:#ff6a4d}footer input:focus-visible{outline:3px solid #ff6a4d;outline-offset:3px}footer small{display:block;max-width:44em;font-size:15px;opacity:.85}
