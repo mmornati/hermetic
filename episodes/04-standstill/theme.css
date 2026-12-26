@@ -5,5 +5,7 @@ button:hover{background:#2c3854}.go:hover{background:#ffb56e}#spots .now{backgro
 #time label{flex:1;text-align:center;font-size:14px;line-height:1.3}#time span{display:block;font-weight:600}
 #time button{min-width:48px;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}
 #t-at{width:100%;height:26px;margin:0;display:block;accent-color:var(--coral);cursor:pointer;touch-action:none}#t-at:focus-visible{outline:2px solid var(--coral);outline-offset:-1px;border-radius:4px}
-#talk{bottom:142px}
-@media (orientation:portrait){#read{bottom:142px;max-height:34vh}}
+#talk{bottom:142px}#bag{bottom:140px}#look,#held{bottom:210px}
+#say.on{background:radial-gradient(closest-side,color-mix(in srgb,var(--deep) 62%,transparent),transparent)}
+@media (orientation:portrait){#read{bottom:142px;max-height:40vh}}
+@media (max-width:520px){#bar{flex-wrap:nowrap;gap:6px;padding:0 6px}#bar button{padding:0 10px}}

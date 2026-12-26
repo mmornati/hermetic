@@ -48,7 +48,7 @@ For two, in English and French. The mirror never shows your reflection: it shows
 
 > One minute to midnight. The clock has stopped, and everything else with it: the rain, the lightning, a pigeon. Only you can push time.
 
-Solo, in English and French. You push time forward and back, and the whole tower follows: every gear, raindrop and shard of glass is a pure function of the moment you choose.
+Solo, in English and French, and to be searched like Vacancy. You push time forward and back, and the whole tower follows: every gear, raindrop and shard of glass is a pure function of the moment you choose. Some things can only be found at the right moment, and what you hold in your hand no longer obeys the clock.
 
 ## Episode 5: Sleeper
 

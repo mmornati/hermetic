@@ -36,7 +36,7 @@ En solo, et à fouiller comme Vacancy. Tu orientes la serre pour amener le solei
 
 > Minuit moins une. L'horloge s'est arrêtée, et tout le reste avec elle : la pluie, la foudre, un pigeon. Toi seul peux pousser le temps.
 
-En solo. Tu pousses le temps dans les deux sens, et toute la tour suit : les roues, la pluie, les éclats de verre.
+En solo, et à fouiller comme Vacancy. Tu pousses le temps dans les deux sens, et toute la tour suit : les roues, la pluie, les éclats de verre. Certaines choses ne se trouvent qu'au bon moment, et ce que tu tiens en main n'obéit plus à l'horloge.
 
 ## Épisode 5 : Sleeper
 

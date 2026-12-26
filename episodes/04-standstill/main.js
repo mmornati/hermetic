@@ -3,17 +3,20 @@ import * as T from 'three';
 import { S, V, PI, clamp, damp, later, touch } from '../../engine/core.js';
 import { scene, environment, grade } from '../../engine/render.js';
 import { mergeStatic, mesh, cyl } from '../../engine/build.js';
-import { C, setup, leave, focus } from '../../engine/player.js';
-import { setupHud, say, hush } from '../../engine/hud.js';
+import { C, setup, leave } from '../../engine/player.js';
+import { setupHud, say, hush, shut } from '../../engine/hud.js';
+import { setupSearch, updateSearch, resetSearch, showBag } from '../../engine/search.js';
 import { setupMind } from '../../engine/mind/index.js';
 import { sound } from '../../engine/sound.js';
+import { t } from '../../engine/i18n.js';
 import { launch, act, game } from '../../engine/game.js';
 import * as rules from './rules.js';
 import mind from './mind.js';
 import { M, U, FACE, HALF, TOP } from './materials.js';
 import { updateStorm, boltTube } from './storm.js';
 import { wheels, hands, bell, clapper, pendulum, weights, jack, lantern, door, updateTower } from './tower.js';
-import { ST, papers, key, lock, lid, marked, lever, links, show, updateStations } from './stations.js';
+import { ST, key, lock, lid, marked, lever, links, note, show, updateStations } from './stations.js';
+import * as P from './props.js';
 import { setupClock, showClock } from './clock.js';
 
 const HOME = V(-.1, 1.6, 1.45), COLD = new T.Color(0xbfd2ff), DAWN = new T.Color(0xffc890);
@@ -29,40 +32,32 @@ const shafts = Array.from({ length: touch ? 4 : 7 }, (_, i) => { const from = V(
 // À minuit, la foudre descend : le long du câble, puis dans la terre.
 const down = [boltTube(V(HALF - .28, TOP, .75), V(HALF - .28, .02, .75), 9, .02, false, .035), boltTube(V(HALF - .22, TOP, .7), V(HALF - .3, .02, .8), 23, .014, false, .05)];
 
-mergeStatic(M, [...wheels.map(w => w[0].parent).filter(p => p !== scene), ...hands, bell, clapper, pendulum, ...weights, jack, lantern, door, key, ...lock, lid, ...marked, lever, ...links]);
+mergeStatic(M, [...wheels.map(w => w[0].parent).filter(p => p !== scene), ...hands, bell, clapper, pendulum, ...weights, jack, lantern, door, key, ...lock, lid, ...marked, lever, ...links, ...P.moving]);
 setup({
-  home: HOME, stations: ST,
-  onKey(st, k) { const i = k - 1; if (st === 'key' && k === 'l') act('grab'); else if (st === 'sky' && /^[1-3]$/.test(k)) act('sign', i); else if (st === 'gears' && k === 'l') act('engage'); else if (st === 'gears' && /^[1-3]$/.test(k)) act('hold', i); else if (st === 'wires' && /^[1-3]$/.test(k)) act('wire', i); }
+  home: HOME, stations: { ...ST, ...P.station },
+  onKey(st, k) { const i = k - 1, one = /^[1-3]$/.test(k); if (st === 'key' && k === 'l') act('take', 'key'); else if (st === 'sky' && one) act('sign', i); else if (st === 'gears' && k === 'l') act('engage'); else if (st === 'gears' && one) act('hold', i); else if (st === 'wires' && one) act('wire', i); }
 });
-setupHud({ papers, spots: [['key', V(-1.45, 2.35, -1.75)], ['sky', V(.1, 1.3, FACE.z + .5)], ['gears', V(-HALF + .3, 2.5, .55)], ['wires', V(HALF - .3, 2.75, .75)]] });
+setupHud({ quest: { hint: () => rules.lead(game.state), docs: () => game.state.docs } }); setupSearch({ items: P.items, once: true });
 setupMind(mind); setupClock();
 
-// Une étape finie : retour au centre, tourné vers la suivante. Si le joueur est déjà parti ailleurs, on le laisse.
-const turnTo = (from, st) => { if (S.focus !== from) return; leave(); const p = ST[st].at, y = Math.atan2(HOME.x - p.x, HOME.z - p.z); C.ty += Math.atan2(Math.sin(y - C.ty), Math.cos(y - C.ty)); C.tx = 0; };
+const SOUND = { take: () => sound.chime(2), high: () => sound.step(), gone: () => sound.step(), nope: () => sound.click(), bob: () => sound.step(), niche: () => { sound.click(); later(.2, () => sound.wood(1)); }, drawer: () => { sound.click(); later(.3, () => sound.wood(0)); }, oiled: () => { sound.drop(); later(.5, () => sound.grind()); later(1.1, () => sound.chime(1)); }, lever: () => sound.clunk(), barred: () => { sound.clunk(); later(.3, () => sound.chime(1)); }, chest: () => { sound.clunk(); later(.6, () => sound.shine()); }, hold: () => sound.click(), free: () => sound.click(), slip: () => sound.grind(), engage: () => { sound.clunk(); sound.servo(); }, still: () => sound.step(), noBar: () => sound.step(), shutter: () => sound.step(), spark: () => sound.zap(), loose: () => sound.clunk(), wire: () => sound.clunk(), unwire: () => sound.clunk(), wired: () => { sound.clunk(); sound.shine(); }, refuse: () => { sound.grind(); sound.low(); } };
 let warned = false;
 function change(s, prev, ev) {
-  show(s); showClock(); W.talk = 1;
-  if (ev === 'loose') { hush(); say('loose'); sound.clunk(); }
-  if (ev === 'hold' || ev === 'free') { sound.click(); hush(); say(ev); }
-  if (ev === 'beat' || ev === 'loose') { W.talk = 0; if (S.stage < 4) sound.tick(s.t % 2); const [a, b] = [Math.min(prev.t, s.t), Math.max(prev.t, s.t)]; if (rules.BOLTS.some(([at]) => at >= a && at <= b && at !== prev.t)) sound.crack(); if (!warned && s.t >= 28 && s.stage < 3) { warned = true; hush(); say('near'); } }
-  if (ev === 'high' || ev === 'gone') { sound.step(); hush(); say(ev); }
-  if (ev === 'key') { sound.chime(3); sound.click(); say('key'); later(1.2, () => turnTo('key', 'sky')); }
-  if (ev === 'sign') { const i = s.lock.findIndex((v, i) => v !== prev.lock[i]); lock[i].kick = 1; sound.click(); }
-  if (ev === 'unlock') { lock.forEach(g => { g.kick = 1; }); sound.clunk(); later(.6, () => sound.shine()); say('unlock'); later(2.2, () => turnTo('sky', 'gears')); }
-  if (ev === 'slip') { lever.rotation.x = .5; sound.grind(); hush(); say('slip'); }
-  if (ev === 'engage') { sound.clunk(); sound.servo(); say('engage'); later(2, () => turnTo('gears', 'wires')); }
-  if (ev === 'shutter' || ev === 'spark') { sound[ev === 'spark' ? 'zap' : 'step'](); if (ev === 'spark') current.kick = 1; hush(); say(ev); }
-  if (ev === 'wire' || ev === 'unwire') sound.clunk(); if (ev === 'wired') { sound.clunk(); sound.shine(); hush(); say('wired'); }
-  if (ev === 'refuse') { sound.grind(); sound.low(); hush(); say('refuse'); }
-  if (ev === 'midnight') { hush(); say('midnight'); leave(); C.tp.set(-.35, 1.6, 1.9); C.ty = innerWidth < innerHeight ? -1.05 : -.5; C.tx = .12; W.free = 1; W.toll = 1.1; W.rung = 0; }
+  const [k] = ev.split('.'); show(s); P.showProps(s); showClock(); if (JSON.stringify(s.bag) !== JSON.stringify(prev.bag)) showBag(); if (k === 'read' || k === 'reread') return; SOUND[k]?.();
+  if (k !== 'beat' && k !== 'loose') W.talk = 1;
+  if (ev === 'beat' || ev === 'loose') { if (S.stage < rules.LAST) sound.tick(s.t % 2); const [a, b] = [Math.min(prev.t, s.t), Math.max(prev.t, s.t)]; if (rules.BOLTS.some(([at]) => at >= a && at <= b && at !== prev.t)) sound.crack(); if (!warned && s.t >= 28 && !s.geared) { warned = true; hush(); say('near'); } }
+  if (ev === 'sign' || ev === 'chest') { const i = s.lock.findIndex((v, i) => v !== prev.lock[i]); lock[i].kick = 1; sound.click(); }
+  if (ev === 'slip') lever.rotation.x = .5; if (ev === 'spark') current.kick = 1;
+  if (Array.isArray(t('lines.' + ev))) { hush(); say(ev); }
+  if (ev === 'midnight') { shut(); resetSearch(); leave(); C.tp.set(-.35, 1.6, 1.9); C.ty = innerWidth < innerHeight ? -1.05 : -.5; C.tx = .12; W.free = 1; W.toll = 1.1; W.rung = 0; }
 }
-function begin(s) { Object.assign(W, { t: s.t, free: 0, toll: 0, rung: 0, out: 0 }); warned = false; U.dawn.value = 0; show(s, true); showClock(); }
+function begin(s) { Object.assign(W, { t: s.t, free: 0, toll: 0, rung: 0, out: 0 }); warned = false; U.dawn.value = 0; show(s, true); P.showProps(s, true); showClock(); resetSearch(); }
 
 function step(d, now) {
   const s = game.state, was = W.t; let to = s.t;
   if (W.free) { W.free += d; W.t += d * (W.free < 2 ? 1 : 2); to = W.t; } else { const gap = to - W.t, v = Math.sign(gap) * Math.min(11, Math.abs(gap) * 7 + .25); W.t = Math.abs(gap) < Math.abs(v * d) ? to : W.t + v * d; }
   W.run = damp(W.run, d ? (W.t - was) / d : 0, 9, d); U.run.value = W.run; U.T.value = W.t; if (W.t !== was) sky.shadow.needsUpdate = true;
-  updateStorm(W.t); W.talk = damp(W.talk, document.getElementById('say').classList.contains('on') && document.querySelector('#say b') ? 1 : .12, 3, d); updateTower(W.t, now, W.talk); updateStations(d, W.t, s);
+  updateStorm(W.t); W.talk = damp(W.talk, document.getElementById('say').classList.contains('on') && document.querySelector('#say b') ? 1 : .12, 3, d); updateTower(W.t, now, W.talk); updateStations(d, W.t, s); P.stepProps(d, s); updateSearch(d);
   // le Jacquemart suit le joueur des yeux ; à minuit, il frappe
   const a = Math.atan2(C.p.x - jack.position.x, C.p.z - jack.position.z) - jack.rotation.y; jack.head.rotation.y = damp(jack.head.rotation.y, clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.1, 1.1), 2, d);
   let hit = 0; if (W.free) {
@@ -76,4 +71,4 @@ function step(d, now) {
   const f = U.flash.value, day = U.dawn.value; sky.intensity = 2.4 + f * 8 + day * 5; sky.color.copy(COLD).lerp(DAWN, day); fill.intensity = 1.5 + f * 1.1 + day * 1.4; scene.environmentIntensity = .85 + f * .7 + day * .5; shafts.forEach(m => { m.material.uniforms.k.value = .022 + f * .13 + day * .07; }); lantern.lamp.intensity = 15 * (1 - day * .5);
 }
 sky.shadow.autoUpdate = false; sky.shadow.needsUpdate = true;
-await launch({ id: 'standstill', rules, change, begin, ending: 16, step, test: { W, focus }, savings: [() => { sky.shadow.mapSize.setScalar(1024); sky.shadow.map?.dispose(); sky.shadow.map = null; sky.shadow.needsUpdate = true; }, () => shafts.forEach(m => { m.visible = false; })] });
+await launch({ id: 'standstill', rules, change, begin, ending: 16, step, test: { W, act, toFind: { key, time: note, ...P.toFind } }, savings: [() => { sky.shadow.mapSize.setScalar(1024); sky.shadow.map?.dispose(); sky.shadow.map = null; sky.shadow.needsUpdate = true; }, () => shafts.forEach(m => { m.visible = false; })] });

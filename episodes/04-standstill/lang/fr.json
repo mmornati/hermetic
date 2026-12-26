@@ -22,77 +22,95 @@
     "back": "Reculer d'un battement",
     "on": "Avancer d'un battement"
   },
-  "spots": {
-    "key": "Clé",
-    "sky": "Coffre",
-    "gears": "Roues",
-    "wires": "Raccords"
-  },
-  "read": {
-    "key": "Lire la note",
-    "sky": "Lire l'étiquette",
-    "gears": "Lire la notice",
-    "wires": "Lire la lettre"
+  "ai": "JACQUEMART",
+  "items": {
+    "key": {
+      "name": "Clé de laiton",
+      "text": "Cueillie en plein vol. Son étiquette dit « tiroir »."
+    },
+    "oil": {
+      "name": "Burette",
+      "text": "De l'huile d'horloger, très fine. Il en reste assez pour une vieille articulation."
+    },
+    "wedge": {
+      "name": "Cale",
+      "text": "De l'os poli, taillé à la forme d'un creux entre deux dents. Un point rouge sur le côté."
+    },
+    "handle": {
+      "name": "Poignée rouge",
+      "text": "Une tige d'acier et une boule rouge. Le pied est carré."
+    },
+    "bar": {
+      "name": "Barrette de cuivre",
+      "text": "Une lame de cuivre avec un bouton rouge, percée en bas. Elle pivotait sur quelque chose."
+    }
   },
   "room": {
-    "papers": [
-      "LE TEMPS",
-      "COFFRE",
-      "ROUES",
-      "LETTRE"
-    ],
+    "papers": {
+      "time": "LE TEMPS",
+      "bolts": "COFFRE",
+      "wheels": "ROUES",
+      "letter": "LETTRE"
+    },
     "engage": "Embrayer",
     "sky": "Vers le ciel",
     "earth": "Vers la terre"
   },
-  "ai": "JACQUEMART",
-  "goals": [
-    [
-      "Attraper la clé",
-      "Elle est tombée de la poutre, devant toi à gauche. Pousse le temps jusqu'au bon instant."
-    ],
-    [
-      "Ouvrir le coffre",
-      "Trois éclairs, trois girouettes. L'étiquette dit lesquels. Le coffre est sous le cadran."
-    ],
-    [
-      "Embrayer les trois roues",
-      "Elles sont à gauche. Mets les trois repères rouges en place au même battement, avec la cale."
-    ],
-    [
-      "Préparer la tour pour minuit",
-      "Relie les trois raccords, à droite, pour qu'ils tiennent tous à minuit. Puis pousse le temps jusque-là."
-    ],
-    [
-      "Minuit",
-      ""
-    ]
-  ],
-  "tips": {
-    "key": "Fais glisser le curseur du temps, puis touche la clé quand elle est à ta portée.",
-    "sky": "Touche un disque pour changer de girouette. Les points donnent le numéro du disque.",
-    "gears": "Touche une roue pour la caler, encore pour la libérer. Le levier rouge embraye.",
-    "wires": "Touche un raccord quand son volet est ouvert. Touche-le encore pour le défaire."
-  },
   "lines": {
     "start": [
       "*La pluie est arrêtée en l'air. Un éclair aussi.",
-      "Ne touche pas au temps, veux-tu ? Je suis le Jacquemart. J'ai eu assez de mal à l'arrêter."
+      "Ne touche à rien, veux-tu ? Je suis le Jacquemart. J'ai eu assez de mal à arrêter le temps."
     ],
     "high": [
-      "*La clé est encore accrochée à la poutre, bien trop haut."
+      "*La clé pend encore à son clou, bien trop haut."
     ],
     "gone": [
-      "*La clé est déjà passée à travers la grille. Il aurait fallu la prendre avant."
+      "*La clé est déjà passée. Ta main se referme sur rien."
     ],
-    "key": [
-      "*Tu cueilles la clé en plein vol. Dans ta main, elle reste.",
-      "Bien attrapé. Elle ouvrait le coffre d'Agathe, avant qu'elle n'y ajoute des disques.",
-      "*Le ciel, derrière le cadran, a l'air d'attendre qu'on le regarde."
+    "take": {
+      "key": [
+        "*Tu cueilles la clé en plein vol. Dans ta main, elle reste.",
+        "Bien attrapé. J'aurais préféré que tu la rates."
+      ],
+      "oil": [
+        "*La burette est froide, et presque pleine."
+      ],
+      "wedge": [
+        "*Une cale en os, toute petite. Il n'y en a qu'une."
+      ],
+      "handle": [
+        "*La poignée glisse hors des doigts de bronze.",
+        "Prends-la. Je la serrais pour que personne ne s'en serve."
+      ],
+      "bar": [
+        "*Une barrette de cuivre. Le bouton rouge te dit quelque chose."
+      ]
+    },
+    "drawer": [
+      "*La serrure tourne. Le tiroir sent l'huile et le vieux papier."
     ],
-    "unlock": [
-      "*Le coffre s'ouvre. Dedans, de la graisse, un chiffon, et la notice des trois roues du mur de gauche.",
-      "Les roues, à présent ? Tu sais qu'elles remettront l'horloge en marche."
+    "oiled": [
+      "*Une goutte sur chaque jointure. Les doigts de bronze s'ouvrent, un par un.",
+      "Oh. Trente ans que je n'avais pas senti cette main."
+    ],
+    "lever": [
+      "*La poignée s'emboîte sur le carré. Le levier est entier."
+    ],
+    "barred": [
+      "*La barrette retrouve son axe. Le deuxième raccord peut de nouveau se fermer."
+    ],
+    "nope": [
+      "*Non, ça ne va pas ensemble."
+    ],
+    "bob": [
+      "*La lentille du balancier est juste devant. Ta main ne passe pas."
+    ],
+    "niche": [
+      "*Le balancier est de l'autre côté. Le volet s'ouvre sur un creux garni de feutre."
+    ],
+    "chest": [
+      "*Les trois disques s'arrêtent ensemble, et le couvercle se lève.",
+      "Agathe disait que le ciel avait une mémoire. Je n'ai jamais osé regarder."
     ],
     "hold": [
       "*Tu glisses la cale entre les dents. À partir de ce battement, cette roue ne bouge plus."
@@ -101,7 +119,7 @@
       "*Tu retires la cale. La roue suit de nouveau le temps."
     ],
     "slip": [
-      "*Ça grince. Les repères ne sont pas tous en place à ce battement."
+      "*Ça grince. Quelque chose n'est pas en place à ce battement."
     ],
     "engage": [
       "*Les trois roues se prennent, et quelque chose se met à battre dans le mur de droite.",
@@ -110,6 +128,12 @@
     ],
     "near": [
       "Pas plus loin, s'il te plaît. Il n'y a rien pour toi après minuit."
+    ],
+    "still": [
+      "*Le volet de fer ne bouge pas, quel que soit le battement. Rien ne l'entraîne."
+    ],
+    "noBar": [
+      "*Il manque la barrette de ce raccord. Il ne reste que l'axe."
     ],
     "shutter": [
       "*Le volet est fermé à ce battement."
@@ -122,7 +146,7 @@
     ],
     "wired": [
       "*Du ciel à la terre, le câble ne fait plus qu'un.",
-      "Alors tu as peut-être raison. Va jusqu'à minuit. Je compterai avec toi."
+      "Alors tu as peut-être raison. Je compterai avec toi."
     ],
     "refuse": [
       "Non. Pas tant que le câble est coupé.",
@@ -132,37 +156,158 @@
       "Un.",
       "*La foudre frappe la tour, et descend le long du câble sans te toucher.",
       "Tu es encore là. Alors je peux finir de sonner."
-    ]
+    ],
+    "look": {
+      "empty": [
+        "*Il n'y a plus rien."
+      ],
+      "nail": [
+        "*Un clou tordu dans la poutre. Quelque chose y a pendu longtemps."
+      ],
+      "grate": [
+        "*Au fond, sous les barreaux, un éclat de laiton. Bien trop loin pour le bras."
+      ],
+      "grateEmpty": [
+        "*Un puits noir, sous une grille scellée. Rien ne brille au fond."
+      ],
+      "chest": [
+        "*Le coffre de l'horlogère. Trois disques, et trois éclairs gravés au-dessus."
+      ],
+      "chestOpen": [
+        "*Le coffre reste ouvert, quel que soit le battement."
+      ],
+      "gear": [
+        "*La roue suit le temps, pas ta main. Il faudrait la retenir."
+      ],
+      "geared": [
+        "*Les roues sont prises. Elles ne se lâcheront plus."
+      ],
+      "stub": [
+        "*Un pied de levier, carré, sans rien dessus. On ne peut pas le tirer à la main."
+      ],
+      "drawer": [
+        "*Le tiroir de l'établi. Fermé à clé."
+      ],
+      "drawerOpen": [
+        "*Du feutre rouge, une odeur d'huile."
+      ],
+      "dust": [
+        "*Un rectangle propre au milieu de la poussière. Une liasse de papiers était posée là, il n'y a pas longtemps."
+      ],
+      "flying": [
+        "*Des feuilles arrêtées en plein vol. L'une d'elles porte trois éclairs, mais elle est pliée par le vent. Impossible de la lire comme ça."
+      ],
+      "tools": [
+        "*Un étau, des limes, deux roues qui attendent leur horloge."
+      ],
+      "bob": [
+        "*La lentille du balancier passe juste devant un petit volet. Elle le cache tout entier."
+      ],
+      "pendulum": [
+        "*Le balancier. Un battement à gauche, un battement à droite, depuis trois siècles."
+      ],
+      "jack": [
+        "Je frappe les heures, c'est tout. Regarde ailleurs, je te prie.",
+        "*Il cache mal sa main gauche."
+      ],
+      "jackHappy": [
+        "*Le Jacquemart plie et déplie les doigts, sans rien dire."
+      ],
+      "fist": [
+        "*Le poing gauche est fermé sur une boule rouge. Les jointures sont grippées, il ne pourrait pas l'ouvrir s'il le voulait."
+      ],
+      "door": [
+        "*La porte de l'escalier. Le bois est figé dans son cadre, comme le reste. Elle ne s'ouvrira pas avant minuit."
+      ],
+      "counter": [
+        "*Un compteur. Il donne le battement où tu te trouves. Minuit sera le trentième."
+      ],
+      "weights": [
+        "*Les contrepoids descendent quand le temps avance, et remontent quand il recule."
+      ]
+    }
   },
-  "hints": [
-    [
-      "Le curseur, en bas, fait avancer et reculer le temps. Regarde la clé pendant que tu le bouges.",
-      "Recule. La clé est accrochée jusqu'au battement 8, puis elle tombe très vite.",
+  "hints": {
+    "key": [
+      "La grille du plancher et le clou de la poutre sont l'un au-dessus de l'autre. Quelque chose est tombé.",
+      "Recule. La clé pend au clou jusqu'au battement 8, puis elle tombe très vite.",
       "Elle passe à portée de main au battement 9. Arrête-toi là, puis touche la clé."
     ],
-    [
-      "La foudre tombe six fois. Relis l'étiquette : elle parle de la clé, de la vitre, puis du temps qui sépare deux éclairs.",
+    "drawer": [
+      "La clé porte une étiquette. Examine-la dans ton sac.",
+      "L'établi, contre le mur de droite, a un tiroir fermé.",
+      "Prends la clé dans ton sac, « Utiliser », puis touche le tiroir de l'établi."
+    ],
+    "oil": [
+      "Le tiroir de l'établi est ouvert, et il n'est pas vide.",
+      "Prends la burette, et lis la notice posée à côté."
+    ],
+    "jack": [
+      "De l'huile, pour une vieille articulation. Qui, dans cette tour, a des articulations ?",
+      "Le Jacquemart serre quelque chose dans sa main gauche, et cette main est grippée.",
+      "Utilise la burette sur la main gauche du Jacquemart."
+    ],
+    "handle": [
+      "La main du Jacquemart est ouverte maintenant.",
+      "Prends la poignée rouge dans sa main."
+    ],
+    "lever": [
+      "La poignée a un pied carré. Cherche un carré de fer sans rien dessus.",
+      "Utilise la poignée sur le levier cassé, à droite des trois roues."
+    ],
+    "bolts": [
+      "Trois éclairs sont gravés sur le coffre. Agathe notait tout sur ses feuilles, et ses feuilles s'envolent.",
+      "Avant que la vitre ne casse, les feuilles étaient encore posées quelque part. Cherche leur trace dans la poussière.",
+      "Reviens au battement 23 ou avant, puis touche la liasse sur l'établi, à droite."
+    ],
+    "chest": [
+      "La feuille du coffre parle de la clé, de la vitre, puis du temps qui sépare deux éclairs. Et chaque éclair tombe sur une girouette.",
       "La clé tombe après le battement 8. La vitre casse juste après le battement 23.",
       "Les trois bons éclairs tombent aux battements 6, 24 et 15, dans l'ordre des disques.",
       "Dans l'ordre des disques : la lune, le coq, l'étoile."
     ],
-    [
-      "Les trois repères ne sont jamais en place ensemble tout seuls. La cale retient une roue à partir du battement où tu la poses, et tu peux ensuite avancer.",
+    "niche": [
+      "Regarde le mur derrière le balancier, à droite du cadran.",
+      "Il y a un petit volet. Le balancier le cache un battement sur deux.",
+      "Arrête le temps sur un battement impair, ouvre le volet, puis prends la cale."
+    ],
+    "wedge": [
+      "La cale a la forme d'un creux entre deux dents.",
+      "Utilise-la sur l'une des trois roues, au mur de gauche. Tu pourras la déplacer ensuite."
+    ],
+    "gears": [
+      "Les trois repères ne sont jamais en place ensemble tout seuls. La notice du tiroir dit où ils vont. La cale retient une roue à partir du battement où tu la poses, et tu peux ensuite avancer.",
       "Note les battements où chaque roue est en place. Deux d'entre elles ne s'accordent jamais : la cale est pour l'une de ces deux.",
       "La grande est en place aux battements 3, 9, 15, 21 et 27. Les deux autres s'accordent une seule fois.",
       "Cale la grande au battement 15, avance au battement 16, puis touche le levier rouge."
     ],
-    [
+    "bar": [
+      "Le coffre est ouvert. Il contient deux choses.",
+      "Prends la barrette de cuivre, et lis la lettre."
+    ],
+    "link": [
+      "La barrette a un bouton rouge. Où as-tu vu les mêmes ?",
+      "Utilise-la sur le raccord 2, au mur de droite."
+    ],
+    "letter": [
+      "Il reste une lettre dans le coffre.",
+      "Lis-la : elle dit ce qui arrive à minuit, et combien de temps tient chaque raccord."
+    ],
+    "wires": [
       "Pars de la fin. Pour chaque raccord, compte depuis minuit : quand faut-il le poser, au plus tôt, pour qu'il tienne encore ?",
       "Le raccord 1 doit être posé à partir du battement 17, le 2 à partir du 22, le 3 à partir du 25.",
       "Fais défiler ces derniers battements, note quand les volets s'ouvrent, et garde l'ordre : 1, 2, puis 3.",
       "Raccord 1 entre 17 et 18, raccord 2 entre 23 et 24, raccord 3 entre 26 et 27. Puis pousse le temps jusqu'à minuit."
+    ],
+    "midnight": [
+      "Le câble est entier. Il ne reste qu'une chose que le Jacquemart ne voulait pas te laisser faire.",
+      "Pousse le temps jusqu'à minuit."
     ]
-  ],
-  "docs": [
-    "<h3>Mode d'emploi du temps</h3><p>L'horloge bat deux fois par seconde. Le curseur te donne les trente derniers battements avant minuit, dans les deux sens.</p><p>Tout y obéit dans la tour, sauf toi et le Jacquemart.</p><p class=\"gap\">La clé du coffre pendait à un clou, sur la poutre. Elle est tombée. Avant, elle est trop haut. Après, elle est sous la grille. Entre les deux, il y a un battement. <i>Agathe, horlogère</i></p>",
-    "<h3>Le coffre</h3><p>Avant minuit, la foudre tombe six fois sur les toits d'en face. Trois éclairs seulement ouvrent ce coffre.</p><p><b>Premier disque.</b> Le dernier éclair que la clé a vu depuis son clou.</p><p><b>Deuxième disque.</b> Le premier éclair entré sans passer par la vitre.</p><p><b>Troisième disque.</b> Celui qui tombe exactement à mi-chemin entre ces deux-là.</p><p class=\"gap\">Compte les battements. C'est à cela qu'ils servent. <i>A.</i></p>",
-    "<h3>Embrayage des trois roues</h3><p>Le levier ne prend que si les trois repères rouges sont en place <b>au même battement</b>.</p><table><tr><th>Roue</th><th>Repère</th></tr><tr><td>La petite</td><td>en haut</td></tr><tr><td>La grande</td><td>à droite</td></tr><tr><td>La moyenne</td><td>en bas</td></tr></table><p class=\"gap\">Elles ne tournent ni à la même vitesse, ni toutes dans le même sens, et je ne les ai jamais vues d'accord. J'ai donc taillé une cale. Une seule : elle retient une roue à partir du battement où on la pose, jamais avant.</p>",
-    "<h3>À qui sera là à minuit</h3><p>À minuit juste, au battement 30, la foudre frappera la tour. Le câble du paratonnerre est coupé en trois endroits. S'il ne tient pas, c'est la cloche qui tombera.</p><p><b>Commence par la terre.</b> Le raccord 1, puis le 2, puis le 3, chacun à un battement plus tardif que le précédent, et tant que celui d'en dessous tient. Un volet protège chaque raccord.</p><p>L'orage secoue tout, et les raccords se desserrent :</p><table><tr><th>Raccord</th><th>Tient</th></tr><tr><td>1</td><td>13 battements</td></tr><tr><td>2</td><td>8 battements</td></tr><tr><td>3</td><td>5 battements</td></tr></table><p class=\"gap\">Un raccord posé au battement 3 et qui tient 4 battements tient encore au 7, plus au 8. Quand les trois tiennent jusqu'au bout, n'aie pas peur de minuit. <i>Agathe</i></p>"
-  ]
+  },
+  "docs": {
+    "time": "<h3>À qui trouvera la tour arrêtée</h3><p>L'horloge bat deux fois par seconde. D'ici, on peut pousser le temps sur les trente derniers battements avant minuit, dans les deux sens.</p><p>Tout y obéit dans la tour, sauf toi et le Jacquemart. <b>Ce que tu tiens en main n'y obéit plus.</b></p><p class=\"gap\">Ne range jamais rien d'important à un clou. J'y avais mis la clé de mon tiroir. <i>Agathe, horlogère</i></p>",
+    "letter": "<h3>À qui sera là à minuit</h3><p>À minuit juste, au battement 30, la foudre frappera la tour. Le câble du paratonnerre est coupé en trois endroits. S'il ne tient pas, c'est la cloche qui tombera.</p><p><b>Commence par la terre.</b> Le raccord 1, puis le 2, puis le 3, chacun à un battement plus tardif que le précédent, et tant que celui d'en dessous tient. Un volet protège chaque raccord.</p><p>L'orage secoue tout, et les raccords se desserrent :</p><table><tr><th>Raccord</th><th>Tient</th></tr><tr><td>1</td><td>13 battements</td></tr><tr><td>2</td><td>8 battements</td></tr><tr><td>3</td><td>5 battements</td></tr></table><p class=\"gap\">Un raccord posé au battement 3 et qui tient 4 battements tient encore au 7, plus au 8. Quand les trois tiennent jusqu'au bout, n'aie pas peur de minuit. <i>Agathe</i></p>",
+    "bolts": "<h3>Le coffre</h3><p>Avant minuit, la foudre tombe six fois sur les toits d'en face. Trois éclairs seulement ouvrent ce coffre.</p><p><b>Premier disque.</b> Le dernier éclair que la clé a vu depuis son clou.</p><p><b>Deuxième disque.</b> Le premier éclair entré sans passer par la vitre.</p><p><b>Troisième disque.</b> Celui qui tombe exactement à mi-chemin entre ces deux-là.</p><p class=\"gap\">Compte les battements. C'est à cela qu'ils servent. <i>A.</i></p>",
+    "wheels": "<h3>Embrayage des trois roues</h3><p>Le levier ne prend que si les trois repères rouges sont en place <b>au même battement</b>.</p><table><tr><th>Roue</th><th>Repère</th></tr><tr><td>La petite</td><td>en haut</td></tr><tr><td>La grande</td><td>à droite</td></tr><tr><td>La moyenne</td><td>en bas</td></tr></table><p class=\"gap\">Elles ne tournent ni à la même vitesse, ni toutes dans le même sens, et je ne les ai jamais vues d'accord. J'ai donc taillé une cale. Une seule, et je la garde derrière le balancier : elle retient une roue à partir du battement où on la pose, jamais avant.</p>"
+  }
 }
