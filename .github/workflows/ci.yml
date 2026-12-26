@@ -44,6 +44,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: mkdir dist && cp -r index.html assets engine episodes dist/
+      # Le jeton public, en écriture seule, de la mesure des visites (variable du dépôt, pas un secret). Sans lui, rien n'est mesuré.
+      - name: Visit measure
+        env: { RUM_TOKEN: "${{ vars.RUM_TOKEN }}" }
+        run: |
+          [[ "$RUM_TOKEN" =~ ^[A-Za-z0-9_-]*$ ]] || { echo "::error::RUM_TOKEN has unexpected characters"; exit 1; }
+          printf "export const TOKEN = '%s', VERSION = '%s';\n" "$RUM_TOKEN" "$GITHUB_SHA" > dist/engine/measure.config.js
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with: { path: dist }

@@ -57,7 +57,7 @@ La clé vit dans `engine/mind/vault.worker.js`. Le joueur peut la garder sur son
 
 Tain est le modèle à suivre : une seule page `duo.html`, une seule salle construite selon le rôle, et `engine/game.js` qui partage l'état. `move(état, geste, valeur, rôle)` décide qui a le droit de faire quoi, `send()` transmet ce qui ne change pas les règles (la position de l'autre joueur), et la clé `station` ou `surface` des textes remplace les textes communs. Le relais n'a que ces deux noms de rôle : garde-les dans le code, et donne-leur un autre nom dans `roles`.
 
-Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.html` chargent le même `boot.js`, et `rules.js` donne un jeu de solutions par mode. Dans Undersong, les deux joueurs n'ont pas la même salle : la station est celle du jeu solo, et le navire a son dossier, `duo/surface/`. La page solo ne peut toujours joindre que son propre site.
+Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.html` chargent le même `boot.js`, et `rules.js` donne un jeu de solutions par mode. Dans Undersong, les deux joueurs n'ont pas la même salle : la station est celle du jeu solo, et le navire a son dossier, `duo/surface/`. La page solo ne peut toujours pas joindre le relais.
 
 1. Choisis qui décide. Un seul des deux joueurs, la station dans Undersong, juge les énigmes et partage l'état avec `session.room.share(état)`. L'autre affiche cet état et n'envoie que des gestes avec `session.room.send({ k: 'geste' })`.
 2. Répartis les informations : chaque énigme doit avoir besoin des deux. Prends d'autres solutions qu'en solo (`SETS` dans `rules.js`), et prouve-les dans un test comme `tests/duo.test.js`.
@@ -68,9 +68,18 @@ Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.h
 
 `npm start` fait aussi le relais, donc deux onglets suffisent pour essayer. `npm run play:duo` joue la partie entière dans deux navigateurs. Le relais en ligne est décrit dans [server/README.md](../server/README.md).
 
+## Mesure des visites
+
+`engine/measure.js` envoie la progression à OpenObserve (`rum.mornati.net`). Un nouvel épisode n'a rien à faire : `engine/game.js` s'en charge, à partir de `lead()`.
+
+- Actions : `game_ready`, `game_failed`, `game_start`, `game_resume`, `step`, `hint`, `game_complete`, `quality_drop`, `language_change`. Toutes portent `episode`, `mode`, `locale`, et `role` à deux.
+- `step` part la première fois que le joueur arrive sur une piste de `lead()`. La dernière d'une visite dit où il s'est arrêté, donc garde des noms de pistes stables.
+- N'envoie jamais un texte, seulement des noms et des nombres choisis par le jeu.
+- Le jeton public vient de la variable de dépôt `RUM_TOKEN`, écrite au déploiement dans `engine/measure.config.js`. Le serveur doit autoriser l'origine du site (`ZO_CORS_ALLOWED_ORIGINS`).
+
 ## Sécurité de la page
 
-Le joueur peut confier au jeu sa clé d'API, donc la page ne charge et ne contacte que son propre site. Seule une page à deux joint aussi le relais, qui ne reçoit jamais cette clé. `npm test` vérifie ces règles.
+Le joueur peut confier au jeu sa clé d'API, donc la page ne charge que son propre site, et ne contacte que lui et la mesure des visites. Seule une page à deux joint aussi le relais. Ni l'un ni l'autre ne reçoit jamais cette clé. `npm test` vérifie ces règles.
 
 - Pas de script, de `style=` ni de `onclick=` dans le HTML ou dans les textes : utilise un fichier ou une classe. Dans le code, `element.style.x = …` reste permis.
 - Du texte ne devient du HTML que par `engine/html.js`, et seulement s'il vient des fichiers du jeu.

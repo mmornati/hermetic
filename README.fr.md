@@ -86,6 +86,14 @@ En solo, et à fouiller comme Vacancy. Chaque meuble a un devant, un derrière e
 
 À fouiller comme Vacancy, [seul](https://hermetic.mornati.net/episodes/10-understudy/) ou [à deux](https://hermetic.mornati.net/episodes/10-understudy/duo.html). Les décors descendent des cintres, montent du plancher en tournant et changent tout le lieu, et les trois couleurs de la régie se mélangent pour de vrai. À deux, l'un est sur scène et l'autre dans la salle, aux projecteurs, les réponses changent, et les objets passent dans un panier sur un fil.
 
+## Mesure des visites
+
+Pour savoir quelles salles sont jouées et où l'on se bloque, le site utilise la mesure RUM d'[OpenObserve](https://openobserve.ai), sur le serveur de l'auteur, `rum.mornati.net`.
+
+- **Ce qui est envoyé :** les pages ouvertes, les erreurs (le type et l'endroit dans le code, pas le message), et quelques étapes : salle ouverte ou impossible à ouvrir, partie commencée, reprise ou finie, énigme atteinte, indice demandé, image allégée, langue changée. Elles ne portent que des noms et des nombres : épisode, seul ou à deux, rôle, langue, temps, indices.
+- **Ce qui ne l'est pas :** ce que tu écris à l'IA ou à la radio, ta clé d'API, le code du salon, tes clics, ton écran. Aucun cookie, aucun identifiant durable.
+- **Ton choix :** une case en bas de l'accueil la coupe. Elle ne démarre jamais pour un robot, ni quand le navigateur envoie Do Not Track ou Global Privacy Control. Une copie locale ou un fork ne mesure rien.
+
 ## Lancer en local
 
 ```bash

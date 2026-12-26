@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { $, touch } from './core.js';
+import { track } from './measure.js';
 
 export const R = new T.WebGLRenderer({canvas: $('c'), antialias: false, powerPreference: 'high-performance'});
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -55,12 +56,14 @@ export function environment(background, panels, intensity = .16) {
 
 // Boucle principale. Si l'image tombe sous ~38 i/s : résolution d'abord, puis les économies fournies par l'épisode.
 export function loop(step, { paused = () => false, savings = [] } = {}) {
-  let last = 0, acc = 0, n = 0;
+  let last = 0, acc = 0, n = 0, drops = 0;
   requestAnimationFrame(function next(now) {
     requestAnimationFrame(next); const raw = now - last, dt = Math.min(.05, raw / 1000 || .016); last = now;
     const p = paused(); if (p === 'stop') return; step(dt); if (p) return; comp.render();
     if (raw > 400 || document.visibilityState !== 'visible') return; acc += raw; if (++n < 50) return;
     const slow = acc / n > 26; acc = n = 0; if (!slow) return;
-    if (ratio > .7) { ratio = Math.max(.7, ratio * .82); resize(); } else savings.shift()?.();
+    const saving = ratio > .7 ? null : savings.shift(); if (ratio <= .7 && !saving) return;
+    if (saving) saving(); else { ratio = Math.max(.7, ratio * .82); resize(); }
+    track('quality_drop', { level: ++drops });
   });
 }

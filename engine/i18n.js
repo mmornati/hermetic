@@ -1,5 +1,6 @@
 // Langues : choisit la langue, charge ses textes et les pose dans la page. Aucun texte du jeu n'est écrit dans le code.
 import { LANGS, DEFAULT } from './lang/index.js';
+import { language } from './measure.js';
 
 const KEY = 'hermetic.lang', root = document.documentElement, listeners = [];
 // Textes communs, puis ceux des dossiers indiqués par la page : <html data-lang="lang/ duo/lang/">. Le dernier l'emporte.
@@ -28,7 +29,7 @@ export const onLang = f => listeners.push(f);
 async function load(l) {
   const me = ++asked, parts = await Promise.all(folders.map(async f => { const r = await fetch(new URL(l + '.json', f)); if (!r.ok) throw new Error(`${r.status} ${r.url}`); return r.json(); }));
   if (me !== asked) return; // une autre langue a été demandée entre-temps
-  texts = parts.reduce(merge, {}); if (role) merge(texts, texts[role]); lang = root.lang = l; translate(); listeners.forEach(f => f());
+  texts = parts.reduce(merge, {}); if (role) merge(texts, texts[role]); lang = root.lang = l; language(l); translate(); listeners.forEach(f => f());
 }
 const remember = l => { try { localStorage.setItem(KEY, l); } catch { /* stockage indisponible */ } };
 export async function setLang(l) {
