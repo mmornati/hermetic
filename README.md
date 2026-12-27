@@ -1,4 +1,4 @@
-<p align="center"><a href="https://hermetic.mornati.net/"><img src="assets/banner.jpg" alt="Hermetic: 3D escape rooms that run in a browser tab" width="100%"></a></p>
+<p align="center"><a href="https://hermetic.insertnocoin.eu/"><img src="assets/banner.jpg" alt="Hermetic: 3D escape rooms that run in a browser tab" width="100%"></a></p>
 
 <p align="center">
   <a href="https://github.com/mmornati/hermetic/actions/workflows/ci.yml"><img src="https://github.com/mmornati/hermetic/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/build_step-none-1c8a74" alt="No build step">
 </p>
 
-<h3 align="center"><a href="https://hermetic.mornati.net/episodes/01-undersong/">▶ Play episode 1</a> &nbsp;·&nbsp; <a href="README.fr.md">Lire en français</a></h3>
+<h3 align="center"><a href="https://hermetic.insertnocoin.eu/episodes/01-undersong/">▶ Play episode 1</a> &nbsp;·&nbsp; <a href="README.fr.md">Lire en français</a></h3>
 
 Hermetic is a series of escape rooms you play in a browser tab: one sealed room per episode, on desktop or phone, with nothing to install. The games are written with Claude, as an experiment in how close a web page can get to a real escape room.
 
@@ -17,7 +17,7 @@ Hermetic is a series of escape rooms you play in a browser tab: one sealed room 
 
 > 6,200 metres down. The power is out, the room is taking on water, and something is singing outside. The onboard intelligence offers to help.
 
-A station to search, solo or [as a pair](https://hermetic.mornati.net/episodes/01-undersong/duo.html), in **English and French**. As a pair, one player is in the station and the other on the ship above, each with half of the clues.
+A station to search, solo or [as a pair](https://hermetic.insertnocoin.eu/episodes/01-undersong/duo.html), in **English and French**. As a pair, one player is in the station and the other on the ship above, each with half of the clues.
 
 | | |
 |---|---|
@@ -28,7 +28,7 @@ A station to search, solo or [as a pair](https://hermetic.mornati.net/episodes/0
 
 ## Episode 2: Afterglow
 
-<a href="https://hermetic.mornati.net/episodes/02-afterglow/"><img src="episodes/02-afterglow/card.jpg" alt="The greenhouse at night, with glowing flowers and a ringed planet" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/02-afterglow/"><img src="episodes/02-afterglow/card.jpg" alt="The greenhouse at night, with glowing flowers and a ringed planet" width="100%"></a>
 
 > A greenhouse circles a giant planet. The crew is gone, the plants have taken over, and the artificial gardener thinks you would make a lovely cutting.
 
@@ -36,7 +36,7 @@ Solo, in English and French, and to be searched like Vacancy. You steer the gree
 
 ## Episode 3: Tain
 
-<a href="https://hermetic.mornati.net/episodes/03-tain/duo.html"><img src="episodes/03-tain/card.jpg" alt="A dark, abandoned drawing room whose mirror shows the same room lit for a party" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/03-tain/duo.html"><img src="episodes/03-tain/card.jpg" alt="A dark, abandoned drawing room whose mirror shows the same room lit for a party" width="100%"></a>
 
 > Two people walk into the same room, each on their own side of the mirror. One is in 1923, the other in 1983. Only one date is right.
 
@@ -44,7 +44,7 @@ For two, in English and French, and to be searched like Vacancy. The mirror neve
 
 ## Episode 4: Standstill
 
-<a href="https://hermetic.mornati.net/episodes/04-standstill/"><img src="episodes/04-standstill/card.jpg" alt="Inside a clock tower, with lightning, rain and broken glass frozen in mid-air" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/04-standstill/"><img src="episodes/04-standstill/card.jpg" alt="Inside a clock tower, with lightning, rain and broken glass frozen in mid-air" width="100%"></a>
 
 > One minute to midnight. The clock has stopped, and everything else with it: the rain, the lightning, a pigeon. Only you can push time.
 
@@ -52,15 +52,15 @@ Solo, in English and French, and to be searched like Vacancy. You push time forw
 
 ## Episode 5: Sleeper
 
-<a href="https://hermetic.mornati.net/episodes/05-sleeper/"><img src="episodes/05-sleeper/card.jpg" alt="A sleeping car at night: varnished wood, lit berths, and a snowy forest under the northern lights going past the windows" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/05-sleeper/"><img src="episodes/05-sleeper/card.jpg" alt="A sleeping car at night: varnished wood, lit berths, and a snowy forest under the northern lights going past the windows" width="100%"></a>
 
 > The train no longer stops at stations. In berth 7, someone has been asleep since departure.
 
-To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.mornati.net/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The clues are in the berths and the luggage. The landscape is a real loop of track that confirms them, a lever sets the speed of the train, and stops are requested in advance.
+To be searched like Vacancy, [solo](https://hermetic.insertnocoin.eu/episodes/05-sleeper/) in the sleeping car, or [for two](https://hermetic.insertnocoin.eu/episodes/05-sleeper/duo.html): one in the car, the other in the locomotive, with a different set of answers. The clues are in the berths and the luggage. The landscape is a real loop of track that confirms them, a lever sets the speed of the train, and stops are requested in advance.
 
 ## Episode 6: Vacancy
 
-<a href="https://hermetic.mornati.net/episodes/06-vacancy/"><img src="episodes/06-vacancy/card.jpg" alt="A motel room at night, lit by the neon sign outside, with rain on the window" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/06-vacancy/"><img src="episodes/06-vacancy/card.jpg" alt="A motel room at night, lit by the neon sign outside, with rain on the window" width="100%"></a>
 
 > A motel room, a rainy night, a door with no handle. Nobody tells you where to start.
 
@@ -68,7 +68,7 @@ Solo, in English and French, and closer to a real escape room: no goal on screen
 
 ## Episode 7: Curio
 
-<a href="https://hermetic.mornati.net/episodes/07-curio/"><img src="episodes/07-curio/card.jpg" alt="A cabinetmaker's study in the evening sun, with green panelling, a gaming table and a chest of drawers" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/07-curio/"><img src="episodes/07-curio/card.jpg" alt="A cabinetmaker's study in the evening sun, with green panelling, a gaming table and a chest of drawers" width="100%"></a>
 
 > The last cabinetmaker of the house has left you his study, for one evening. Nothing in it opens with a key.
 
@@ -76,27 +76,27 @@ Solo, in English and French, and to be searched like Vacancy. Every piece of fur
 
 ## Episode 8: Nightwatch
 
-<a href="https://hermetic.mornati.net/episodes/08-nightwatch/"><img src="episodes/08-nightwatch/card.jpg" alt="The great hall of a dark natural history museum, with a skeleton lit by a single lamp under a moonlit glass roof" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/08-nightwatch/"><img src="episodes/08-nightwatch/card.jpg" alt="The great hall of a dark natural history museum, with a skeleton lit by a single lamp under a moonlit glass roof" width="100%"></a>
 
 > Your first night as watchman. The power has failed, the bronze gates have locked themselves, and all you have is a lamp.
 
-To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/08-nightwatch/) or [for two](https://hermetic.mornati.net/episodes/08-nightwatch/duo.html), in English and French. The lamp is almost the only light: you see what you point it at, and shadows move with it. For two, a grille cuts the museum in half, with different answers, and each player sees the other's lamp through the bars.
+To be searched like Vacancy, [solo](https://hermetic.insertnocoin.eu/episodes/08-nightwatch/) or [for two](https://hermetic.insertnocoin.eu/episodes/08-nightwatch/duo.html), in English and French. The lamp is almost the only light: you see what you point it at, and shadows move with it. For two, a grille cuts the museum in half, with different answers, and each player sees the other's lamp through the bars.
 
 ## Episode 9: Whiteout
 
-<a href="https://hermetic.mornati.net/episodes/09-whiteout/"><img src="episodes/09-whiteout/card.jpg" alt="A polar base buried in the snow, its lamps glowing through a blizzard" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/09-whiteout/"><img src="episodes/09-whiteout/card.jpg" alt="A polar base buried in the snow, its lamps glowing through a blizzard" width="100%"></a>
 
 > The blizzard caught you on the ice, and the base came out of the white at the last moment. Somewhere in here, there is a radio.
 
-To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/09-whiteout/) or [for two](https://hermetic.mornati.net/episodes/09-whiteout/duo.html), in English and French. The rooms of the base are linked by snow tunnels and open up again one by one, and the frost draws back when the heating does its work. For two, one player is inside and the other is out in the storm, with different answers, and objects go through a drawer in the wall.
+To be searched like Vacancy, [solo](https://hermetic.insertnocoin.eu/episodes/09-whiteout/) or [for two](https://hermetic.insertnocoin.eu/episodes/09-whiteout/duo.html), in English and French. The rooms of the base are linked by snow tunnels and open up again one by one, and the frost draws back when the heating does its work. For two, one player is inside and the other is out in the storm, with different answers, and objects go through a drawer in the wall.
 
 ## Episode 10: Understudy
 
-<a href="https://hermetic.mornati.net/episodes/10-understudy/"><img src="episodes/10-understudy/card.jpg" alt="A theatre stage in its golden frame, a painted ship between wooden waves" width="100%"></a>
+<a href="https://hermetic.insertnocoin.eu/episodes/10-understudy/"><img src="episodes/10-understudy/card.jpg" alt="A theatre stage in its golden frame, a painted ship between wooden waves" width="100%"></a>
 
 > An empty stage, one lit bulb, and rows of seats in the dark. The poster announces a first night. It never happened.
 
-To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/10-understudy/) or [for two](https://hermetic.mornati.net/episodes/10-understudy/duo.html), in English and French. The sets drop from the flies, rise turning through the boards and change the whole place, and the three colours of the booth really mix. For two, one player is on the stage and the other in the house, at the spotlights, with different answers, and objects travel in a basket on a wire.
+To be searched like Vacancy, [solo](https://hermetic.insertnocoin.eu/episodes/10-understudy/) or [for two](https://hermetic.insertnocoin.eu/episodes/10-understudy/duo.html), in English and French. The sets drop from the flies, rise turning through the boards and change the whole place, and the three colours of the booth really mix. For two, one player is on the stage and the other in the house, at the spotlights, with different answers, and objects travel in a basket on a wire.
 
 ## What is under the hood
 

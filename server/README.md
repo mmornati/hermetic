@@ -10,7 +10,7 @@ Il relie deux navigateurs : un salon par partie, deux places, et le dernier éta
 
 Cloudflare suit la branche `main` et redéploie quand `server/` ou `engine/net/codes.js` change. Réglages du projet `hermetic-relay` : dossier racine `server`, commande `npx wrangler deploy`. Aucun jeton ni nom de domaine n'est gardé dans ce dépôt : le domaine du relais se règle dans Cloudflare, sous « Domains & Routes », et un déploiement n'y touche pas. Le site l'apprend par le secret du dépôt `RELAY_HOST`, que `tools/site.js` ajoute au déploiement.
 
-Pour héberger le relais ailleurs, appelle `relay(serveurHttp, { origins: ['https://hermetic.mornati.net'] })` et mets son nom dans `RELAY_HOST`.
+Pour héberger le relais ailleurs, appelle `relay(serveurHttp, { origins: ['https://hermetic.insertnocoin.eu'] })` et mets son nom dans `RELAY_HOST`.
 
 ## Limites
 
