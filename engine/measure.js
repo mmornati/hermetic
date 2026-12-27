@@ -2,7 +2,7 @@
 // Rien ne part sans jeton ni adresse (donnés au déploiement), pour un robot, avec Do Not Track ou Global Privacy Control, ou si le joueur l'a coupée sur l'accueil.
 // Pas de cookie, pas d'enregistrement d'écran ni de clic. Les actions ne portent que des noms et des nombres choisis par le jeu :
 // ni ce qui est écrit à l'IA ou à la radio, ni une clé, ni un code de salon. Une panne de la mesure ne gêne jamais la partie.
-import { TOKEN, SITE, VERSION } from './measure.config.js';
+import { TOKEN, SITE, VERSION } from './site.config.js';
 
 export const KEY = 'hermetic.measure', MAX = 40;
 const BOT = /bot|crawl|spider|slurp|meta-(webindexer|externalagent)|facebookexternalhit|headlesschrome|lighthouse|pagespeed|preview/i;
