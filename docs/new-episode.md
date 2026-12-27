@@ -70,12 +70,12 @@ Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.h
 
 ## Mesure des visites
 
-`engine/measure.js` envoie la progression à OpenObserve (`rum.mornati.net`). Un nouvel épisode n'a rien à faire : `engine/game.js` s'en charge, à partir de `lead()`.
+`engine/measure.js` envoie la progression au serveur de mesure du site publié. Un nouvel épisode n'a rien à faire : `engine/game.js` s'en charge, à partir de `lead()`.
 
 - Actions : `game_ready`, `game_failed`, `game_start`, `game_resume`, `step`, `hint`, `game_complete`, `quality_drop`, `language_change`. Toutes portent `episode`, `mode`, `locale`, et `role` à deux.
 - `step` part la première fois que le joueur arrive sur une piste de `lead()`. La dernière d'une visite dit où il s'est arrêté, donc garde des noms de pistes stables.
 - N'envoie jamais un texte, seulement des noms et des nombres choisis par le jeu.
-- Le jeton public vient de la variable de dépôt `RUM_TOKEN`, écrite au déploiement dans `engine/measure.config.js`. Le serveur doit autoriser l'origine du site (`ZO_CORS_ALLOWED_ORIGINS`).
+- L'adresse et le jeton public ne sont pas dans les sources : `tools/measure.js` les ajoute au déploiement, dans `engine/measure.config.js` et dans la politique de sécurité des pages, à partir des secrets du dépôt `RUM_HOST` et `RUM_TOKEN` (ou de la variable `RUM_TOKEN`). S'il en manque un, le site sort sans mesure. Le serveur doit autoriser l'origine du site.
 
 ## Sécurité de la page
 

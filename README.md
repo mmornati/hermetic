@@ -112,11 +112,11 @@ To be searched like Vacancy, [solo](https://hermetic.mornati.net/episodes/10-und
 
 ## Measure of visits
 
-To know which rooms are played and where players get stuck, the site uses [OpenObserve](https://openobserve.ai) RUM on the author's own server, `rum.mornati.net`.
+To know which rooms are played and where players get stuck, the published site takes a small measure of visits, sent to the author's own server.
 
 - **What is sent:** pages opened, errors (type and position in the code, not the message), and a few named steps: room opened or failed to open, game started, resumed or finished, puzzle reached, hint asked, image quality lowered, language changed. They carry names and numbers only: episode, solo or duo, role, language, time, hints.
 - **What is not:** anything you write to the AI or on the radio, your API key, the room code, your clicks, your screen. No cookie and no lasting visitor id.
-- **Your choice:** a box at the bottom of the home page switches it off. It never starts for robots, or when the browser sends Do Not Track or Global Privacy Control. A local copy or a fork measures nothing.
+- **Your choice:** a box at the bottom of the home page switches it off. It never starts for robots, or when the browser sends Do Not Track or Global Privacy Control. The sources hold no address and no token, so a local copy or a fork measures nothing.
 
 ## Run it
 
