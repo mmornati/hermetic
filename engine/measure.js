@@ -1,10 +1,10 @@
-// Mesure des visites et de la progression, avec OpenObserve RUM hébergé par l'auteur (rum.mornati.net). Même principe que BREACH.
-// Rien ne part sans jeton, pour un robot, avec Do Not Track ou Global Privacy Control, ou si le joueur l'a coupée sur l'accueil.
+// Mesure des visites et de la progression.
+// Rien ne part sans jeton ni adresse (donnés au déploiement), pour un robot, avec Do Not Track ou Global Privacy Control, ou si le joueur l'a coupée sur l'accueil.
 // Pas de cookie, pas d'enregistrement d'écran ni de clic. Les actions ne portent que des noms et des nombres choisis par le jeu :
 // ni ce qui est écrit à l'IA ou à la radio, ni une clé, ni un code de salon. Une panne de la mesure ne gêne jamais la partie.
-import { TOKEN, VERSION } from './measure.config.js';
+import { TOKEN, SITE, VERSION } from './site.config.js';
 
-export const RUM = 'rum.mornati.net', KEY = 'hermetic.measure', MAX = 40;
+export const KEY = 'hermetic.measure', MAX = 40;
 const BOT = /bot|crawl|spider|slurp|meta-(webindexer|externalagent)|facebookexternalhit|headlesschrome|lighthouse|pagespeed|preview/i;
 export const forbidden = n => n.webdriver === true || BOT.test(n.userAgent) || n.doNotTrack === '1' || n.globalPrivacyControl === true;
 
@@ -21,18 +21,18 @@ export function scrub(e) {
   }
   return e.type !== 'action' || e.action?.type === 'custom';
 }
-export const config = (token, version) => ({
-  clientToken: token, applicationId: 'hermetic', site: RUM, organizationIdentifier: 'default', service: 'hermetic', env: 'production', ...(version ? { version } : {}),
+export const config = (token, site, version) => ({
+  clientToken: token, applicationId: 'hermetic', site, organizationIdentifier: 'default', service: 'hermetic', env: 'production', ...(version ? { version } : {}),
   sessionSampleRate: 100, sessionReplaySampleRate: 0, telemetrySampleRate: 0, sessionPersistence: 'local-storage', trackAnonymousUser: false, defaultPrivacyLevel: 'mask',
   // Une salle charge une centaine de fichiers et fait travailler la page en continu : ces deux mesures noieraient le reste. game_ready et quality_drop les remplacent.
   trackUserInteractions: false, trackResources: false, trackLongTasks: false, compressIntakeRequests: false, beforeSend: scrub
 });
 
 // load() rend le SDK. off : le joueur a coupé la mesure. Les actions envoyées avant l'arrivée du SDK attendent.
-export function measure({ token, version, signals, off = false, load }) {
-  let rum = null, loading = null, queue = [], on = false; const common = {}, can = !!token && !forbidden(signals);
+export function measure({ token, site, version, signals, off = false, load }) {
+  let rum = null, loading = null, queue = [], on = false; const common = {}, can = !!token && !!site && !forbidden(signals);
   const boot = () => loading ??= load().then(api => {
-    api.init({ ...config(token, version), trackingConsent: on ? 'granted' : 'not-granted' }); api.setGlobalContext({ ...common }); rum = api;
+    api.init({ ...config(token, site, version), trackingConsent: on ? 'granted' : 'not-granted' }); api.setGlobalContext({ ...common }); rum = api;
     for (const [name, data] of queue) api.addAction(name, data); queue = [];
   }).catch(() => { queue = []; });
   const set = want => { on = can && want; if (!on) queue = []; if (rum) rum.setTrackingConsent(on ? 'granted' : 'not-granted'); else if (on) return boot(); };
@@ -47,7 +47,7 @@ export function measure({ token, version, signals, off = false, load }) {
 
 const page = globalThis.document, sdk = async () => { await import('./vendor/openobserve/openobserve-rum-slim.js'); return globalThis.O2_RUM; };
 const stored = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; } };
-const m = page && measure({ token: TOKEN, version: VERSION, signals: navigator, off: !stored(), load: sdk });
+const m = page && measure({ token: TOKEN, site: SITE, version: VERSION, signals: navigator, off: !stored(), load: sdk });
 export const track = (name, data) => m?.track(name, data), about = data => m?.about(data);
 // Pour la case de l'accueil
 export const choice = { get blocked() { return forbidden(navigator); }, get on() { return stored() && !forbidden(navigator); }, set(on) { try { if (on) localStorage.removeItem(KEY); else localStorage.setItem(KEY, 'off'); } catch { /* stockage indisponible : le choix vaut pour cette page */ } m.set(on); } };

@@ -61,7 +61,7 @@ Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.h
 
 1. Choisis qui décide. Un seul des deux joueurs, la station dans Undersong, juge les énigmes et partage l'état avec `session.room.share(état)`. L'autre affiche cet état et n'envoie que des gestes avec `session.room.send({ k: 'geste' })`.
 2. Répartis les informations : chaque énigme doit avoir besoin des deux. Prends d'autres solutions qu'en solo (`SETS` dans `rules.js`), et prouve-les dans un test comme `tests/duo.test.js`.
-3. Copie `duo.html` : `data-mode="duo"`, `data-lang="lang/ duo/lang/"`, un `#lobby` dans l'écran de titre, et l'adresse du relais dans `connect-src`, à la suite de `'self'`.
+3. Copie `duo.html` : `data-mode="duo"`, `data-lang="lang/ duo/lang/"`, un `#lobby` dans l'écran de titre. Laisse `connect-src 'self'` : l'adresse du relais est ajoutée au déploiement.
 4. Dans `boot.js`, `lobby({ episode, roles })` attend que le joueur ait choisi sa place, puis `scope(rôle)` donne à chacun ses propres textes. Charge ensuite la salle de ce rôle, et seulement celle-là.
 5. Dans chaque salle, `play({ begin, pause, state, msg })` prévient du départ, des coupures et des messages. `setupRadio(autre)` ajoute la radio écrite. Donne `away()` à `loop()` pour figer la salle quand l'autre joueur n'est pas là.
 6. Vérifie tout ce qui arrive du réseau avant de t'en servir, avec `valid` dans `rules.js`, et n'en fais jamais du HTML.
@@ -70,12 +70,12 @@ Sleeper se joue seul ou à deux avec le même `main.js` : la page solo et `duo.h
 
 ## Mesure des visites
 
-`engine/measure.js` envoie la progression à OpenObserve (`rum.mornati.net`). Un nouvel épisode n'a rien à faire : `engine/game.js` s'en charge, à partir de `lead()`.
+`engine/measure.js` envoie la progression au serveur de mesure du site publié. Un nouvel épisode n'a rien à faire : `engine/game.js` s'en charge, à partir de `lead()`.
 
 - Actions : `game_ready`, `game_failed`, `game_start`, `game_resume`, `step`, `hint`, `game_complete`, `quality_drop`, `language_change`. Toutes portent `episode`, `mode`, `locale`, et `role` à deux.
 - `step` part la première fois que le joueur arrive sur une piste de `lead()`. La dernière d'une visite dit où il s'est arrêté, donc garde des noms de pistes stables.
 - N'envoie jamais un texte, seulement des noms et des nombres choisis par le jeu.
-- Le jeton public vient de la variable de dépôt `RUM_TOKEN`, écrite au déploiement dans `engine/measure.config.js`. Le serveur doit autoriser l'origine du site (`ZO_CORS_ALLOWED_ORIGINS`).
+- L'adresse et le jeton public ne sont pas dans les sources : `tools/site.js` les ajoute au déploiement, dans `engine/site.config.js` et dans la politique de sécurité des pages, à partir des secrets du dépôt `RUM_HOST` et `RUM_TOKEN` (ou de la variable `RUM_TOKEN`). S'il en manque un, le site sort sans mesure. Le serveur doit autoriser l'origine du site.
 
 ## Sécurité de la page
 

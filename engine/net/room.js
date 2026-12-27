@@ -1,9 +1,10 @@
 // La connexion d'un joueur à son salon. Elle se rétablit seule, et reprend la même place grâce à un jeton gardé dans l'onglet.
 import { newCode } from './codes.js';
+import { RELAY } from '../site.config.js';
 
-export const VERSION = 1, RELAY = 'wss://salon.mornati.net';
-// En local, tools/serve.js fait aussi le relais.
-const relay = () => ['localhost', '127.0.0.1'].includes(location.hostname) ? location.origin.replace(/^http/, 'ws') : RELAY;
+export const VERSION = 1;
+// Sans adresse de relais, c'est le serveur de la page qui s'en charge, comme tools/serve.js en local.
+const relay = () => RELAY ? `wss://${RELAY}` : location.origin.replace(/^http/, 'ws');
 const FINAL = ['full', 'gone', 'taken', 'version', 'episode', 'moved', 'bad', 'size', 'rate'];
 
 // episode : nom du dossier. Pour créer : { role }. Pour rejoindre : { code }.

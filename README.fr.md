@@ -88,11 +88,11 @@ En solo, et à fouiller comme Vacancy. Chaque meuble a un devant, un derrière e
 
 ## Mesure des visites
 
-Pour savoir quelles salles sont jouées et où l'on se bloque, le site utilise la mesure RUM d'[OpenObserve](https://openobserve.ai), sur le serveur de l'auteur, `rum.mornati.net`.
+Pour savoir quelles salles sont jouées et où l'on se bloque, le site publié fait une petite mesure des visites, envoyée au serveur de l'auteur.
 
 - **Ce qui est envoyé :** les pages ouvertes, les erreurs (le type et l'endroit dans le code, pas le message), et quelques étapes : salle ouverte ou impossible à ouvrir, partie commencée, reprise ou finie, énigme atteinte, indice demandé, image allégée, langue changée. Elles ne portent que des noms et des nombres : épisode, seul ou à deux, rôle, langue, temps, indices.
 - **Ce qui ne l'est pas :** ce que tu écris à l'IA ou à la radio, ta clé d'API, le code du salon, tes clics, ton écran. Aucun cookie, aucun identifiant durable.
-- **Ton choix :** une case en bas de l'accueil la coupe. Elle ne démarre jamais pour un robot, ni quand le navigateur envoie Do Not Track ou Global Privacy Control. Une copie locale ou un fork ne mesure rien.
+- **Ton choix :** une case en bas de l'accueil la coupe. Elle ne démarre jamais pour un robot, ni quand le navigateur envoie Do Not Track ou Global Privacy Control. Les sources ne contiennent ni adresse ni jeton, donc une copie locale ou un fork ne mesure rien.
 
 ## Lancer en local
 
