@@ -8,7 +8,7 @@ import { LIMITS } from '../server/room.js';
 import { openRoom } from '../engine/net/room.js';
 import { isCode, newCode, readCode } from '../engine/net/codes.js';
 
-const ORIGIN = 'https://hermetic.mornati.net', sleep = ms => new Promise(r => setTimeout(r, ms));
+const ORIGIN = 'https://hermetic.insertnocoin.eu', sleep = ms => new Promise(r => setTimeout(r, ms));
 const until = async (what, f) => { for (let i = 0; i < 300; i++) { if (f()) return; await sleep(10); } assert.fail(`jamais arrivé : ${what}`); };
 class Socket extends WebSocket { constructor(url) { super(url, { origin: ORIGIN }); } }
 const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -24,7 +24,7 @@ async function world(t, options) {
 
 test('codes : tirés au hasard, lisibles, et retrouvés dans un lien', () => {
   const all = new Set(Array.from({ length: 500 }, () => newCode())); assert.equal(all.size, 500); for (const c of all) assert.ok(isCode(c), c);
-  const c = newCode(); assert.equal(readCode(`https://hermetic.mornati.net/x/duo.html#${c}`), c); assert.equal(readCode(` ${c.slice(0, 4).toLowerCase()}-${c.slice(4)} `), c);
+  const c = newCode(); assert.equal(readCode(`https://hermetic.insertnocoin.eu/x/duo.html#${c}`), c); assert.equal(readCode(` ${c.slice(0, 4).toLowerCase()}-${c.slice(4)} `), c);
   for (const bad of ['', 'ABC', 'ABCDEFG0', '../../etc', null]) assert.equal(readCode(bad), null);
 });
 test('le second joueur reçoit le rôle qui reste, et les messages passent dans les deux sens', async t => {
